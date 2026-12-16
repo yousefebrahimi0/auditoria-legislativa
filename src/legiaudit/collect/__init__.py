@@ -1,1 +1,1 @@
-"""Collection entry points. The full crawl is not part of this phase."""
+"""Collection entry points, including the resumable full-corpus crawl."""

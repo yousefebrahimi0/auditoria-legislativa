@@ -4,7 +4,7 @@ Independent audit of Portuguese law (national, and the Açores and Madeira decre
 
 This is not legal advice and it is not an official text. The electronic edition of the Diário da República is the authentic source. A defect in a DRE consolidation can be a consolidation slip rather than a defect in the enacted text.
 
-**Status: Phase 2 in progress.** The repository, the data model, storage, a three-act prototype, a Lean 4 skeleton, a draft citation benchmark with a parser, and the contract-test gate are in place. The full crawl and the detectors are not.
+**Status: Phase 2 in progress.** The repository, the data model, storage, a three-act prototype, a Lean 4 skeleton, a draft citation benchmark with a parser, the contract-test gate, and a resumable full-corpus crawl command are in place. The full crawl has not been run to completion. The detectors are not.
 
 ## What is in the prototype
 
@@ -25,7 +25,7 @@ Nothing in this phase is a reviewed legal finding. Lean proves that the declared
 | Source | Role |
 | --- | --- |
 | Diário da República Eletrónico, INCM | Primary. Current consolidated texts and relations. |
-| DR sitemaps on files.diariodarepublica.pt | Discovery. One sitemap lists the consolidated acts. |
+| DR sitemaps on files.diariodarepublica.pt | Discovery. The consolidated sitemap lists the acts. Numbered siblings (`-2.xml` and on) are fetched when the index names them or when the host still serves them. |
 | DR ELI (`data.dre.pt`) | Canonical ids from 1991. Not a data API. |
 | PGD Lisboa | Compare only. Text is never stored. |
 | Tribunal Constitucional website | Compare only. Text is never stored. FOG rulings are taken from the DR, where they are published. |
@@ -74,6 +74,28 @@ uv run legiaudit collect-prototype
 cd lean && lake build
 python3 ../scripts/check_lean.py --all
 ```
+
+## Full corpus
+
+`legiaudit collect-full` discovers every current consolidated act (national, Açores and Madeira) and fetches the latest text, keeping retificação, republicação and amendment relations. It does not write the committed samples (`prototype-3acts`, `citation-sample`, `contract-gate`) and it does not write normalised JSON into `data/` unless you point `--output-normalized-dir` there, which the command refuses.
+
+Raw bytes go to `LEGIAUDIT_STORAGE_DIR` when that variable is set, otherwise to `<data-dir>/raw`. Checkpoints, per-act progress, logs and the coverage report live under `--data-dir` (default `<repo>/.local/full`, which is gitignored). The normalised corpus defaults to `<data-dir>/normalized`.
+
+The crawl is polite: at most one request per second per host, the identifying User-Agent, and retries with backoff on HTTP 429, 5xx and network errors. A failed act is recorded and the crawl continues. After each act the contract check runs, and the crawl stops once failing acts exceed 5% with at least 20 acts checked. SIGINT and SIGTERM finish the current act and save progress. The next run skips acts marked done. `--retry-failed` fetches the failed ones again.
+
+CI does not run this command. On the machine that will hold the corpus:
+
+```bash
+LEGIAUDIT_STORAGE_DIR=/workspace/auditoria-data/storage uv run legiaudit collect-full --data-dir /workspace/auditoria-data
+```
+
+Useful flags: `--corpus-tag` (default `full-corpus`), `--limit N`, `--resume` / `--no-resume`, `--retry-failed`, `--output-normalized-dir`. Coverage without fetching:
+
+```bash
+uv run legiaudit crawl-status --data-dir /workspace/auditoria-data
+```
+
+A short smoke test is `uv run legiaudit collect-full --data-dir /tmp/legiaudit-smoke --limit 5`.
 
 ## Layout
 

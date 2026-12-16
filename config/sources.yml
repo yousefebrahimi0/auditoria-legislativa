@@ -27,7 +27,7 @@ sources:
     role: canonical_id
     store: false
     base_url: https://data.dre.pt/eli/
-    note: Act-level ELI resolves for the 1st series from 2 January 1991. Older acts use the pt: fallback id.
+    note: "Act-level ELI resolves for the 1st series from 2 January 1991. Older acts use the pt: fallback id."
   - id: pgdl
     name: PGD Lisboa
     role: compare_only

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from datetime import UTC, date, datetime
+from pathlib import Path
 from typing import Any
 
 import yaml
@@ -209,6 +210,7 @@ def _one_act(
     sitemap_fetched_at: datetime,
     checkpoint: FetchCheckpoint,
     corpus_tag: str = CORPUS_TAG,
+    normalized_dir: Path | None = None,
 ) -> tuple[Act, list[Relation], list[CorpusManifestRow], dict[str, Any]]:
     page_url = str(spec_act["url"])
     bundle = load_or_fetch(dre, storage, page_url, checkpoint)
@@ -310,8 +312,12 @@ def _one_act(
         sitemap_lastmod=lastmod,
     )
     stem = file_stem(act.canonical_id)
-    repo_path = f"data/normalized/acts/{stem}.json.zst"
-    out = repo_root() / repo_path
+    if normalized_dir is None:
+        repo_path = f"data/normalized/acts/{stem}.json.zst"
+        out = repo_root() / repo_path
+    else:
+        repo_path = f"acts/{stem}.json.zst"
+        out = normalized_dir / repo_path
     out.parent.mkdir(parents=True, exist_ok=True)
     compressed, raw, digest = compress_json(act.model_dump(mode="json"))
     out.write_bytes(compressed)
