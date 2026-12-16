@@ -98,6 +98,8 @@ sha256(seed + "\n" + act_id + "\n" + location_eid + "\n" + span)
 
 This is the seed of the procedure. It is not yet a frozen sample. Replacing a case means editing `citations.jsonl` and recording the new sha256 in FREEZE.md.
 
+Before any parser was written, thirteen selectors were corrected in the draft. On twelve spans the act's own number (`Lei n.º 32/2002`, `Decreto-Lei n.º 38/92`, and the same shape) had been stored as the provision n.º. On `b-078` the list `alíneas a) e b)` had been stored as a range, because the letter "a" was read as the range word. The spans and statuses were left as annotated.
+
 ## How a span was read
 
 A citation span is the shortest phrase that names a provision, an act, or both. A date that follows the act number (`de 15 de março`) stays inside the span. Words after the title (`é aplicável aos lucros`) do not.
