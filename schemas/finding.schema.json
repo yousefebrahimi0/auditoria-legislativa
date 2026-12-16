@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "FindingStatus": {
+      "enum": [
+        "candidate",
+        "reviewed",
+        "re-checked",
+        "proven in Lean",
+        "published",
+        "corrected"
+      ],
+      "title": "FindingStatus",
+      "type": "string"
+    },
+    "TaxonomyClass": {
+      "enum": [
+        "confirmed_enacted_defect",
+        "consolidation_slip",
+        "rectified_or_republished",
+        "repealed_placeholder",
+        "tagging_parser_gap",
+        "editorial",
+        "intent_obvious",
+        "silent_edit",
+        "eu_transposition_gap",
+        "saving_clause",
+        "reference_redirected",
+        "numbering_body_mixup",
+        "quoted_amending_text",
+        "spent_provision",
+        "dre_state_conflict",
+        "non_provision_number",
+        "regional_or_series_mismatch",
+        "regional_application"
+      ],
+      "title": "TaxonomyClass",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "canonical_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Canonical Id"
+    },
+    "eId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Eid"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sits_in": {
+      "default": "unknown",
+      "enum": [
+        "enacted_text",
+        "dre_consolidation",
+        "unknown"
+      ],
+      "title": "Sits In",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/FindingStatus"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "taxonomy_class": {
+      "$ref": "#/$defs/TaxonomyClass"
+    }
+  },
+  "required": [
+    "id",
+    "status",
+    "taxonomy_class",
+    "summary"
+  ],
+  "title": "Finding",
+  "type": "object"
+}

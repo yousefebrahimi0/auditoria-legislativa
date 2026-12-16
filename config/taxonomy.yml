@@ -1,0 +1,62 @@
+# Finding lifecycle and false-positive classes. Narrative form is CORRECTIONS.md.
+finding_statuses:
+  - id: candidate
+    counts_in_headline: false
+  - id: reviewed
+    counts_in_headline: false
+  - id: re-checked
+    counts_in_headline: false
+  - id: proven in Lean
+    counts_in_headline: false
+  - id: published
+    counts_in_headline: true
+  - id: corrected
+    counts_in_headline: false
+reference_statuses:
+  - resolved
+  - missing
+  - repealed
+  - pending_repeal
+  - ambiguous
+  - historical
+  - eu
+  - external_named
+  - not_ingested
+  - unverifiable_structure
+taxonomy:
+  - id: confirmed_enacted_defect
+    handling: publishable_after_review
+  - id: consolidation_slip
+    handling: reported_separately
+  - id: rectified_or_republished
+    handling: false_positive
+  - id: repealed_placeholder
+    handling: separate_class
+  - id: tagging_parser_gap
+    handling: tooling_bug
+  - id: editorial
+    handling: editorial_list
+  - id: intent_obvious
+    handling: minor
+  - id: silent_edit
+    handling: investigate_before_review
+  - id: eu_transposition_gap
+    handling: candidate_list_only
+  - id: saving_clause
+    handling: not_published_as_defect
+  - id: reference_redirected
+    handling: false_positive
+  - id: numbering_body_mixup
+    handling: tooling_bug
+  - id: quoted_amending_text
+    handling: false_positive
+  - id: spent_provision
+    handling: reported_separately
+  - id: dre_state_conflict
+    handling: check_published_acts
+  - id: non_provision_number
+    handling: false_positive
+  - id: regional_or_series_mismatch
+    handling: tooling_bug
+  - id: regional_application
+    handling: false_positive_if_target_resolves

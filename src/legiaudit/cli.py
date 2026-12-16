@@ -1,0 +1,165 @@
+"""Command line: collect-prototype, fetch-raw, validate, export-schemas."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from jsonschema import Draft202012Validator
+
+from legiaudit.collect.prototype import CORPUS_TAG, collect_prototype, load_prototype_spec
+from legiaudit.lean_gen import write_lean_shard
+from legiaudit.model.schema_export import SCHEMAS, export_schemas, load_schema
+from legiaudit.model.types import Act, Relation
+from legiaudit.paths import data_dir
+from legiaudit.sources.guard import COMPARE_ONLY_HOSTS
+from legiaudit.storage.client import meta_key_for, open_storage
+from legiaudit.storage.compress import decompress_bytes, decompress_json, sha256_bytes
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="legiaudit")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("collect-prototype", help="Fetch the 3 prototype acts and write the corpus")
+    fetch = sub.add_parser("fetch-raw", help="Restore a raw snapshot by sha256 or corpus tag")
+    fetch.add_argument("target")
+    sub.add_parser("validate", help="Check committed corpus files against the JSON Schemas")
+    sub.add_parser("export-schemas", help="Rewrite schemas/ from the Pydantic models")
+    args = parser.parse_args(argv)
+    if args.command == "collect-prototype":
+        return _collect()
+    if args.command == "fetch-raw":
+        return _fetch_raw(args.target)
+    if args.command == "validate":
+        return _validate()
+    if args.command == "export-schemas":
+        export_schemas()
+        print("wrote schemas/")
+        return 0
+    parser.error(args.command)
+    return 2
+
+
+def _collect() -> int:
+    storage = open_storage()
+    report = collect_prototype(storage)
+    spec = load_prototype_spec()
+    shard_name = spec["lean_shard"]
+    chosen = next(item for item in report["acts"] if item["name"] == shard_name)
+    lean = write_lean_shard(shard_name, chosen["canonical_id"])
+    print(json.dumps({"storage": storage.backend, "report": report, "lean": lean}, indent=2, default=str))
+    return 0
+
+
+def _fetch_raw(target: str) -> int:
+    storage = open_storage()
+    manifest = (data_dir() / "manifests" / f"{CORPUS_TAG}.jsonl").read_bytes().splitlines()
+    wanted = []
+    for line in manifest:
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if row.get("storage_key") and (row.get("sha256") == target or row.get("corpus_tag") == target):
+            wanted.append(row)
+    if target != CORPUS_TAG:
+        wanted = [row for row in wanted if row.get("sha256") == target]
+    if not wanted:
+        print(f"No raw manifest row for {target}", file=sys.stderr)
+        return 1
+    for row in wanted:
+        key = row["storage_key"]
+        data = storage.get_bytes(key)
+        digest = sha256_bytes(data)
+        if digest != row["sha256"]:
+            print(f"Hash mismatch for {key}: {digest} != {row['sha256']}", file=sys.stderr)
+            return 1
+        meta = storage.get_bytes(meta_key_for(key))
+        print(json.dumps({"storage_key": key, "sha256": digest, "bytes": len(data), "meta": json.loads(meta)}))
+    return 0
+
+
+def _validate() -> int:
+    errors = validate_repo()
+    if errors:
+        for error in errors:
+            print(error, file=sys.stderr)
+        return 1
+    print("corpus ok")
+    return 0
+
+
+def validate_repo() -> list[str]:
+    errors: list[str] = []
+    for name in SCHEMAS:
+        on_disk = load_schema(name)
+        fresh = SCHEMAS[name].model_json_schema()
+        if on_disk != fresh:
+            errors.append(f"schemas/{name} does not match the Pydantic model")
+    validators = {name: Draft202012Validator(load_schema(name)) for name in SCHEMAS}
+    acts_dir = data_dir() / "normalized" / "acts"
+    if not acts_dir.is_dir():
+        errors.append("missing data/normalized/acts")
+        return errors
+    for path in sorted(acts_dir.glob("*.json.zst")):
+        payload = decompress_json(path.read_bytes())
+        errors.extend(_check(validators["act.schema.json"], payload, str(path)))
+        Act.model_validate(payload)
+    relations_path = data_dir() / "relations" / "relations.jsonl.zst"
+    if relations_path.is_file():
+        raw = decompress_bytes(relations_path.read_bytes())
+        for index, line in enumerate(raw.splitlines(), start=1):
+            if not line.strip():
+                continue
+            payload = json.loads(line)
+            label = f"{relations_path}:{index}"
+            errors.extend(_check(validators["relation.schema.json"], payload, label))
+            Relation.model_validate(payload)
+    else:
+        errors.append("missing data/relations/relations.jsonl.zst")
+    manifest_path = data_dir() / "manifests" / f"{CORPUS_TAG}.jsonl"
+    if not manifest_path.is_file():
+        errors.append(f"missing {manifest_path}")
+    else:
+        for index, line in enumerate(manifest_path.read_bytes().splitlines(), start=1):
+            if not line.strip():
+                continue
+            payload = json.loads(line)
+            errors.extend(
+                _check(validators["manifest-row.schema.json"], payload, f"{manifest_path}:{index}")
+            )
+    errors.extend(_compare_only_scan())
+    return errors
+
+
+def _check(validator: Draft202012Validator, payload: object, label: str) -> list[str]:
+    found = []
+    for error in validator.iter_errors(payload):
+        found.append(f"{label}: {error.json_path}: {error.message}")
+    return found
+
+
+def _compare_only_scan() -> list[str]:
+    errors = []
+    root = data_dir()
+    if not root.is_dir():
+        return errors
+    for path in root.rglob("*"):
+        if not path.is_file():
+            continue
+        if path.suffix == ".zst":
+            try:
+                text = decompress_bytes(path.read_bytes()).decode("utf-8", errors="replace")
+            except Exception:
+                text = ""
+        else:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        lowered = text.lower()
+        for host in COMPARE_ONLY_HOSTS:
+            if host in lowered:
+                errors.append(f"{path} contains compare-only host {host}")
+    return errors
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

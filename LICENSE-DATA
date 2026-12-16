@@ -1,0 +1,22 @@
+Auditoria Legislativa dataset and findings
+Copyright (c) 2026 Yousef Ebrahimi
+
+The dataset, annotations and findings in this repository (everything under
+data/, reports/ and the published finding files) are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
+
+You must give appropriate credit, provide a link to the license, and indicate
+if changes were made. Attribution must name Yousef Ebrahimi and link to this
+repository. CC BY 4.0 allows that credit to be given in any reasonable manner,
+so the following line is a suggestion, not a placement you are forced to copy:
+
+Source: Auditoria Legislativa by Yousef Ebrahimi, https://github.com/yousefebrahimi0/auditoria-legislativa (CC BY 4.0)
+
+Official legislative texts are not copyrighted in Portugal (Código do Direito
+de Autor e dos Direitos Conexos, art. 8.º). The attribution above applies to
+this project's dataset, annotations and findings, not to the underlying
+official texts.
+
+Code in this repository is under the Apache License 2.0 (see LICENSE).

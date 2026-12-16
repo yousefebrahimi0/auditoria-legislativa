@@ -1,0 +1,17 @@
+# Current consolidated texts only. No point-in-time version history.
+coverage: all_consolidated_acts
+regions:
+  - p
+  - a
+  - m
+history: current_text_only
+prototype:
+  corpus_tag: prototype-3acts
+  lean_shard: Código do Trabalho
+  acts:
+    - name: Código do Trabalho
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475
+    - name: Código Penal
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1995-34437675
+    - name: Código Civil
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075

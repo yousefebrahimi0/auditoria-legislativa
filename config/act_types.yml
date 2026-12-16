@@ -1,0 +1,13 @@
+# DR URL slugs and the ELI type acronyms from the INCM register.
+slug_to_eli:
+  lei: lei
+  decreto-lei: dec-lei
+  decreto: dec
+  decreto-regulamentar: decregul
+  portaria: port
+  resolucao-assembleia-republica: resolassrep
+  decreto-legislativo-regional: declegreg
+  decreto-regulamentar-regional: decregulreg
+  lei-organica: leiorg
+  declaracao-retificacao: dec-ret
+  acordao-tribunal-constitucional: ac

@@ -1,0 +1,126 @@
+{
+  "acts": [
+    {
+      "approved_title": "Código do Trabalho",
+      "article_states": {
+        "in_force": 611,
+        "repealed": 2,
+        "suspended": 2
+      },
+      "articles": 615,
+      "canonical_id": "eli/lei/7/2009/p",
+      "consolidation_date": "2025-03-27",
+      "divisions": 152,
+      "eli": "eli/lei/7/2009/p",
+      "name": "Código do Trabalho",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 2243,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 346,
+      "relations_by_type": {
+        "amendment_note": 9,
+        "amends": 323,
+        "declared_unconstitutional_fog": 2,
+        "rectifies": 8,
+        "repeals": 2,
+        "suspends": 2
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw"
+    },
+    {
+      "approved_title": "Código Penal",
+      "article_states": {
+        "in_force": 429,
+        "repealed": 9
+      },
+      "articles": 438,
+      "canonical_id": "eli/dec-lei/48/1995/p",
+      "consolidation_date": "2026-08-19",
+      "divisions": 110,
+      "eli": "eli/dec-lei/48/1995/p",
+      "name": "Código Penal",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "CÓDIGO PENAL"
+        }
+      ],
+      "numbers": 1046,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 512,
+      "relations_by_type": {
+        "amendment_note": 12,
+        "amends": 460,
+        "rectifies": 23,
+        "repeals": 17
+      },
+      "sitemap_lastmod": "2026-08-27",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1995-34437675",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw"
+    },
+    {
+      "approved_title": "Código Civil",
+      "article_states": {
+        "in_force": 2361,
+        "repealed": 44
+      },
+      "articles": 2405,
+      "canonical_id": "eli/dec-lei/47344/1966/p",
+      "consolidation_date": "2026-06-23",
+      "divisions": 490,
+      "eli": "eli/dec-lei/47344/1966/p",
+      "name": "Código Civil",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 645,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 1165,
+      "relations_by_type": {
+        "amendment_note": 26,
+        "amends": 1060,
+        "declared_unconstitutional_fog": 1,
+        "rectifies": 16,
+        "repeals": 62
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw"
+    }
+  ],
+  "corpus_tag": "prototype-3acts",
+  "manifest_path": "data/manifests/prototype-3acts.jsonl",
+  "manifest_sha256": "d9eb0ac12af5e7627294ba63517a88fc4727896772ae54231123b61503cfd0eb",
+  "version_token": "293j1VDuTrI4NTqwrPI2Yw"
+}

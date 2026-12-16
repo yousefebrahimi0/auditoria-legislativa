@@ -1,0 +1,20 @@
+# Object storage layout. Credentials are never stored here.
+# R2 is used only when R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
+# and R2_BUCKET are all set in the environment. Otherwise the local backend is used.
+bucket: auditoria-legislativa
+location_hint: ENAM
+endpoint_template: "https://{account_id}.r2.cloudflarestorage.com"
+region: auto
+storage_class: Standard
+key_layout:
+  raw: "raw/{source}/{yyyy}/{sha256}.{ext}"
+  meta: "raw/{source}/{yyyy}/{sha256}.{ext}.meta.json"
+  intermediate: "intermediate/{yyyy}/{sha256}"
+local:
+  root_env: LEGIAUDIT_STORAGE_DIR
+  default_root: .local/storage
+credentials:
+  account_id_env: R2_ACCOUNT_ID
+  access_key_env: R2_ACCESS_KEY_ID
+  secret_key_env: R2_SECRET_ACCESS_KEY
+  bucket_env: R2_BUCKET
