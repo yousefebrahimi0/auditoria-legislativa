@@ -1,8 +1,8 @@
-# Citation benchmark (draft)
+# Citation benchmark (frozen)
 
-This is a draft ground truth for the PT-PT citation parser. It is **not frozen**. The owner freezes it by editing [FREEZE.md](FREEZE.md). Until then every case is marked `AI-annotated (Grok 4.7), pending owner freeze`.
+Frozen on **16 December 2026** by owner Yousef Ebrahimi after a blind Grok 4.6 recheck. See [FREEZE.md](FREEZE.md) and [recheck/CORRECTIONS-APPLIED.md](recheck/CORRECTIONS-APPLIED.md).
 
-The file was written before any citation parser existed. Do not regenerate it from parser output.
+The file was written before any citation parser existed. Do not regenerate it from parser output. Any later parser fix motivated by a failure on this set must be checked on held-out cases outside the frozen 200.
 
 ## What a case is
 
@@ -133,7 +133,7 @@ Non-provisions are not citations: `Diário da República`, `Boletim do Trabalho 
 
 ## Scoring (what the checker should measure)
 
-Score only extracted references that overlap a benchmark span. Citations in text the benchmark did not mark are out of scope for this draft.
+Score only extracted references that overlap a benchmark span. Citations in text the benchmark did not mark are out of scope.
 
 Overlap: `intersection / gold_length >= 0.70` and `intersection / prediction_length >= 0.45`, in the same text unit.
 
@@ -147,4 +147,4 @@ Minimum before the checker is allowed to pass: precision ≥ 0.85, recall ≥ 0.
 
 ## Freeze
 
-[FREEZE.md](FREEZE.md) records the sha256 of `citations.jsonl`, `schema.json` and this README. A change to any of those files has to update FREEZE.md in the same commit. The status line stays `NOT FROZEN` until the owner replaces it.
+[FREEZE.md](FREEZE.md) records the sha256 of `citations.jsonl`, `schema.json` and this README. A change to any of those files has to update FREEZE.md in the same commit. The status line is `FROZEN`. Do not retune the parser against this set: a fix motivated by a frozen-set failure has to be checked on held-out cases that are not in `citations.jsonl`.

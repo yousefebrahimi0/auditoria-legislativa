@@ -10,7 +10,7 @@ As-of date for force / repeal / spent: **16 December 2026**.
 2. `scripts/annotate_blind_recheck.py` annotated every case from `blind_input.jsonl` and the legal sources only. Schema and README definitions were used; original answers, parser output and evaluation were not.
 3. Only after `second_annotations.jsonl` was written were the original expected fields opened for this report.
 
-`citations.jsonl` is unchanged. The owner decides what to adopt.
+`citations.jsonl` was unchanged at the time of this report. On 16 December 2026 the owner accepted the recommended corrections; they are applied in `citations.jsonl` and logged in [CORRECTIONS-APPLIED.md](CORRECTIONS-APPLIED.md).
 
 ## Agreement
 

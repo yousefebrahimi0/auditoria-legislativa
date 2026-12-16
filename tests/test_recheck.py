@@ -64,3 +64,12 @@ def test_recheck_report_exists():
     text = (RECHECK / "REPORT.md").read_text(encoding="utf-8")
     assert "Cohen" in text
     assert "disagreement" in text.lower()
+
+
+def test_corrections_applied_log_exists():
+    path = RECHECK / "CORRECTIONS-APPLIED.md"
+    assert path.is_file()
+    text = path.read_text(encoding="utf-8")
+    assert "b-035" in text
+    assert "Old status" in text
+    assert "New status" in text
