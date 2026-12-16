@@ -1,0 +1,37 @@
+# Access notes checked on 12 December 2026, plus the prototype URLs used in Phase 2.
+# store: false means the client must not write the response to git or to object storage.
+sources:
+  - id: dre
+    name: Diário da República Eletrónico
+    attribution: Diário da República Eletrónico, INCM
+    role: primary
+    store: true
+    base_url: https://diariodarepublica.pt/dr/
+    rate_limit_per_host_seconds: 1
+    user_agent_must_include: https://github.com/yousefebrahimi0/auditoria-legislativa
+    terms: Free universal access (DL 83/2016, art. 3) and the open-data regime (Lei 68/2021).
+  - id: dre-sitemap
+    name: DR sitemaps
+    role: discovery
+    store: true
+    base_url: https://files.diariodarepublica.pt/sitemap/sitemap.xml
+    consolidated_sitemap: https://files.diariodarepublica.pt/sitemap/legislacao-consolidada-sitemap-1.xml
+    rate_limit_per_host_seconds: 1
+  - id: dre-eli
+    name: DR ELI
+    role: canonical_id
+    store: false
+    base_url: https://data.dre.pt/eli/
+    note: Act-level ELI resolves for the 1st series from 2 January 1991. Older acts use the pt: fallback id.
+  - id: pgdl
+    name: PGD Lisboa
+    role: compare_only
+    store: false
+    base_url: https://www.pgdlisboa.pt/leis/
+    note: Compare only. Never store the text. Reuse terms were not found.
+  - id: tc
+    name: Tribunal Constitucional website
+    role: compare_only
+    store: false
+    base_url: https://www.tribunalconstitucional.pt/
+    note: Compare only. FOG rulings used by the audit are the ones published in the DR 1st series.

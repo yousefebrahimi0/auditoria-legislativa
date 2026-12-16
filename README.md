@@ -1,2 +1,127 @@
-# auditoria-legislativa
-Audit of Portuguese (PT-PT) legislation for broken references, numbering, temporal, logical and editorial defects, with Lean 4 checks.
+# Auditoria Legislativa
+
+Independent audit of Portuguese law (national, and the Açores and Madeira decrees published in the Diário da República) for broken references, numbering errors, temporal mistakes, logical defects and editorial defects.
+
+This is not legal advice and it is not an official text. The electronic edition of the Diário da República is the authentic source. A defect in a DRE consolidation can be a consolidation slip rather than a defect in the enacted text.
+
+**Status: Phase 2 in progress.** The repository, the data model, storage, a three-act prototype and a Lean 4 skeleton are in place. The citation benchmark, the contract-test gate, the full crawl and the detectors are not.
+
+## What is in the prototype
+
+Three current consolidated acts:
+
+- Código do Trabalho (Lei n.º 7/2009)
+- Código Penal (Decreto-Lei n.º 48/95)
+- Código Civil (Decreto-Lei n.º 47344/66)
+
+Counts are in [`reports/prototype-3acts.json`](reports/prototype-3acts.json). Only findings with status `published` will be counted in headline numbers. There are no findings yet.
+
+## What to trust
+
+Nothing in this phase is a reviewed legal finding. Lean proves that the declared fault list matches the extracted model for one frozen act. Today that list is empty. It does not prove that the law is wrong, and it does not prove that the parser read the official text correctly. See [METHODOLOGY.md](METHODOLOGY.md).
+
+## Sources and terms
+
+| Source | Role |
+| --- | --- |
+| Diário da República Eletrónico, INCM | Primary. Current consolidated texts and relations. |
+| DR sitemaps on files.diariodarepublica.pt | Discovery. One sitemap lists the consolidated acts. |
+| DR ELI (`data.dre.pt`) | Canonical ids from 1991. Not a data API. |
+| PGD Lisboa | Compare only. Text is never stored. |
+| Tribunal Constitucional website | Compare only. Text is never stored. FOG rulings are taken from the DR, where they are published. |
+
+Details, rate limits and the compare-only flag are in [`config/sources.yml`](config/sources.yml).
+
+## Data model
+
+Each act file is the current consolidated text: metadata, numbering bodies, divisions, articles and numbers. There is no point-in-time version history.
+
+A diploma can hold more than one article sequence that starts at 1. The approving decree and the code in its annex are different numbering bodies, so `dec__art_1` and `anx__art_1` are different provisions.
+
+Canonical ids use the ELI path when the consolidated record publishes one (`eli/lei/7/2009/p`, and `eli/dec-lei/47344/1966/p` for the Civil Code). The 1966 publication ELI, without `/cons/`, still redirects to the DRE error page. If a record has no ELI, the id is `pt:{type}:{number}:{year}:dr{id}`.
+
+Relations cover amendments, rectifications (retificação), republications (republicação), repeals with effective dates, suspensions, DRE amendment notes, and Constitutional Court rulings with força obrigatória geral. Each snapshot records the DRE `versionToken` and the sitemap `lastmod`.
+
+Reference statuses (`resolved`, `missing`, `repealed`, `pending_repeal`, `ambiguous`, `historical`, `eu`, `external_named`, `not_ingested`, `unverifiable_structure`) are in the model. The citation parser is later work, so prototype acts have an empty reference list.
+
+## Storage
+
+The repository holds compressed normalised JSON (`.json.zst`), relations, manifests and docs. Raw responses go to object storage, never to git. Git LFS is not used.
+
+- Local backend: `.local/storage` (or `LEGIAUDIT_STORAGE_DIR`). This is what tests and CI use.
+- Cloudflare R2 backend: used only when `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET` are all set. The bucket is `auditoria-legislativa` (location ENAM). The endpoint is `https://<account id>.r2.cloudflarestorage.com`. No credential belongs in the repo.
+
+`legiaudit fetch-raw <sha256|prototype-3acts>` reads the manifest and checks sha256.
+
+To turn real R2 uploads on, the owner needs to:
+
+1. In the Cloudflare dashboard, create an R2 API token that can read and write objects in the bucket `auditoria-legislativa`.
+2. Copy the Cloudflare account id.
+3. Add four GitHub Actions secrets on this repository: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` (`auditoria-legislativa`).
+4. For a local upload, export the same four variables and run `uv run legiaudit collect-prototype`.
+
+The prototype raw bytes collected in development are not in git. Populating R2 means running that command in an environment where the four variables are set. Until then the manifest names the keys, and the normalised corpus in `data/` is what the repository contains.
+
+## Reproduce
+
+```bash
+uv sync --locked
+uv run legiaudit validate
+uv run pytest
+# live collection (about one request per second; writes .local/storage and data/)
+uv run legiaudit collect-prototype
+# Lean, from the frozen corpus hash only
+cd lean && lake build
+python3 ../scripts/check_lean.py --all
+```
+
+## Layout
+
+```
+config/          sources, scope, act types, taxonomy, storage (no secrets)
+src/legiaudit/   model, storage, DRE client, normaliser, relations, CLI
+schemas/         JSON Schema generated from the model
+data/            normalised .json.zst, relations, manifests
+lean/            Lake project, kernel, one generated shard
+reports/         prototype counts
+tests/           offline tests, including the compare-only lint
+```
+
+## Licences
+
+Code is Apache-2.0 ([LICENSE](LICENSE)). The dataset and findings are CC BY 4.0 ([LICENSE-DATA](LICENSE-DATA)).
+
+Any use, including the press, must credit Yousef Ebrahimi and link to this repository, in any reasonable manner. Suggested line:
+
+> Source: Auditoria Legislativa by Yousef Ebrahimi, https://github.com/yousefebrahimi0/auditoria-legislativa (CC BY 4.0)
+
+Official legislative texts are not copyrighted in Portugal (Código do Direito de Autor e dos Direitos Conexos, art. 8.º). The attribution applies to this project's dataset, annotations and findings.
+
+## Corrections
+
+See [CORRECTIONS.md](CORRECTIONS.md) for finding statuses, the v4 false-positive taxonomy and the log of changes to published numbers. To report a wrong verdict once findings exist, open an issue with the canonical id, the quoted text and the status you think is right.
+
+## Related work
+
+These projects were read for ideas. No code and no data are copied from them.
+
+- [leis-portugal](https://github.com/joaobarrosodev/leis-portugal) (joaobarrosodev) is a corpus and retrieval project, not an auditor.
+- [portugalean](https://github.com/microchipgnu/portugalean) (microchipgnu) checks cross-references in DRE consolidated legislation with Lean.
+- [pt_lean](https://github.com/luistodobom/pt_lean) (luistodobom) is a citation-graph linter plus a partial formalisation of substantive rules.
+
+The audit is inspired by [lean-ch-law](https://github.com/swissspidy/lean-ch-law).
+
+## Assumptions made in Phase 2
+
+- DRE has no public API. The client posts to the OutSystems screen services the consolidated page uses, and reads API versions from the current scripts.
+- Article numbers (`1 - …`) are split only when they form a sequence that starts at 1 with no gaps. Otherwise the text stays on the article. Alíneas are not split yet.
+- DRE `VersaoEstadoId` 6 is treated as in force, 4 as repealed and 2 as suspended, from the Labour Code timeline (revogações versus suspensões). Other ids stay `unknown`. The raw id is kept.
+- Relation verbs DRE emits beyond the core set are stored as `suspends`, `amendment_note` and `entry_into_force` instead of being folded into repeals.
+- A modifying act's canonical id is `pt:{type}:{number}:dr{id}` until that act is itself ingested. ELI is not invented for it.
+- The Lean shard is the Código do Trabalho. It builds only from the sha256 of `data/manifests/prototype-3acts.jsonl`. `decide` proves the fault list is empty. It is not used to recompute the length of the 615-element article list, which exceeds Lean's recursion limit; that count is locked in `lean/shard_meta.json` and checked in Python.
+- A direct child of the diploma that is not the signature or the preamble is its own numbering body. The Labour Code and the Civil Code use the label `Anexo`. The Penal Code uses the heading `CÓDIGO PENAL` for the same role, and the text of artigo 1.º says the code is published in annex.
+- Republicação annexes are compared when a relation or a division title says so. None of the three timelines used a `Republica` verb. Retificações are present. The approving-decree versus annex check still runs.
+- Act names are taken from the approving sentence (`É aprovado o …`) or, failing that, from a leading `O Código …` in artigo 1.º of the decree.
+- Sitemap `lastmod` values are stored as published. On the consolidated sitemap they are often a single bulk date, not the consolidation date. `consolidation_date` from DRE is stored separately.
+- A partial set of `R2_*` variables is an error. All four, or none.
+- After each act the collector writes `.local/checkpoints/prototype-3acts.json`. A later run with the same DRE `versionToken` reuses those stored responses. A new token, or a missing object, fetches the act again. The sitemap is still requested on every run.

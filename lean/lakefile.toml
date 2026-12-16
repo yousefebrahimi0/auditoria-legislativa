@@ -1,0 +1,6 @@
+name = "AuditoriaLegislativa"
+version = "0.2.0"
+defaultTargets = ["AuditoriaLegislativa"]
+
+[[lean_lib]]
+name = "AuditoriaLegislativa"

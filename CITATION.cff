@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: Auditoria Legislativa
+message: >-
+  If you use this software or dataset, please cite it. Suggested attribution
+  for the dataset and findings: Source: Auditoria Legislativa by Yousef
+  Ebrahimi, https://github.com/yousefebrahimi0/auditoria-legislativa (CC BY 4.0)
+type: software
+authors:
+  - family-names: Ebrahimi
+    given-names: Yousef
+repository-code: https://github.com/yousefebrahimi0/auditoria-legislativa
+url: https://github.com/yousefebrahimi0/auditoria-legislativa
+license: Apache-2.0
+version: 0.2.0
+date-released: 2026-12-16
+abstract: >-
+  Independent audit of Portuguese (PT-PT) consolidated legislation for broken
+  references and for numbering, temporal, logical and editorial defects.
+  Phase 2 is in progress: repository, data model, storage, a three-act
+  Diário da República prototype and a Lean 4 skeleton.

@@ -1,0 +1,786 @@
+{
+  "$defs": {
+    "Article": {
+      "additionalProperties": false,
+      "properties": {
+        "body_id": {
+          "title": "Body Id",
+          "type": "string"
+        },
+        "dre_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dre Notes",
+          "type": "array"
+        },
+        "eId": {
+          "title": "Eid",
+          "type": "string"
+        },
+        "entry_into_force": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Into Force"
+        },
+        "epigrafe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Epigrafe"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "string"
+        },
+        "numbers": {
+          "items": {
+            "$ref": "#/$defs/ProvisionNumber"
+          },
+          "title": "Numbers",
+          "type": "array"
+        },
+        "numbers_split": {
+          "default": false,
+          "title": "Numbers Split",
+          "type": "boolean"
+        },
+        "parent_eId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Eid"
+        },
+        "source_fragment_id": {
+          "title": "Source Fragment Id",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/ProvisionState"
+        },
+        "suffix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suffix"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "versao_estado_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versao Estado Id"
+        }
+      },
+      "required": [
+        "eId",
+        "body_id",
+        "label",
+        "number",
+        "text",
+        "state",
+        "source_fragment_id"
+      ],
+      "title": "Article",
+      "type": "object"
+    },
+    "Division": {
+      "additionalProperties": false,
+      "properties": {
+        "body_id": {
+          "title": "Body Id",
+          "type": "string"
+        },
+        "dre_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dre Notes",
+          "type": "array"
+        },
+        "eId": {
+          "title": "Eid",
+          "type": "string"
+        },
+        "entry_into_force": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Into Force"
+        },
+        "epigrafe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Epigrafe"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "parent_eId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Eid"
+        },
+        "source_fragment_id": {
+          "title": "Source Fragment Id",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/ProvisionState"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "versao_estado_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versao Estado Id"
+        }
+      },
+      "required": [
+        "eId",
+        "body_id",
+        "kind",
+        "label",
+        "state",
+        "source_fragment_id"
+      ],
+      "title": "Division",
+      "type": "object"
+    },
+    "NumberingBody": {
+      "additionalProperties": false,
+      "description": "One article sequence inside a diploma.\n\nThe approving decree and an annexed code each start at artigo 1.\u00ba.\nProvision ids include ``id`` so those articles stay distinct.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/NumberingBodyKind"
+        },
+        "root_fragment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Root Fragment Id"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title"
+      ],
+      "title": "NumberingBody",
+      "type": "object"
+    },
+    "NumberingBodyKind": {
+      "enum": [
+        "approving_decree",
+        "annex",
+        "table",
+        "other"
+      ],
+      "title": "NumberingBodyKind",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "fetched_at": {
+          "format": "date-time",
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "http_status": {
+          "title": "Http Status",
+          "type": "integer"
+        },
+        "parser_version": {
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "raw_sha256": {
+          "title": "Raw Sha256",
+          "type": "string"
+        },
+        "sitemap_lastmod": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sitemap Lastmod"
+        },
+        "source": {
+          "const": "dre",
+          "default": "dre",
+          "title": "Source",
+          "type": "string"
+        },
+        "storage_key": {
+          "title": "Storage Key",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "version_token": {
+          "title": "Version Token",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "fetched_at",
+        "http_status",
+        "version_token",
+        "parser_version",
+        "raw_sha256",
+        "storage_key"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ProvisionNumber": {
+      "additionalProperties": false,
+      "properties": {
+        "eId": {
+          "title": "Eid",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "eId",
+        "number",
+        "text"
+      ],
+      "title": "ProvisionNumber",
+      "type": "object"
+    },
+    "ProvisionState": {
+      "enum": [
+        "in_force",
+        "repealed",
+        "suspended",
+        "unknown"
+      ],
+      "title": "ProvisionState",
+      "type": "string"
+    },
+    "RawArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "role": {
+          "enum": [
+            "sitemap",
+            "diploma",
+            "tree",
+            "timeline"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "provenance"
+      ],
+      "title": "RawArtifact",
+      "type": "object"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "description": "A citation span. Phase 2 stores the shape; the parser fills it later.",
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "raw": {
+          "title": "Raw",
+          "type": "string"
+        },
+        "source_eId": {
+          "title": "Source Eid",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReferenceStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "target_canonical_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Canonical Id"
+        },
+        "target_eId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Eid"
+        }
+      },
+      "required": [
+        "id",
+        "source_eId",
+        "raw"
+      ],
+      "title": "Reference",
+      "type": "object"
+    },
+    "ReferenceStatus": {
+      "description": "How a citation was resolved. Unclear cases stay out of the candidate list.",
+      "enum": [
+        "resolved",
+        "missing",
+        "repealed",
+        "pending_repeal",
+        "ambiguous",
+        "historical",
+        "eu",
+        "external_named",
+        "not_ingested",
+        "unverifiable_structure"
+      ],
+      "title": "ReferenceStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "approved_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved Title"
+    },
+    "articles": {
+      "items": {
+        "$ref": "#/$defs/Article"
+      },
+      "title": "Articles",
+      "type": "array"
+    },
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/RawArtifact"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "canonical_id": {
+      "title": "Canonical Id",
+      "type": "string"
+    },
+    "consolidated_key": {
+      "title": "Consolidated Key",
+      "type": "string"
+    },
+    "consolidation_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Consolidation Date"
+    },
+    "designacao": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Designacao"
+    },
+    "divisions": {
+      "items": {
+        "$ref": "#/$defs/Division"
+      },
+      "title": "Divisions",
+      "type": "array"
+    },
+    "dr_diploma_frag_id": {
+      "title": "Dr Diploma Frag Id",
+      "type": "string"
+    },
+    "dr_diploma_legis_id": {
+      "title": "Dr Diploma Legis Id",
+      "type": "string"
+    },
+    "dre_consolidation_state_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dre Consolidation State Id"
+    },
+    "eli": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Eli"
+    },
+    "eli_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Eli Type"
+    },
+    "eli_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Eli Url"
+    },
+    "fetched_at": {
+      "format": "date-time",
+      "title": "Fetched At",
+      "type": "string"
+    },
+    "issuer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Issuer"
+    },
+    "number": {
+      "title": "Number",
+      "type": "string"
+    },
+    "numbering_bodies": {
+      "items": {
+        "$ref": "#/$defs/NumberingBody"
+      },
+      "title": "Numbering Bodies",
+      "type": "array"
+    },
+    "publication_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Publication Date"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/Reference"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "region": {
+      "enum": [
+        "p",
+        "a",
+        "m"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "series": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Series"
+    },
+    "sitemap_lastmod": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sitemap Lastmod"
+    },
+    "source_url": {
+      "title": "Source Url",
+      "type": "string"
+    },
+    "sumario": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sumario"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "type_slug": {
+      "title": "Type Slug",
+      "type": "string"
+    },
+    "version_token": {
+      "title": "Version Token",
+      "type": "string"
+    },
+    "year": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Year"
+    }
+  },
+  "required": [
+    "canonical_id",
+    "type_slug",
+    "number",
+    "region",
+    "title",
+    "dr_diploma_legis_id",
+    "dr_diploma_frag_id",
+    "consolidated_key",
+    "source_url",
+    "version_token",
+    "fetched_at",
+    "numbering_bodies",
+    "divisions",
+    "articles",
+    "artifacts"
+  ],
+  "title": "Act",
+  "type": "object"
+}

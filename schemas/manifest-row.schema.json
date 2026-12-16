@@ -1,0 +1,125 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "bytes": {
+      "title": "Bytes",
+      "type": "integer"
+    },
+    "canonical_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Canonical Id"
+    },
+    "corpus_tag": {
+      "title": "Corpus Tag",
+      "type": "string"
+    },
+    "fetched_at": {
+      "format": "date-time",
+      "title": "Fetched At",
+      "type": "string"
+    },
+    "repo_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repo Path"
+    },
+    "role": {
+      "enum": [
+        "sitemap",
+        "diploma",
+        "tree",
+        "timeline",
+        "normalized",
+        "relations"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "sha256": {
+      "title": "Sha256",
+      "type": "string"
+    },
+    "sitemap_lastmod": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sitemap Lastmod"
+    },
+    "source": {
+      "enum": [
+        "dre",
+        "repo"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "storage_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Storage Key"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Url"
+    },
+    "version_token": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Version Token"
+    }
+  },
+  "required": [
+    "corpus_tag",
+    "role",
+    "sha256",
+    "fetched_at",
+    "bytes",
+    "source"
+  ],
+  "title": "CorpusManifestRow",
+  "type": "object"
+}

@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check src tests
+      - name: Tests
+        run: uv run pytest
+      - name: Validate corpus
+        run: uv run legiaudit validate
+      - name: Reject Git LFS
+        run: |
+          if git check-attr -a -- $(git ls-files) | grep -q 'filter: lfs'; then
+            echo "git-lfs is not allowed"
+            exit 1
+          fi
+          if [ -f .gitattributes ] && grep -q 'filter=lfs' .gitattributes; then
+            echo "git-lfs is not allowed"
+            exit 1
+          fi

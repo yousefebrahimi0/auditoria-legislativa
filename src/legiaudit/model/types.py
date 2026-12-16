@@ -1,0 +1,251 @@
+"""Data model for current consolidated texts, relations and findings.
+
+Point-in-time version history is out of scope. Each act holds the latest DRE
+consolidation only. Relation rows keep the links, dates and targets needed to
+explain that text later.
+"""
+
+from datetime import date, datetime
+from enum import StrEnum
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class ReferenceStatus(StrEnum):
+    """How a citation was resolved. Unclear cases stay out of the candidate list."""
+
+    resolved = "resolved"
+    missing = "missing"
+    repealed = "repealed"
+    pending_repeal = "pending_repeal"
+    ambiguous = "ambiguous"
+    historical = "historical"
+    eu = "eu"
+    external_named = "external_named"
+    not_ingested = "not_ingested"
+    unverifiable_structure = "unverifiable_structure"
+
+
+class FindingStatus(StrEnum):
+    candidate = "candidate"
+    reviewed = "reviewed"
+    rechecked = "re-checked"
+    proven_in_lean = "proven in Lean"
+    published = "published"
+    corrected = "corrected"
+
+
+class TaxonomyClass(StrEnum):
+    confirmed_enacted_defect = "confirmed_enacted_defect"
+    consolidation_slip = "consolidation_slip"
+    rectified_or_republished = "rectified_or_republished"
+    repealed_placeholder = "repealed_placeholder"
+    tagging_parser_gap = "tagging_parser_gap"
+    editorial = "editorial"
+    intent_obvious = "intent_obvious"
+    silent_edit = "silent_edit"
+    eu_transposition_gap = "eu_transposition_gap"
+    saving_clause = "saving_clause"
+    reference_redirected = "reference_redirected"
+    numbering_body_mixup = "numbering_body_mixup"
+    quoted_amending_text = "quoted_amending_text"
+    spent_provision = "spent_provision"
+    dre_state_conflict = "dre_state_conflict"
+    non_provision_number = "non_provision_number"
+    regional_or_series_mismatch = "regional_or_series_mismatch"
+    regional_application = "regional_application"
+
+
+class RelationType(StrEnum):
+    amends = "amends"
+    rectifies = "rectifies"
+    republishes = "republishes"
+    repeals = "repeals"
+    suspends = "suspends"
+    transposes = "transposes"
+    declared_unconstitutional_fog = "declared_unconstitutional_fog"
+    amendment_note = "amendment_note"
+    entry_into_force = "entry_into_force"
+
+
+class ProvisionState(StrEnum):
+    in_force = "in_force"
+    repealed = "repealed"
+    suspended = "suspended"
+    unknown = "unknown"
+
+
+class NumberingBodyKind(StrEnum):
+    approving_decree = "approving_decree"
+    annex = "annex"
+    table = "table"
+    other = "other"
+
+
+class _Model(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Provenance(_Model):
+    source: Literal["dre"] = "dre"
+    url: str
+    fetched_at: datetime
+    http_status: int
+    version_token: str
+    sitemap_lastmod: date | None = None
+    parser_version: str
+    raw_sha256: str
+    storage_key: str
+
+
+class RawArtifact(_Model):
+    role: Literal["sitemap", "diploma", "tree", "timeline"]
+    provenance: Provenance
+
+
+class NumberingBody(_Model):
+    """One article sequence inside a diploma.
+
+    The approving decree and an annexed code each start at artigo 1.º.
+    Provision ids include ``id`` so those articles stay distinct.
+    """
+
+    id: str
+    kind: NumberingBodyKind
+    title: str
+    root_fragment_id: str | None = None
+
+
+class ProvisionNumber(_Model):
+    eId: str
+    number: str
+    text: str
+
+
+class Division(_Model):
+    eId: str
+    body_id: str
+    parent_eId: str | None = None
+    kind: str
+    label: str
+    epigrafe: str | None = None
+    text: str | None = None
+    state: ProvisionState
+    versao_estado_id: str | None = None
+    entry_into_force: date | None = None
+    dre_notes: list[str] = Field(default_factory=list)
+    source_fragment_id: str
+
+
+class Article(_Model):
+    eId: str
+    body_id: str
+    parent_eId: str | None = None
+    label: str
+    number: str
+    suffix: str | None = None
+    epigrafe: str | None = None
+    text: str
+    numbers: list[ProvisionNumber] = Field(default_factory=list)
+    numbers_split: bool = False
+    state: ProvisionState
+    versao_estado_id: str | None = None
+    entry_into_force: date | None = None
+    dre_notes: list[str] = Field(default_factory=list)
+    source_fragment_id: str
+
+
+class Reference(_Model):
+    """A citation span. Phase 2 stores the shape; the parser fills it later."""
+
+    id: str
+    source_eId: str
+    raw: str
+    start: int | None = None
+    end: int | None = None
+    status: ReferenceStatus | None = None
+    target_canonical_id: str | None = None
+    target_eId: str | None = None
+    note: str | None = None
+
+
+class Act(_Model):
+    schema_version: Literal["1"] = "1"
+    canonical_id: str
+    eli: str | None = None
+    eli_url: str | None = None
+    type_slug: str
+    eli_type: str | None = None
+    number: str
+    year: int | None = None
+    region: Literal["p", "a", "m"]
+    title: str
+    approved_title: str | None = None
+    designacao: str | None = None
+    sumario: str | None = None
+    issuer: str | None = None
+    series: str | None = None
+    publication_date: date | None = None
+    consolidation_date: date | None = None
+    dre_consolidation_state_id: str | None = None
+    dr_diploma_legis_id: str
+    dr_diploma_frag_id: str
+    consolidated_key: str
+    source_url: str
+    version_token: str
+    sitemap_lastmod: date | None = None
+    fetched_at: datetime
+    numbering_bodies: list[NumberingBody]
+    divisions: list[Division]
+    articles: list[Article]
+    references: list[Reference] = Field(default_factory=list)
+    artifacts: list[RawArtifact]
+
+
+class Relation(_Model):
+    schema_version: Literal["1"] = "1"
+    id: str
+    type: RelationType
+    dre_note: str
+    source_canonical_id: str
+    source_label: str
+    source_type: str | None = None
+    source_number: str | None = None
+    source_dr_id: str | None = None
+    source_url: str | None = None
+    target_canonical_id: str
+    publication_date: date | None = None
+    effective_date: date | None = None
+    affected_label: str | None = None
+    affected_path: str | None = None
+    target_fragment_version_id: str | None = None
+    version_token: str
+    sitemap_lastmod: date | None = None
+    provenance: Provenance
+
+
+class Finding(_Model):
+    schema_version: Literal["1"] = "1"
+    id: str
+    status: FindingStatus
+    taxonomy_class: TaxonomyClass
+    summary: str
+    canonical_id: str | None = None
+    eId: str | None = None
+    sits_in: Literal["enacted_text", "dre_consolidation", "unknown"] = "unknown"
+
+
+class CorpusManifestRow(_Model):
+    corpus_tag: str
+    canonical_id: str | None = None
+    role: Literal["sitemap", "diploma", "tree", "timeline", "normalized", "relations"]
+    sha256: str
+    url: str | None = None
+    fetched_at: datetime
+    version_token: str | None = None
+    sitemap_lastmod: date | None = None
+    storage_key: str | None = None
+    repo_path: str | None = None
+    bytes: int
+    source: Literal["dre", "repo"]

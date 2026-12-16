@@ -1,0 +1,257 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "fetched_at": {
+          "format": "date-time",
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "http_status": {
+          "title": "Http Status",
+          "type": "integer"
+        },
+        "parser_version": {
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "raw_sha256": {
+          "title": "Raw Sha256",
+          "type": "string"
+        },
+        "sitemap_lastmod": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sitemap Lastmod"
+        },
+        "source": {
+          "const": "dre",
+          "default": "dre",
+          "title": "Source",
+          "type": "string"
+        },
+        "storage_key": {
+          "title": "Storage Key",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "version_token": {
+          "title": "Version Token",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "fetched_at",
+        "http_status",
+        "version_token",
+        "parser_version",
+        "raw_sha256",
+        "storage_key"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "RelationType": {
+      "enum": [
+        "amends",
+        "rectifies",
+        "republishes",
+        "repeals",
+        "suspends",
+        "transposes",
+        "declared_unconstitutional_fog",
+        "amendment_note",
+        "entry_into_force"
+      ],
+      "title": "RelationType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "affected_label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Affected Label"
+    },
+    "affected_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Affected Path"
+    },
+    "dre_note": {
+      "title": "Dre Note",
+      "type": "string"
+    },
+    "effective_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective Date"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "publication_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Publication Date"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sitemap_lastmod": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sitemap Lastmod"
+    },
+    "source_canonical_id": {
+      "title": "Source Canonical Id",
+      "type": "string"
+    },
+    "source_dr_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Dr Id"
+    },
+    "source_label": {
+      "title": "Source Label",
+      "type": "string"
+    },
+    "source_number": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Number"
+    },
+    "source_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Type"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Url"
+    },
+    "target_canonical_id": {
+      "title": "Target Canonical Id",
+      "type": "string"
+    },
+    "target_fragment_version_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Fragment Version Id"
+    },
+    "type": {
+      "$ref": "#/$defs/RelationType"
+    },
+    "version_token": {
+      "title": "Version Token",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "dre_note",
+    "source_canonical_id",
+    "source_label",
+    "target_canonical_id",
+    "version_token",
+    "provenance"
+  ],
+  "title": "Relation",
+  "type": "object"
+}
