@@ -1,4 +1,4 @@
-"""The parser is scored against the draft benchmark and does not rewrite it."""
+"""The parser is scored against the frozen benchmark and does not rewrite it."""
 
 import importlib.util
 from pathlib import Path

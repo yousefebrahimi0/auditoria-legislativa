@@ -1,7 +1,8 @@
-"""Score the citation parser against the draft benchmark.
+"""Score the citation parser against the frozen benchmark.
 
 Predictions that do not overlap a benchmark span are out of scope.
 Thresholds are the ones documented in benchmark/README.md.
+Do not change parser code to chase this set; check held-out cases instead.
 """
 
 from __future__ import annotations
