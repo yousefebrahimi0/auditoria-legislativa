@@ -15,3 +15,83 @@ prototype:
       url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1995-34437675
     - name: Código Civil
       url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075
+# Extra consolidated acts for the citation benchmark. Not the contract-test gate
+# and not the full crawl. Collected with the same polite client, stored locally.
+citation_sample:
+  corpus_tag: citation-sample
+  acts:
+    - name: Código de Processo Civil
+      why: Approving law versus annexed code, redirection and ranges
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575
+    - name: Código de Processo Penal
+      why: Pre-1991 decree-law (1987), approving decree versus annex
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1987-34570075
+    - name: Código do Procedimento Administrativo
+      why: Annexed code with internal references and EU-era drafting
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-105602322
+    - name: Código dos Contratos Públicos
+      why: Annex-heavy code and directives
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34455475
+    - name: Código das Sociedades Comerciais
+      why: Pre-1991 (1986) code with cross-references
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1986-34443975
+    - name: Código do Registo Predial
+      why: Pre-1991 registry code, non-provision inscription numbers
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1984-34544675
+    - name: Estatuto dos Benefícios Fiscais
+      why: Pre-1991 statute with transitional and spent rules
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1989-34554075
+    - name: Código do Notariado
+      why: Annexed code, references to other codes
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1995-34509175
+    - name: Lei Geral Tributária
+      why: Cross-code citations and repeal wording
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1998-34438775
+    - name: Lei 83/2017
+      why: EU directives and regulations in a live national act
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2017-108024643
+    - name: Lei 23/2007
+      why: External numbered acts and EU law in the foreigners regime
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445
+    - name: Constituição
+      why: Pre-ELI fundamental law, heavy internal citation
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-aprovacao-constituicao/1976-34520775
+    - name: DLR 6/2024/M
+      why: Madeira /M budget act, spent one-year rules
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2024-873785819
+    - name: DLR 35/2006/M
+      why: Madeira decree that adapts a national regime
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2006-121276176
+    - name: DLR 24/2022/M
+      why: Madeira paths regime, regional numbering and non-provision places
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2022-923350361
+    - name: DLR 5/2023/A
+      why: Açores /A decree with internal and external citations
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2023-207883348
+    - name: DLR 54/2006/A
+      why: Açores /A organic statute
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2006-34535175
+    - name: DRR 24/2000/A
+      why: Açores regional regulatory decree
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/2000-66476864
+    - name: Portaria 328/2024/1
+      why: Series suffix /1, not a region code
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2024-910746985
+    - name: Portaria 82/2025/2
+      why: Series suffix /2
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2025-1168660675
+    - name: Regulamento de Sinalização do Trânsito
+      why: Annex-heavy traffic regulation, road and sign numbers
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/1998-169035729
+    - name: Estatuto das Estradas da Rede Rodoviária Nacional
+      why: Road numbers that are not provisions
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2015-105652086
+    - name: Lei 52/2015
+      why: Act that revokes and redirects an earlier regime
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2015-125276212
+    - name: DL 44/2005
+      why: Amending decree that quotes Código da Estrada text
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2005-150903352
+    - name: Orçamento do Estado para 2025
+      why: Spent budget-year rules and future-dated clauses
+      url: https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2024-902119318

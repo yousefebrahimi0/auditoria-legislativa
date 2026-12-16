@@ -26,8 +26,17 @@
         }
       ],
       "numbers": 2243,
-      "references": 0,
-      "references_by_status": {},
+      "references": 1096,
+      "references_by_status": {
+        "ambiguous": 8,
+        "eu": 15,
+        "external_named": 5,
+        "historical": 18,
+        "missing": 10,
+        "not_ingested": 16,
+        "repealed": 4,
+        "resolved": 1020
+      },
       "relations": 346,
       "relations_by_type": {
         "amendment_note": 9,
@@ -66,8 +75,16 @@
         }
       ],
       "numbers": 1046,
-      "references": 0,
-      "references_by_status": {},
+      "references": 568,
+      "references_by_status": {
+        "ambiguous": 8,
+        "eu": 1,
+        "external_named": 1,
+        "historical": 8,
+        "missing": 22,
+        "not_ingested": 9,
+        "resolved": 519
+      },
       "relations": 512,
       "relations_by_type": {
         "amendment_note": 12,
@@ -104,8 +121,16 @@
         }
       ],
       "numbers": 645,
-      "references": 0,
-      "references_by_status": {},
+      "references": 894,
+      "references_by_status": {
+        "ambiguous": 148,
+        "external_named": 1,
+        "historical": 3,
+        "missing": 3,
+        "not_ingested": 6,
+        "repealed": 2,
+        "resolved": 731
+      },
       "relations": 1165,
       "relations_by_type": {
         "amendment_note": 26,
@@ -121,6 +146,6 @@
   ],
   "corpus_tag": "prototype-3acts",
   "manifest_path": "data/manifests/prototype-3acts.jsonl",
-  "manifest_sha256": "d9eb0ac12af5e7627294ba63517a88fc4727896772ae54231123b61503cfd0eb",
+  "manifest_sha256": "5f325eeca05743fbb07579f33ee06f43c928e386127f9e8f1d662487b9d5f941",
   "version_token": "293j1VDuTrI4NTqwrPI2Yw"
 }

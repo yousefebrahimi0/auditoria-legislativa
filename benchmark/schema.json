@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yousefebrahimi0/auditoria-legislativa/benchmark/schema.json",
+  "title": "PT-PT citation benchmark case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "act_id",
+    "act_number",
+    "source_eid",
+    "source_article",
+    "source_suffix",
+    "source_number",
+    "source_number_eid",
+    "span",
+    "span_start",
+    "span_end",
+    "is_citation",
+    "hard_case_tag",
+    "status",
+    "structure",
+    "provenance",
+    "unsure",
+    "sample_seed",
+    "sample_key",
+    "unit_sha256"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^b-[0-9]{3}$"},
+    "act_id": {"type": "string", "minLength": 1},
+    "act_number": {"type": ["string", "null"]},
+    "source_eid": {"type": "string", "minLength": 1},
+    "source_article": {"type": "string", "minLength": 1},
+    "source_suffix": {"type": ["string", "null"]},
+    "source_number": {"type": ["string", "null"]},
+    "source_number_eid": {"type": ["string", "null"]},
+    "span": {"type": "string", "minLength": 1},
+    "span_start": {"type": "integer", "minimum": 0},
+    "span_end": {"type": "integer", "minimum": 1},
+    "is_citation": {"type": "boolean"},
+    "hard_case_tag": {"type": "string", "minLength": 1},
+    "status": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "resolved",
+        "missing",
+        "repealed",
+        "pending_repeal",
+        "ambiguous",
+        "historical",
+        "eu",
+        "external_named",
+        "not_ingested",
+        "unverifiable_structure"
+      ]
+    },
+    "structure": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["target_act", "numbering_body", "relative", "selectors"],
+      "properties": {
+        "target_act": {"type": "string", "minLength": 1},
+        "numbering_body": {"type": ["string", "null"]},
+        "relative": {
+          "type": ["string", "null"],
+          "enum": [
+            null,
+            "previous_article",
+            "next_article",
+            "this_article",
+            "previous_number",
+            "next_number",
+            "previous_numbers",
+            "this_act"
+          ]
+        },
+        "selectors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "article",
+              "suffix",
+              "number",
+              "alinea",
+              "subalinea",
+              "article_end",
+              "number_end",
+              "alinea_end"
+            ],
+            "properties": {
+              "article": {"type": ["string", "null"]},
+              "suffix": {"type": ["string", "null"]},
+              "number": {"type": ["string", "null"]},
+              "alinea": {"type": ["string", "null"]},
+              "subalinea": {"type": ["string", "null"]},
+              "article_end": {"type": ["string", "null"]},
+              "number_end": {"type": ["string", "null"]},
+              "alinea_end": {"type": ["string", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "provenance": {"type": "string", "minLength": 1},
+    "unsure": {"type": ["string", "null"]},
+    "sample_seed": {"const": "auditoria-legislativa-citations-v4"},
+    "sample_key": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "unit_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

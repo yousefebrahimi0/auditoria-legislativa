@@ -4,6 +4,6 @@ namespace AuditoriaLegislativa.Kernel
 def frozenCorpusTag : String := "prototype-3acts"
 
 /-- sha256 of data/manifests/prototype-3acts.jsonl. A mismatch means the result is stale. -/
-def frozenManifestSha256 : String := "d9eb0ac12af5e7627294ba63517a88fc4727896772ae54231123b61503cfd0eb"
+def frozenManifestSha256 : String := "5f325eeca05743fbb07579f33ee06f43c928e386127f9e8f1d662487b9d5f941"
 
 end AuditoriaLegislativa.Kernel

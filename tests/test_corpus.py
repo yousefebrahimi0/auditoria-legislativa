@@ -26,7 +26,12 @@ def test_three_acts_have_bodies_and_the_report_matches():
         assert len(act["divisions"]) == summary["divisions"]
         assert len(act["articles"]) == summary["articles"]
         assert act["articles"], name
-        assert act["references"] == []
+        assert act["references"]
+        assert len(act["references"]) == summary["references"]
+        counted = Counter(
+            (ref["status"] or "unset") for ref in act["references"]
+        )
+        assert counted == Counter(summary["references_by_status"])
         assert act["version_token"]
         bodies = {body["id"]: body for body in act["numbering_bodies"]}
         assert "dec" in bodies
@@ -44,7 +49,7 @@ def test_three_acts_have_bodies_and_the_report_matches():
         ]
         assert decree and annex, name
         assert decree[0]["eId"] != annex[0]["eId"]
-        assert summary["references"] == 0
+        assert summary["references"] > 0
     relations = _relations()
     counts = Counter(row["target_canonical_id"] for row in relations)
     for summary in report["acts"]:
