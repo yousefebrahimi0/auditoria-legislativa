@@ -47,7 +47,7 @@ Only findings with status `published` count toward headline numbers.
 
 ## Reference statuses (v4)
 
-These are part of the data model. The citation parser is not built yet, so prototype acts carry an empty `references` list. A target is reported `missing` only when the text leaves no other reading. Otherwise the status is `ambiguous`.
+These are part of the data model. The parser stores a status on each extracted span. A target is reported `missing` only when the text leaves no other reading. Otherwise the status is `ambiguous`. `pending_repeal` is unused until a repeal or suspension in the relations has an effective date after the day the corpus was read.
 
 | Status | Meaning | Becomes a candidate? |
 | --- | --- | --- |

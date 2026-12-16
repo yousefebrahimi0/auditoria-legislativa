@@ -4,7 +4,7 @@ Independent audit of Portuguese law (national, and the Açores and Madeira decre
 
 This is not legal advice and it is not an official text. The electronic edition of the Diário da República is the authentic source. A defect in a DRE consolidation can be a consolidation slip rather than a defect in the enacted text.
 
-**Status: Phase 2 in progress.** The repository, the data model, storage, a three-act prototype and a Lean 4 skeleton are in place. The citation benchmark, the contract-test gate, the full crawl and the detectors are not.
+**Status: Phase 2 in progress.** The repository, the data model, storage, a three-act prototype, a Lean 4 skeleton and a draft citation benchmark with a parser are in place. The contract-test gate, the full crawl and the detectors are not.
 
 ## What is in the prototype
 
@@ -42,7 +42,7 @@ Canonical ids use the ELI path when the consolidated record publishes one (`eli/
 
 Relations cover amendments, rectifications (retificação), republications (republicação), repeals with effective dates, suspensions, DRE amendment notes, and Constitutional Court rulings with força obrigatória geral. Each snapshot records the DRE `versionToken` and the sitemap `lastmod`.
 
-Reference statuses (`resolved`, `missing`, `repealed`, `pending_repeal`, `ambiguous`, `historical`, `eu`, `external_named`, `not_ingested`, `unverifiable_structure`) are in the model. The citation parser is later work, so prototype acts have an empty reference list.
+Reference statuses (`resolved`, `missing`, `repealed`, `pending_repeal`, `ambiguous`, `historical`, `eu`, `external_named`, `not_ingested`, `unverifiable_structure`) are in the model. `legiaudit extract-citations` fills them. The draft benchmark in `benchmark/` is not frozen; see [benchmark/README.md](benchmark/README.md).
 
 ## Storage
 

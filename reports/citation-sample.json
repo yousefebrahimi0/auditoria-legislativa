@@ -25,8 +25,15 @@
         }
       ],
       "numbers": 2827,
-      "references": 0,
-      "references_by_status": {},
+      "references": 1183,
+      "references_by_status": {
+        "ambiguous": 7,
+        "external_named": 4,
+        "historical": 15,
+        "missing": 58,
+        "not_ingested": 3,
+        "resolved": 1096
+      },
       "relations": 286,
       "relations_by_type": {
         "amendment_note": 18,
@@ -65,8 +72,16 @@
         }
       ],
       "numbers": 1524,
-      "references": 0,
-      "references_by_status": {},
+      "references": 721,
+      "references_by_status": {
+        "ambiguous": 4,
+        "external_named": 3,
+        "historical": 17,
+        "missing": 77,
+        "not_ingested": 5,
+        "repealed": 1,
+        "resolved": 614
+      },
       "relations": 995,
       "relations_by_type": {
         "amendment_note": 11,
@@ -104,8 +119,13 @@
         }
       ],
       "numbers": 551,
-      "references": 0,
-      "references_by_status": {},
+      "references": 175,
+      "references_by_status": {
+        "ambiguous": 2,
+        "historical": 5,
+        "not_ingested": 1,
+        "resolved": 167
+      },
       "relations": 38,
       "relations_by_type": {
         "amendment_note": 19,
@@ -231,8 +251,17 @@
         }
       ],
       "numbers": 1136,
-      "references": 0,
-      "references_by_status": {},
+      "references": 1257,
+      "references_by_status": {
+        "ambiguous": 68,
+        "eu": 38,
+        "external_named": 5,
+        "historical": 51,
+        "missing": 128,
+        "not_ingested": 15,
+        "repealed": 10,
+        "resolved": 942
+      },
       "relations": 795,
       "relations_by_type": {
         "amendment_note": 12,
@@ -270,8 +299,17 @@
         }
       ],
       "numbers": 2109,
-      "references": 0,
-      "references_by_status": {},
+      "references": 966,
+      "references_by_status": {
+        "ambiguous": 5,
+        "eu": 12,
+        "external_named": 18,
+        "historical": 9,
+        "missing": 31,
+        "not_ingested": 15,
+        "repealed": 6,
+        "resolved": 870
+      },
       "relations": 852,
       "relations_by_type": {
         "amendment_note": 2,
@@ -320,8 +358,14 @@
         }
       ],
       "numbers": 658,
-      "references": 0,
-      "references_by_status": {},
+      "references": 235,
+      "references_by_status": {
+        "ambiguous": 18,
+        "historical": 8,
+        "missing": 3,
+        "not_ingested": 9,
+        "resolved": 197
+      },
       "relations": 546,
       "relations_by_type": {
         "amendment_note": 5,
@@ -365,8 +409,17 @@
         }
       ],
       "numbers": 661,
-      "references": 0,
-      "references_by_status": {},
+      "references": 596,
+      "references_by_status": {
+        "ambiguous": 16,
+        "eu": 7,
+        "external_named": 122,
+        "historical": 6,
+        "missing": 36,
+        "not_ingested": 91,
+        "repealed": 15,
+        "resolved": 303
+      },
       "relations": 928,
       "relations_by_type": {
         "amendment_note": 80,
@@ -406,8 +459,16 @@
         }
       ],
       "numbers": 512,
-      "references": 0,
-      "references_by_status": {},
+      "references": 202,
+      "references_by_status": {
+        "ambiguous": 15,
+        "eu": 2,
+        "external_named": 1,
+        "historical": 3,
+        "missing": 8,
+        "not_ingested": 6,
+        "resolved": 167
+      },
       "relations": 123,
       "relations_by_type": {
         "amends": 81,
@@ -446,8 +507,16 @@
         }
       ],
       "numbers": 465,
-      "references": 0,
-      "references_by_status": {},
+      "references": 176,
+      "references_by_status": {
+        "ambiguous": 3,
+        "external_named": 14,
+        "historical": 4,
+        "missing": 6,
+        "not_ingested": 8,
+        "repealed": 1,
+        "resolved": 140
+      },
       "relations": 207,
       "relations_by_type": {
         "amendment_note": 2,
@@ -566,8 +635,16 @@
         }
       ],
       "numbers": 676,
-      "references": 0,
-      "references_by_status": {},
+      "references": 1013,
+      "references_by_status": {
+        "ambiguous": 12,
+        "eu": 84,
+        "external_named": 6,
+        "historical": 10,
+        "missing": 3,
+        "not_ingested": 41,
+        "resolved": 857
+      },
       "relations": 146,
       "relations_by_type": {
         "amends": 144,
@@ -657,8 +734,16 @@
         }
       ],
       "numbers": 902,
-      "references": 0,
-      "references_by_status": {},
+      "references": 722,
+      "references_by_status": {
+        "ambiguous": 5,
+        "eu": 68,
+        "external_named": 12,
+        "historical": 12,
+        "missing": 56,
+        "not_ingested": 22,
+        "resolved": 547
+      },
       "relations": 535,
       "relations_by_type": {
         "amendment_note": 26,
@@ -714,8 +799,13 @@
         }
       ],
       "numbers": 0,
-      "references": 0,
-      "references_by_status": {},
+      "references": 131,
+      "references_by_status": {
+        "ambiguous": 28,
+        "external_named": 1,
+        "historical": 9,
+        "resolved": 93
+      },
       "relations": 843,
       "relations_by_type": {
         "amendment_note": 24,
@@ -816,8 +906,16 @@
         }
       ],
       "numbers": 298,
-      "references": 0,
-      "references_by_status": {},
+      "references": 351,
+      "references_by_status": {
+        "ambiguous": 2,
+        "eu": 3,
+        "external_named": 7,
+        "historical": 85,
+        "missing": 8,
+        "not_ingested": 101,
+        "resolved": 145
+      },
       "relations": 1,
       "relations_by_type": {
         "rectifies": 1
@@ -846,8 +944,12 @@
         }
       ],
       "numbers": 14,
-      "references": 0,
-      "references_by_status": {},
+      "references": 21,
+      "references_by_status": {
+        "historical": 5,
+        "not_ingested": 8,
+        "resolved": 8
+      },
       "relations": 3,
       "relations_by_type": {
         "amends": 3
@@ -877,8 +979,12 @@
         }
       ],
       "numbers": 62,
-      "references": 0,
-      "references_by_status": {},
+      "references": 29,
+      "references_by_status": {
+        "historical": 3,
+        "not_ingested": 2,
+        "resolved": 24
+      },
       "relations": 3,
       "relations_by_type": {
         "amends": 2,
@@ -938,8 +1044,13 @@
         }
       ],
       "numbers": 132,
-      "references": 0,
-      "references_by_status": {},
+      "references": 76,
+      "references_by_status": {
+        "historical": 14,
+        "missing": 1,
+        "not_ingested": 2,
+        "resolved": 59
+      },
       "relations": 2,
       "relations_by_type": {
         "amendment_note": 1,
@@ -1014,8 +1125,13 @@
         }
       ],
       "numbers": 91,
-      "references": 0,
-      "references_by_status": {},
+      "references": 32,
+      "references_by_status": {
+        "historical": 1,
+        "not_ingested": 2,
+        "repealed": 6,
+        "resolved": 23
+      },
       "relations": 8,
       "relations_by_type": {
         "amends": 6,
@@ -1062,8 +1178,11 @@
         }
       ],
       "numbers": 45,
-      "references": 0,
-      "references_by_status": {},
+      "references": 14,
+      "references_by_status": {
+        "not_ingested": 2,
+        "resolved": 12
+      },
       "relations": 19,
       "relations_by_type": {
         "amends": 18,
@@ -1093,8 +1212,10 @@
         }
       ],
       "numbers": 6,
-      "references": 0,
-      "references_by_status": {},
+      "references": 4,
+      "references_by_status": {
+        "resolved": 4
+      },
       "relations": 9,
       "relations_by_type": {
         "amends": 9
@@ -1162,8 +1283,13 @@
         }
       ],
       "numbers": 299,
-      "references": 0,
-      "references_by_status": {},
+      "references": 86,
+      "references_by_status": {
+        "external_named": 6,
+        "historical": 6,
+        "not_ingested": 1,
+        "resolved": 73
+      },
       "relations": 117,
       "relations_by_type": {
         "amendment_note": 1,
@@ -1199,8 +1325,15 @@
         }
       ],
       "numbers": 257,
-      "references": 0,
-      "references_by_status": {},
+      "references": 169,
+      "references_by_status": {
+        "ambiguous": 1,
+        "external_named": 3,
+        "historical": 37,
+        "missing": 1,
+        "not_ingested": 15,
+        "resolved": 112
+      },
       "relations": 3,
       "relations_by_type": {
         "amends": 3
@@ -1239,8 +1372,15 @@
         }
       ],
       "numbers": 216,
-      "references": 0,
-      "references_by_status": {},
+      "references": 194,
+      "references_by_status": {
+        "ambiguous": 27,
+        "eu": 4,
+        "historical": 14,
+        "missing": 1,
+        "not_ingested": 30,
+        "resolved": 118
+      },
       "relations": 7,
       "relations_by_type": {
         "amendment_note": 1,
@@ -1310,8 +1450,12 @@
         }
       ],
       "numbers": 710,
-      "references": 0,
-      "references_by_status": {},
+      "references": 289,
+      "references_by_status": {
+        "external_named": 10,
+        "historical": 1,
+        "resolved": 278
+      },
       "relations": 5,
       "relations_by_type": {
         "amends": 5
@@ -1405,8 +1549,16 @@
         }
       ],
       "numbers": 828,
-      "references": 0,
-      "references_by_status": {},
+      "references": 876,
+      "references_by_status": {
+        "ambiguous": 1,
+        "eu": 5,
+        "external_named": 47,
+        "historical": 96,
+        "missing": 11,
+        "not_ingested": 301,
+        "resolved": 415
+      },
       "relations": 3,
       "relations_by_type": {
         "amends": 1,
@@ -1420,6 +1572,6 @@
   ],
   "corpus_tag": "citation-sample",
   "manifest_path": "data/manifests/citation-sample.jsonl",
-  "manifest_sha256": "24c583c359792b07d567ec397d08b29bdb656ea8f2a9a7b73ff36af336a31bc3",
+  "manifest_sha256": "db749309c05902e8ae92751dcfbbf353945f79bd445b14eb172888ffb949301e",
   "version_token": "293j1VDuTrI4NTqwrPI2Yw"
 }

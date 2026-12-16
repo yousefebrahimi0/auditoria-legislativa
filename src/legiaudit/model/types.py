@@ -156,8 +156,38 @@ class Article(_Model):
     source_fragment_id: str
 
 
+class CitationSelector(_Model):
+    """One article, n.º or alínea named by a citation. A range uses the ``_end`` field."""
+
+    article: str | None = None
+    suffix: str | None = None
+    number: str | None = None
+    alinea: str | None = None
+    subalinea: str | None = None
+    article_end: str | None = None
+    number_end: str | None = None
+    alinea_end: str | None = None
+
+
+class CitationStructure(_Model):
+    """Parsed citation. ``target_act`` is ``this``, a canonical id, or an unresolved label."""
+
+    target_act: str
+    numbering_body: str | None = None
+    relative: Literal[
+        "previous_article",
+        "next_article",
+        "this_article",
+        "previous_number",
+        "next_number",
+        "previous_numbers",
+        "this_act",
+    ] | None = None
+    selectors: list[CitationSelector] = Field(default_factory=list)
+
+
 class Reference(_Model):
-    """A citation span. Phase 2 stores the shape; the parser fills it later."""
+    """A citation span extracted from one article or n.º."""
 
     id: str
     source_eId: str
@@ -167,6 +197,7 @@ class Reference(_Model):
     status: ReferenceStatus | None = None
     target_canonical_id: str | None = None
     target_eId: str | None = None
+    structure: CitationStructure | None = None
     note: str | None = None
 
 

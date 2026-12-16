@@ -123,6 +123,165 @@
       "title": "Article",
       "type": "object"
     },
+    "CitationSelector": {
+      "additionalProperties": false,
+      "description": "One article, n.\u00ba or al\u00ednea named by a citation. A range uses the ``_end`` field.",
+      "properties": {
+        "alinea": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alinea"
+        },
+        "alinea_end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alinea End"
+        },
+        "article": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Article"
+        },
+        "article_end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Article End"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
+        },
+        "number_end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number End"
+        },
+        "subalinea": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subalinea"
+        },
+        "suffix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suffix"
+        }
+      },
+      "title": "CitationSelector",
+      "type": "object"
+    },
+    "CitationStructure": {
+      "additionalProperties": false,
+      "description": "Parsed citation. ``target_act`` is ``this``, a canonical id, or an unresolved label.",
+      "properties": {
+        "numbering_body": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Numbering Body"
+        },
+        "relative": {
+          "anyOf": [
+            {
+              "enum": [
+                "previous_article",
+                "next_article",
+                "this_article",
+                "previous_number",
+                "next_number",
+                "previous_numbers",
+                "this_act"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relative"
+        },
+        "selectors": {
+          "items": {
+            "$ref": "#/$defs/CitationSelector"
+          },
+          "title": "Selectors",
+          "type": "array"
+        },
+        "target_act": {
+          "title": "Target Act",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_act"
+      ],
+      "title": "CitationStructure",
+      "type": "object"
+    },
     "Division": {
       "additionalProperties": false,
       "properties": {
@@ -399,7 +558,7 @@
     },
     "Reference": {
       "additionalProperties": false,
-      "description": "A citation span. Phase 2 stores the shape; the parser fills it later.",
+      "description": "A citation span extracted from one article or n.\u00ba.",
       "properties": {
         "end": {
           "anyOf": [
@@ -453,6 +612,17 @@
           "anyOf": [
             {
               "$ref": "#/$defs/ReferenceStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "structure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CitationStructure"
             },
             {
               "type": "null"
