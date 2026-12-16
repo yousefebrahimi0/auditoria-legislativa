@@ -1,4 +1,5 @@
 .venv/
+# Local storage, checkpoints, and full-corpus output (.local/full). Never commit.
 .local/
 __pycache__/
 *.py[cod]

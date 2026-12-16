@@ -18,8 +18,15 @@ from legiaudit.storage.client import Storage
 ROLES = ("diploma", "tree", "timeline")
 
 
-def checkpoint_path(corpus_tag: str) -> Path:
-    return repo_root() / ".local" / "checkpoints" / f"{corpus_tag}.json"
+def checkpoint_path(corpus_tag: str, directory: Path | None = None) -> Path:
+    """Checkpoint file for one corpus tag.
+
+    The prototype and the samples keep using ``.local/checkpoints``. The full
+    crawl passes ``<data-dir>/checkpoints`` so a run can live entirely outside
+    the committed tree.
+    """
+    base = directory if directory is not None else repo_root() / ".local" / "checkpoints"
+    return base / f"{corpus_tag}.json"
 
 
 class FetchCheckpoint:

@@ -46,7 +46,9 @@ FALLBACK_CSRF = "T6C+9iB49TLra4jEsMeSckDMNhQ="
 
 
 class DreError(RuntimeError):
-    pass
+    def __init__(self, message: str, *, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 class DreRetry(DreError):
@@ -263,9 +265,9 @@ class DreClient:
         self.requests_made += 1
         response = self._http.request(method, url, **kwargs)
         if response.status_code == 429 or response.status_code >= 500:
-            raise DreRetry(f"{method} {url} -> {response.status_code}")
+            raise DreRetry(f"{method} {url} -> {response.status_code}", status=response.status_code)
         if response.status_code >= 400:
-            raise DreError(f"{method} {url} -> {response.status_code}")
+            raise DreError(f"{method} {url} -> {response.status_code}", status=response.status_code)
         return response
 
     def _get_json(self, url: str) -> dict[str, Any]:

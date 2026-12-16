@@ -5,10 +5,12 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
 from legiaudit.citations.apply import apply_stored_references
+from legiaudit.collect.full import collect_full, crawl_status
 from legiaudit.collect.gate import collect_contract_gate, evaluate_committed
 from legiaudit.collect.prototype import CORPUS_TAG, collect_prototype, load_prototype_spec
 from legiaudit.collect.sample import collect_citation_sample
@@ -42,6 +44,40 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("extract-citations", help="Fill reference lists from the normalised articles")
     sub.add_parser("validate", help="Check committed corpus files against the JSON Schemas")
     sub.add_parser("export-schemas", help="Rewrite schemas/ from the Pydantic models")
+    full = sub.add_parser(
+        "collect-full",
+        help="Resumable crawl of every current consolidated act (writes outside data/)",
+    )
+    full.add_argument("--corpus-tag", default="full-corpus")
+    full.add_argument(
+        "--data-dir",
+        type=Path,
+        default=None,
+        help="Root for raw, intermediate, checkpoints, progress and logs (default <repo>/.local/full)",
+    )
+    full.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True)
+    full.add_argument("--limit", type=int, default=None, help="Process at most N acts that still need work")
+    full.add_argument(
+        "--retry-failed",
+        action="store_true",
+        help="Fetch acts marked failed again. Done acts stay skipped when --resume is on",
+    )
+    full.add_argument(
+        "--output-normalized-dir",
+        type=Path,
+        default=None,
+        help="Where normalised JSON is written (default <data-dir>/normalized)",
+    )
+    status = sub.add_parser(
+        "crawl-status",
+        help="Rewrite and print the full-corpus coverage report without fetching",
+    )
+    status.add_argument("--data-dir", type=Path, default=None)
+    status.add_argument(
+        "--retry-failed",
+        action="store_true",
+        help="Count failed acts as remaining work when estimating ETA",
+    )
     args = parser.parse_args(argv)
     if args.command == "collect-prototype":
         return _collect()
@@ -78,8 +114,61 @@ def main(argv: list[str] | None = None) -> int:
         export_schemas()
         print("wrote schemas/")
         return 0
+    if args.command == "collect-full":
+        return _collect_full(args)
+    if args.command == "crawl-status":
+        return _crawl_status(args)
     parser.error(args.command)
     return 2
+
+
+def _collect_full(args: argparse.Namespace) -> int:
+    try:
+        report = collect_full(
+            corpus_tag=args.corpus_tag,
+            data_dir=args.data_dir,
+            resume=args.resume,
+            limit=args.limit,
+            retry_failed=args.retry_failed,
+            output_normalized_dir=args.output_normalized_dir,
+        )
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print(json.dumps(_crawl_brief(report), indent=2))
+    return 1 if report.get("hard_stop") else 0
+
+
+def _crawl_status(args: argparse.Namespace) -> int:
+    try:
+        report = crawl_status(args.data_dir, retry_failed=args.retry_failed)
+    except FileNotFoundError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    print(json.dumps(_crawl_brief(report), indent=2))
+    return 0
+
+
+def _crawl_brief(report: dict) -> dict:
+    keys = (
+        "corpus_tag",
+        "data_dir",
+        "discovered",
+        "done",
+        "failed",
+        "pending",
+        "contract_failed",
+        "requests_made",
+        "elapsed_seconds",
+        "eta_seconds",
+        "hard_stop",
+        "interrupted",
+        "discovery_sha256",
+        "coverage_json",
+        "coverage_markdown",
+        "normalized_manifest",
+    )
+    return {key: report.get(key) for key in keys}
 
 
 def _collect() -> int:
