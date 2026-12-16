@@ -1,0 +1,1425 @@
+{
+  "acts": [
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 1135,
+        "repealed": 5
+      },
+      "articles": 1140,
+      "canonical_id": "eli/lei/41/2013/p",
+      "consolidation_date": "2026-12-09",
+      "divisions": 236,
+      "eli": "eli/lei/41/2013/p",
+      "name": "Código de Processo Civil",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 2827,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 286,
+      "relations_by_type": {
+        "amendment_note": 18,
+        "amends": 245,
+        "declared_unconstitutional_fog": 2,
+        "rectifies": 16,
+        "repeals": 5
+      },
+      "sitemap_lastmod": "2026-12-10",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Approving law versus annexed code, redirection and ranges"
+    },
+    {
+      "approved_title": "Código de Processo Penal",
+      "article_states": {
+        "in_force": 514,
+        "repealed": 12
+      },
+      "articles": 526,
+      "canonical_id": "eli/dec-lei/78/1987/p",
+      "consolidation_date": "2026-08-06",
+      "divisions": 173,
+      "eli": "eli/dec-lei/78/1987/p",
+      "name": "Código de Processo Penal",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "CÓDIGO DE PROCESSO PENAL"
+        }
+      ],
+      "numbers": 1524,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 995,
+      "relations_by_type": {
+        "amendment_note": 11,
+        "amends": 928,
+        "declared_unconstitutional_fog": 2,
+        "rectifies": 37,
+        "repeals": 17
+      },
+      "sitemap_lastmod": "2026-08-24",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1987-34570075",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Pre-1991 decree-law (1987), approving decree versus annex"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 212
+      },
+      "articles": 212,
+      "canonical_id": "eli/dec-lei/4/2015/p",
+      "consolidation_date": "2023-02-28",
+      "divisions": 53,
+      "eli": "eli/dec-lei/4/2015/p",
+      "name": "Código do Procedimento Administrativo",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 551,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 38,
+      "relations_by_type": {
+        "amendment_note": 19,
+        "amends": 19
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-105602322",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Annexed code with internal references and EU-era drafting"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 546,
+        "repealed": 34
+      },
+      "articles": 580,
+      "canonical_id": "eli/dec-lei/18/2008/p",
+      "consolidation_date": "2026-11-03",
+      "divisions": 138,
+      "eli": "eli/dec-lei/18/2008/p",
+      "name": "Código dos Contratos Públicos",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Capítulo I"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Capítulo II"
+        },
+        {
+          "id": "anx_3",
+          "kind": "annex",
+          "title": "Capítulo III"
+        },
+        {
+          "id": "anx_4",
+          "kind": "annex",
+          "title": "Capítulo IV"
+        },
+        {
+          "id": "anx_5",
+          "kind": "annex",
+          "title": "Anexo"
+        },
+        {
+          "id": "anx_6",
+          "kind": "annex",
+          "title": "Anexo I"
+        },
+        {
+          "id": "anx_7",
+          "kind": "annex",
+          "title": "Anexo II"
+        },
+        {
+          "id": "anx_8",
+          "kind": "annex",
+          "title": "Anexo III"
+        },
+        {
+          "id": "anx_9",
+          "kind": "annex",
+          "title": "Anexo IV"
+        },
+        {
+          "id": "anx_10",
+          "kind": "annex",
+          "title": "Anexo V"
+        },
+        {
+          "id": "anx_11",
+          "kind": "annex",
+          "title": "Anexo VI"
+        },
+        {
+          "id": "anx_12",
+          "kind": "annex",
+          "title": "Anexo VII"
+        },
+        {
+          "id": "anx_13",
+          "kind": "annex",
+          "title": "Anexo VIII"
+        },
+        {
+          "id": "anx_14",
+          "kind": "annex",
+          "title": "Anexo IX"
+        },
+        {
+          "id": "anx_15",
+          "kind": "annex",
+          "title": "Anexo X"
+        },
+        {
+          "id": "anx_16",
+          "kind": "annex",
+          "title": "Anexo XI"
+        },
+        {
+          "id": "anx_17",
+          "kind": "annex",
+          "title": "Anexo XII"
+        },
+        {
+          "id": "anx_18",
+          "kind": "annex",
+          "title": "Anexo XIII"
+        },
+        {
+          "id": "anx_19",
+          "kind": "annex",
+          "title": "Anexo XIV"
+        }
+      ],
+      "numbers": 1136,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 795,
+      "relations_by_type": {
+        "amendment_note": 12,
+        "amends": 630,
+        "rectifies": 100,
+        "repeals": 53
+      },
+      "sitemap_lastmod": "2026-11-11",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34455475",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Annex-heavy code and directives"
+    },
+    {
+      "approved_title": "Código das Sociedades Comerciais",
+      "article_states": {
+        "in_force": 622,
+        "repealed": 22
+      },
+      "articles": 644,
+      "canonical_id": "eli/dec-lei/262/1986/p",
+      "consolidation_date": "2026-08-26",
+      "divisions": 118,
+      "eli": "eli/dec-lei/262/1986/p",
+      "name": "Código das Sociedades Comerciais",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 2109,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 852,
+      "relations_by_type": {
+        "amendment_note": 2,
+        "amends": 744,
+        "declared_unconstitutional_fog": 2,
+        "rectifies": 76,
+        "repeals": 28
+      },
+      "sitemap_lastmod": "2026-10-06",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1986-34443975",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Pre-1991 (1986) code with cross-references"
+    },
+    {
+      "approved_title": "Código do Registo Predial",
+      "article_states": {
+        "in_force": 233,
+        "repealed": 17
+      },
+      "articles": 250,
+      "canonical_id": "eli/dec-lei/224/1984/p",
+      "consolidation_date": "2026-04-15",
+      "divisions": 49,
+      "eli": "eli/dec-lei/224/1984/p",
+      "name": "Código do Registo Predial",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "CÓDIGO DO REGISTO PREDIAL"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Anexo"
+        },
+        {
+          "id": "anx_3",
+          "kind": "annex",
+          "title": "Modelos anexos"
+        }
+      ],
+      "numbers": 658,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 546,
+      "relations_by_type": {
+        "amendment_note": 5,
+        "amends": 427,
+        "entry_into_force": 34,
+        "rectifies": 61,
+        "repeals": 19
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1984-34544675",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Pre-1991 registry code, non-provision inscription numbers"
+    },
+    {
+      "approved_title": "Estatuto dos Benefícios Fiscais",
+      "article_states": {
+        "in_force": 119,
+        "repealed": 21
+      },
+      "articles": 140,
+      "canonical_id": "eli/dec-lei/215/1989/p",
+      "consolidation_date": "2026-08-17",
+      "divisions": 20,
+      "eli": "eli/dec-lei/215/1989/p",
+      "name": "Estatuto dos Benefícios Fiscais",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Anexo"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 661,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 928,
+      "relations_by_type": {
+        "amendment_note": 80,
+        "amends": 700,
+        "entry_into_force": 60,
+        "rectifies": 26,
+        "repeals": 62
+      },
+      "sitemap_lastmod": "2026-08-17",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1989-34554075",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Pre-1991 statute with transitional and spent rules"
+    },
+    {
+      "approved_title": "Código do Notariado",
+      "article_states": {
+        "in_force": 210,
+        "repealed": 10,
+        "unknown": 1
+      },
+      "articles": 221,
+      "canonical_id": "eli/dec-lei/207/1995/p",
+      "consolidation_date": "2024-12-31",
+      "divisions": 54,
+      "eli": "eli/dec-lei/207/1995/p",
+      "name": "Código do Notariado",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 512,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 123,
+      "relations_by_type": {
+        "amends": 81,
+        "declared_unconstitutional_fog": 1,
+        "entry_into_force": 20,
+        "rectifies": 11,
+        "repeals": 10
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1995-34509175",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Annexed code, references to other codes"
+    },
+    {
+      "approved_title": "lei geral tributária",
+      "article_states": {
+        "in_force": 125,
+        "repealed": 15
+      },
+      "articles": 140,
+      "canonical_id": "eli/dec-lei/398/1998/p",
+      "consolidation_date": "2025-03-27",
+      "divisions": 36,
+      "eli": "eli/dec-lei/398/1998/p",
+      "name": "Lei Geral Tributária",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 465,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 207,
+      "relations_by_type": {
+        "amendment_note": 2,
+        "amends": 187,
+        "entry_into_force": 8,
+        "rectifies": 9,
+        "repeals": 1
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1998-34438775",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Cross-code citations and repeal wording"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 197,
+        "repealed": 2
+      },
+      "articles": 199,
+      "canonical_id": "eli/lei/83/2017/p",
+      "consolidation_date": "2025-12-22",
+      "divisions": 85,
+      "eli": "eli/lei/83/2017/p",
+      "name": "Lei 83/2017",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Capítulo I"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Capítulo II"
+        },
+        {
+          "id": "anx_3",
+          "kind": "annex",
+          "title": "Capítulo III"
+        },
+        {
+          "id": "anx_4",
+          "kind": "annex",
+          "title": "Capítulo IV"
+        },
+        {
+          "id": "anx_5",
+          "kind": "annex",
+          "title": "Capítulo V"
+        },
+        {
+          "id": "anx_6",
+          "kind": "annex",
+          "title": "Capítulo VI"
+        },
+        {
+          "id": "anx_7",
+          "kind": "annex",
+          "title": "Capítulo VII"
+        },
+        {
+          "id": "anx_8",
+          "kind": "annex",
+          "title": "Capítulo VIII"
+        },
+        {
+          "id": "anx_9",
+          "kind": "annex",
+          "title": "Capítulo IX"
+        },
+        {
+          "id": "anx_10",
+          "kind": "annex",
+          "title": "Capítulo X"
+        },
+        {
+          "id": "anx_11",
+          "kind": "annex",
+          "title": "Capítulo XI"
+        },
+        {
+          "id": "anx_12",
+          "kind": "annex",
+          "title": "Capítulo XII"
+        },
+        {
+          "id": "anx_13",
+          "kind": "annex",
+          "title": "Capítulo XIII"
+        },
+        {
+          "id": "anx_14",
+          "kind": "annex",
+          "title": "Capítulo XIV"
+        },
+        {
+          "id": "anx_15",
+          "kind": "annex",
+          "title": "Anexo I"
+        },
+        {
+          "id": "anx_16",
+          "kind": "annex",
+          "title": "Anexo II"
+        },
+        {
+          "id": "anx_17",
+          "kind": "annex",
+          "title": "Anexo III"
+        }
+      ],
+      "numbers": 676,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 146,
+      "relations_by_type": {
+        "amends": 144,
+        "repeals": 2
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2017-108024643",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "EU directives and regulations in a live national act"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 289
+      },
+      "articles": 289,
+      "canonical_id": "eli/lei/23/2007/p",
+      "consolidation_date": "2026-09-10",
+      "divisions": 70,
+      "eli": "eli/lei/23/2007/p",
+      "name": "Lei 23/2007",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Capítulo I"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Capítulo II"
+        },
+        {
+          "id": "anx_3",
+          "kind": "annex",
+          "title": "Capítulo III"
+        },
+        {
+          "id": "anx_4",
+          "kind": "annex",
+          "title": "Capítulo IV"
+        },
+        {
+          "id": "anx_5",
+          "kind": "annex",
+          "title": "Capítulo V"
+        },
+        {
+          "id": "anx_6",
+          "kind": "annex",
+          "title": "Capítulo VI"
+        },
+        {
+          "id": "anx_7",
+          "kind": "annex",
+          "title": "Capítulo VII"
+        },
+        {
+          "id": "anx_8",
+          "kind": "annex",
+          "title": "Capítulo VIII"
+        },
+        {
+          "id": "anx_9",
+          "kind": "annex",
+          "title": "Capítulo IX"
+        },
+        {
+          "id": "anx_10",
+          "kind": "annex",
+          "title": "Capítulo X"
+        },
+        {
+          "id": "anx_11",
+          "kind": "annex",
+          "title": "Capítulo XI"
+        },
+        {
+          "id": "anx_12",
+          "kind": "annex",
+          "title": "Capítulo XII"
+        }
+      ],
+      "numbers": 902,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 535,
+      "relations_by_type": {
+        "amendment_note": 26,
+        "amends": 506,
+        "repeals": 3
+      },
+      "sitemap_lastmod": "2026-09-21",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "External numbered acts and EU law in the foreigners regime"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 296
+      },
+      "articles": 296,
+      "canonical_id": "pt:decreto-aprovacao-constituicao:unknown:1976:dr34520775",
+      "consolidation_date": "2005-08-12",
+      "divisions": 51,
+      "eli": null,
+      "name": "Constituição",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Princípios fundamentais"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Parte I"
+        },
+        {
+          "id": "anx_3",
+          "kind": "annex",
+          "title": "Parte II"
+        },
+        {
+          "id": "anx_4",
+          "kind": "annex",
+          "title": "Parte III"
+        },
+        {
+          "id": "anx_5",
+          "kind": "annex",
+          "title": "Parte IV"
+        }
+      ],
+      "numbers": 0,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 843,
+      "relations_by_type": {
+        "amendment_note": 24,
+        "amends": 812,
+        "entry_into_force": 7
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-aprovacao-constituicao/1976-34520775",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Pre-ELI fundamental law, heavy internal citation"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 121
+      },
+      "articles": 121,
+      "canonical_id": "eli/declegreg/6/2024/m",
+      "consolidation_date": "2024-08-12",
+      "divisions": 24,
+      "eli": "eli/declegreg/6/2024/m",
+      "name": "DLR 6/2024/M",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Capítulo I"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Capítulo II"
+        },
+        {
+          "id": "anx_3",
+          "kind": "annex",
+          "title": "Capítulo III"
+        },
+        {
+          "id": "anx_4",
+          "kind": "annex",
+          "title": "Capítulo IV"
+        },
+        {
+          "id": "anx_5",
+          "kind": "annex",
+          "title": "Capítulo V"
+        },
+        {
+          "id": "anx_6",
+          "kind": "annex",
+          "title": "Capítulo VI"
+        },
+        {
+          "id": "anx_7",
+          "kind": "annex",
+          "title": "Capítulo VII"
+        },
+        {
+          "id": "anx_8",
+          "kind": "annex",
+          "title": "Capítulo VIII"
+        },
+        {
+          "id": "anx_9",
+          "kind": "annex",
+          "title": "Capítulo IX"
+        },
+        {
+          "id": "anx_10",
+          "kind": "annex",
+          "title": "Capítulo X"
+        },
+        {
+          "id": "anx_11",
+          "kind": "annex",
+          "title": "Capítulo XI"
+        },
+        {
+          "id": "anx_12",
+          "kind": "annex",
+          "title": "Capítulo XII"
+        },
+        {
+          "id": "anx_13",
+          "kind": "annex",
+          "title": "Capítulo XIII"
+        },
+        {
+          "id": "anx_14",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 298,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 1,
+      "relations_by_type": {
+        "rectifies": 1
+      },
+      "sitemap_lastmod": "2024-08-12",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2024-873785819",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Madeira /M budget act, spent one-year rules"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 13
+      },
+      "articles": 13,
+      "canonical_id": "eli/declegreg/35/2006/m",
+      "consolidation_date": "2019-03-19",
+      "divisions": 2,
+      "eli": "eli/declegreg/35/2006/m",
+      "name": "DLR 35/2006/M",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        }
+      ],
+      "numbers": 14,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 3,
+      "relations_by_type": {
+        "amends": 3
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2006-121276176",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Madeira decree that adapts a national regime"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 19,
+        "repealed": 1
+      },
+      "articles": 20,
+      "canonical_id": "eli/declegreg/24/2022/m",
+      "consolidation_date": "2025-07-02",
+      "divisions": 2,
+      "eli": "eli/declegreg/24/2022/m",
+      "name": "DLR 24/2022/M",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        }
+      ],
+      "numbers": 62,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 3,
+      "relations_by_type": {
+        "amends": 2,
+        "repeals": 1
+      },
+      "sitemap_lastmod": "2025-07-02",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2022-923350361",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Madeira paths regime, regional numbering and non-provision places"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 42
+      },
+      "articles": 42,
+      "canonical_id": "eli/declegreg/5/2023/a",
+      "consolidation_date": "2023-10-13",
+      "divisions": 12,
+      "eli": "eli/declegreg/5/2023/a",
+      "name": "DLR 5/2023/A",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Capítulo I"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Capítulo II"
+        },
+        {
+          "id": "anx_3",
+          "kind": "annex",
+          "title": "Capítulo III"
+        },
+        {
+          "id": "anx_4",
+          "kind": "annex",
+          "title": "Capítulo IV"
+        },
+        {
+          "id": "anx_5",
+          "kind": "annex",
+          "title": "Capítulo V"
+        },
+        {
+          "id": "anx_6",
+          "kind": "annex",
+          "title": "Capítulo VI"
+        }
+      ],
+      "numbers": 132,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 2,
+      "relations_by_type": {
+        "amendment_note": 1,
+        "amends": 1
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2023-207883348",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Açores /A decree with internal and external citations"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "repealed": 61
+      },
+      "articles": 61,
+      "canonical_id": "eli/declegreg/54/2006/a",
+      "consolidation_date": "2021-11-30",
+      "divisions": 22,
+      "eli": "eli/declegreg/54/2006/a",
+      "name": "DLR 54/2006/A",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Capítulo I"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Capítulo II"
+        },
+        {
+          "id": "anx_3",
+          "kind": "annex",
+          "title": "Capítulo III"
+        },
+        {
+          "id": "anx_4",
+          "kind": "annex",
+          "title": "Capítulo IV"
+        },
+        {
+          "id": "anx_5",
+          "kind": "annex",
+          "title": "Capítulo V"
+        },
+        {
+          "id": "anx_6",
+          "kind": "annex",
+          "title": "Capítulo VI"
+        },
+        {
+          "id": "anx_7",
+          "kind": "annex",
+          "title": "Capítulo VII"
+        },
+        {
+          "id": "anx_8",
+          "kind": "annex",
+          "title": "Capítulo VIII"
+        },
+        {
+          "id": "anx_9",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 91,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 8,
+      "relations_by_type": {
+        "amends": 6,
+        "entry_into_force": 1,
+        "repeals": 1
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2006-34535175",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Açores /A organic statute"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 31,
+        "repealed": 1
+      },
+      "articles": 32,
+      "canonical_id": "eli/decregulreg/24/2000/a",
+      "consolidation_date": "2015-01-28",
+      "divisions": 9,
+      "eli": "eli/decregulreg/24/2000/a",
+      "name": "DRR 24/2000/A",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Capítulo I"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Capítulo II"
+        },
+        {
+          "id": "anx_3",
+          "kind": "annex",
+          "title": "Capítulo III"
+        }
+      ],
+      "numbers": 45,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 19,
+      "relations_by_type": {
+        "amends": 18,
+        "repeals": 1
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/2000-66476864",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Açores regional regulatory decree"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 13
+      },
+      "articles": 13,
+      "canonical_id": "eli/port/328/2024/p",
+      "consolidation_date": "2025-09-19",
+      "divisions": 2,
+      "eli": "eli/port/328/2024/p",
+      "name": "Portaria 328/2024/1",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        }
+      ],
+      "numbers": 6,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 9,
+      "relations_by_type": {
+        "amends": 9
+      },
+      "sitemap_lastmod": "2025-03-13",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2024-910746985",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Series suffix /1, not a region code"
+    },
+    {
+      "approved_title": null,
+      "article_states": {},
+      "articles": 0,
+      "canonical_id": "eli/port/82/2025/p",
+      "consolidation_date": "2026-11-12",
+      "divisions": 2,
+      "eli": "eli/port/82/2025/p",
+      "name": "Portaria 82/2025/2",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        }
+      ],
+      "numbers": 0,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 1,
+      "relations_by_type": {
+        "amends": 1
+      },
+      "sitemap_lastmod": "2026-11-12",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2025-1168660675",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Series suffix /2"
+    },
+    {
+      "approved_title": "Regulamento de Sinalização do Trânsito",
+      "article_states": {
+        "in_force": 109,
+        "repealed": 1
+      },
+      "articles": 110,
+      "canonical_id": "eli/decregul/22-a/1998/p",
+      "consolidation_date": "2021-08-24",
+      "divisions": 28,
+      "eli": "eli/decregul/22-a/1998/p",
+      "name": "Regulamento de Sinalização do Trânsito",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Anexo"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 299,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 117,
+      "relations_by_type": {
+        "amendment_note": 1,
+        "amends": 115,
+        "repeals": 1
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/1998-169035729",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Annex-heavy traffic regulation, road and sign numbers"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 85
+      },
+      "articles": 85,
+      "canonical_id": "eli/lei/34/2015/p",
+      "consolidation_date": "2026-05-29",
+      "divisions": 16,
+      "eli": "eli/lei/34/2015/p",
+      "name": "Estatuto das Estradas da Rede Rodoviária Nacional",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 257,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 3,
+      "relations_by_type": {
+        "amends": 3
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2015-105652086",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Road numbers that are not provisions"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 70
+      },
+      "articles": 70,
+      "canonical_id": "eli/lei/52/2015/p",
+      "consolidation_date": "2026-04-07",
+      "divisions": 24,
+      "eli": "eli/lei/52/2015/p",
+      "name": "Lei 52/2015",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Anexo"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Anexo"
+        }
+      ],
+      "numbers": 216,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 7,
+      "relations_by_type": {
+        "amendment_note": 1,
+        "amends": 6
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2015-125276212",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Act that revokes and redirects an earlier regime"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 189
+      },
+      "articles": 189,
+      "canonical_id": "eli/dec-lei/44/2005/p",
+      "consolidation_date": "2020-12-09",
+      "divisions": 66,
+      "eli": "eli/dec-lei/44/2005/p",
+      "name": "DL 44/2005",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Título I"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Título II"
+        },
+        {
+          "id": "anx_3",
+          "kind": "annex",
+          "title": "Título III"
+        },
+        {
+          "id": "anx_4",
+          "kind": "annex",
+          "title": "Título IV"
+        },
+        {
+          "id": "anx_5",
+          "kind": "annex",
+          "title": "Título V"
+        },
+        {
+          "id": "anx_6",
+          "kind": "annex",
+          "title": "Título VI"
+        },
+        {
+          "id": "anx_7",
+          "kind": "annex",
+          "title": "Título VII"
+        },
+        {
+          "id": "anx_8",
+          "kind": "annex",
+          "title": "Título VIII"
+        }
+      ],
+      "numbers": 710,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 5,
+      "relations_by_type": {
+        "amends": 5
+      },
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2005-150903352",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Amending decree that quotes Código da Estrada text"
+    },
+    {
+      "approved_title": null,
+      "article_states": {
+        "in_force": 335
+      },
+      "articles": 335,
+      "canonical_id": "eli/lei/45-a/2024/p",
+      "consolidation_date": "2025-02-12",
+      "divisions": 43,
+      "eli": "eli/lei/45-a/2024/p",
+      "name": "Orçamento do Estado para 2025",
+      "numbering_bodies": [
+        {
+          "id": "dec",
+          "kind": "approving_decree",
+          "title": "Decreto aprovador"
+        },
+        {
+          "id": "anx",
+          "kind": "annex",
+          "title": "Título I"
+        },
+        {
+          "id": "anx_2",
+          "kind": "annex",
+          "title": "Título II"
+        },
+        {
+          "id": "anx_3",
+          "kind": "annex",
+          "title": "Título III"
+        },
+        {
+          "id": "anx_4",
+          "kind": "annex",
+          "title": "Título IV"
+        },
+        {
+          "id": "anx_5",
+          "kind": "annex",
+          "title": "Título V"
+        },
+        {
+          "id": "anx_6",
+          "kind": "annex",
+          "title": "Título VI"
+        },
+        {
+          "id": "anx_7",
+          "kind": "annex",
+          "title": "Título VII"
+        },
+        {
+          "id": "anx_8",
+          "kind": "annex",
+          "title": "Título VIII"
+        },
+        {
+          "id": "anx_9",
+          "kind": "annex",
+          "title": "Título IX"
+        },
+        {
+          "id": "anx_10",
+          "kind": "annex",
+          "title": "Título X"
+        },
+        {
+          "id": "anx_11",
+          "kind": "annex",
+          "title": "Título XI"
+        },
+        {
+          "id": "anx_12",
+          "kind": "annex",
+          "title": "Anexo I"
+        },
+        {
+          "id": "anx_13",
+          "kind": "annex",
+          "title": "Anexo II"
+        }
+      ],
+      "numbers": 828,
+      "references": 0,
+      "references_by_status": {},
+      "relations": 3,
+      "relations_by_type": {
+        "amends": 1,
+        "rectifies": 2
+      },
+      "sitemap_lastmod": "2025-02-12",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2024-902119318",
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "Spent budget-year rules and future-dated clauses"
+    }
+  ],
+  "corpus_tag": "citation-sample",
+  "manifest_path": "data/manifests/citation-sample.jsonl",
+  "manifest_sha256": "24c583c359792b07d567ec397d08b29bdb656ea8f2a9a7b73ff36af336a31bc3",
+  "version_token": "293j1VDuTrI4NTqwrPI2Yw"
+}

@@ -9,6 +9,7 @@ import sys
 from jsonschema import Draft202012Validator
 
 from legiaudit.collect.prototype import CORPUS_TAG, collect_prototype, load_prototype_spec
+from legiaudit.collect.sample import collect_citation_sample
 from legiaudit.lean_gen import write_lean_shard
 from legiaudit.model.schema_export import SCHEMAS, export_schemas, load_schema
 from legiaudit.model.types import Act, Relation
@@ -22,6 +23,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="legiaudit")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("collect-prototype", help="Fetch the 3 prototype acts and write the corpus")
+    sub.add_parser(
+        "collect-citation-sample",
+        help="Fetch the named citation-sample acts (local storage)",
+    )
     fetch = sub.add_parser("fetch-raw", help="Restore a raw snapshot by sha256 or corpus tag")
     fetch.add_argument("target")
     sub.add_parser("validate", help="Check committed corpus files against the JSON Schemas")
@@ -29,6 +34,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "collect-prototype":
         return _collect()
+    if args.command == "collect-citation-sample":
+        storage = open_storage()
+        report = collect_citation_sample(storage)
+        print(json.dumps({"storage": storage.backend, "report": report}, indent=2, default=str))
+        return 0
     if args.command == "fetch-raw":
         return _fetch_raw(args.target)
     if args.command == "validate":
