@@ -136,6 +136,7 @@ class Division(_Model):
     entry_into_force: date | None = None
     dre_notes: list[str] = Field(default_factory=list)
     source_fragment_id: str
+    source_parent_fragment_id: str | None = None
 
 
 class Article(_Model):
@@ -154,6 +155,41 @@ class Article(_Model):
     entry_into_force: date | None = None
     dre_notes: list[str] = Field(default_factory=list)
     source_fragment_id: str
+    source_parent_fragment_id: str | None = None
+
+
+class ContentUnit(_Model):
+    """Annex heading, table heading, or HTML table found in the DRE fragment tree.
+
+    ``table_cells`` is the cell text before the walk decides what to keep, so a
+    later check can see whether that text survived in the article or division.
+    """
+
+    fragment_id: str
+    role: Literal["annex", "table", "html_table"]
+    label: str
+    source_text_chars: int
+    html_tables: int
+    table_cells: list[str] = Field(default_factory=list)
+    table_cells_truncated: bool = False
+
+
+class NumberingNote(_Model):
+    """A gap or a repeated article label, written down instead of left silent."""
+
+    body_id: str
+    kind: Literal["gap", "duplicate"]
+    numbers: list[str]
+    suffix: str | None = None
+    reason: str
+
+
+class StructureNote(_Model):
+    """A DRE parent id that is not a fragment of this tree."""
+
+    fragment_id: str
+    parent_fragment_id: str | None = None
+    reason: str
 
 
 class CitationSelector(_Model):
@@ -231,6 +267,11 @@ class Act(_Model):
     divisions: list[Division]
     articles: list[Article]
     references: list[Reference] = Field(default_factory=list)
+    source_fragment_ids: list[str] = Field(default_factory=list)
+    source_article_ids: list[str] = Field(default_factory=list)
+    content_units: list[ContentUnit] = Field(default_factory=list)
+    numbering_notes: list[NumberingNote] = Field(default_factory=list)
+    structure_notes: list[StructureNote] = Field(default_factory=list)
     artifacts: list[RawArtifact]
 
 

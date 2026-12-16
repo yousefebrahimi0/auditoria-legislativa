@@ -1,6 +1,6 @@
 # Contributing
 
-Phase 2 is in progress. The collector covers three prototype acts. Do not start the full crawl, the citation benchmark or the detectors from this tree.
+Phase 2 is in progress. The collector covers the three prototype acts, the citation sample and the contract-test gate. Do not start the full crawl or the detectors from this tree.
 
 - Python 3.12, managed by uv. `uv sync --locked` then `uv run pytest` and `uv run legiaudit validate`.
 - Raw DRE bytes go to object storage (local directory, or R2 when the four `R2_*` environment variables are set). Do not commit them and do not add Git LFS.

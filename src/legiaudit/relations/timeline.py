@@ -109,10 +109,18 @@ def _relation_type(source_type: str, note: str) -> RelationType:
 
 
 def _source_id(source_type: str, number: str, dr_id: str | None) -> str:
+    """pt:{type}:{number}:dr{id}. An empty number becomes the token unnumbered.
+
+    Declarações de retificação often have no Numero. The id still has to carry
+    a number token so it stays one well-formed path.
+    """
     slug = _fold(source_type).replace(" ", "-") or "ato"
-    slug = re.sub(r"[^a-z0-9-]", "", slug)
-    ident = dr_id or "unknown"
-    return f"pt:{slug}:{number}:dr{ident}"
+    slug = re.sub(r"[^a-z0-9-]", "", slug) or "ato"
+    token = re.sub(r"\s+", "", number).replace(":", "-")
+    if not token:
+        token = "unnumbered"
+    ident = re.sub(r"\s+", "", dr_id or "") or "unknown"
+    return f"pt:{slug}:{token}:dr{ident}"
 
 
 def _fold(value: str) -> str:

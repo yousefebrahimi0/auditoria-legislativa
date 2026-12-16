@@ -79,6 +79,18 @@
           "title": "Source Fragment Id",
           "type": "string"
         },
+        "source_parent_fragment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Parent Fragment Id"
+        },
         "state": {
           "$ref": "#/$defs/ProvisionState"
         },
@@ -282,6 +294,58 @@
       "title": "CitationStructure",
       "type": "object"
     },
+    "ContentUnit": {
+      "additionalProperties": false,
+      "description": "Annex heading, table heading, or HTML table found in the DRE fragment tree.\n\n``table_cells`` is the cell text before the walk decides what to keep, so a\nlater check can see whether that text survived in the article or division.",
+      "properties": {
+        "fragment_id": {
+          "title": "Fragment Id",
+          "type": "string"
+        },
+        "html_tables": {
+          "title": "Html Tables",
+          "type": "integer"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "annex",
+            "table",
+            "html_table"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "source_text_chars": {
+          "title": "Source Text Chars",
+          "type": "integer"
+        },
+        "table_cells": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Table Cells",
+          "type": "array"
+        },
+        "table_cells_truncated": {
+          "default": false,
+          "title": "Table Cells Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fragment_id",
+        "role",
+        "label",
+        "source_text_chars",
+        "html_tables"
+      ],
+      "title": "ContentUnit",
+      "type": "object"
+    },
     "Division": {
       "additionalProperties": false,
       "properties": {
@@ -348,6 +412,18 @@
         "source_fragment_id": {
           "title": "Source Fragment Id",
           "type": "string"
+        },
+        "source_parent_fragment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Parent Fragment Id"
         },
         "state": {
           "$ref": "#/$defs/ProvisionState"
@@ -433,6 +509,55 @@
       ],
       "title": "NumberingBodyKind",
       "type": "string"
+    },
+    "NumberingNote": {
+      "additionalProperties": false,
+      "description": "A gap or a repeated article label, written down instead of left silent.",
+      "properties": {
+        "body_id": {
+          "title": "Body Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "gap",
+            "duplicate"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "numbers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Numbers",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "suffix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suffix"
+        }
+      },
+      "required": [
+        "body_id",
+        "kind",
+        "numbers",
+        "reason"
+      ],
+      "title": "NumberingNote",
+      "type": "object"
     },
     "Provenance": {
       "additionalProperties": false,
@@ -679,6 +804,38 @@
       ],
       "title": "ReferenceStatus",
       "type": "string"
+    },
+    "StructureNote": {
+      "additionalProperties": false,
+      "description": "A DRE parent id that is not a fragment of this tree.",
+      "properties": {
+        "fragment_id": {
+          "title": "Fragment Id",
+          "type": "string"
+        },
+        "parent_fragment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Fragment Id"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fragment_id",
+        "reason"
+      ],
+      "title": "StructureNote",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -729,6 +886,13 @@
       ],
       "default": null,
       "title": "Consolidation Date"
+    },
+    "content_units": {
+      "items": {
+        "$ref": "#/$defs/ContentUnit"
+      },
+      "title": "Content Units",
+      "type": "array"
     },
     "designacao": {
       "anyOf": [
@@ -833,6 +997,13 @@
       "title": "Numbering Bodies",
       "type": "array"
     },
+    "numbering_notes": {
+      "items": {
+        "$ref": "#/$defs/NumberingNote"
+      },
+      "title": "Numbering Notes",
+      "type": "array"
+    },
     "publication_date": {
       "anyOf": [
         {
@@ -893,9 +1064,30 @@
       "default": null,
       "title": "Sitemap Lastmod"
     },
+    "source_article_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Article Ids",
+      "type": "array"
+    },
+    "source_fragment_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Fragment Ids",
+      "type": "array"
+    },
     "source_url": {
       "title": "Source Url",
       "type": "string"
+    },
+    "structure_notes": {
+      "items": {
+        "$ref": "#/$defs/StructureNote"
+      },
+      "title": "Structure Notes",
+      "type": "array"
     },
     "sumario": {
       "anyOf": [

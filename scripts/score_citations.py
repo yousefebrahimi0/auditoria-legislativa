@@ -41,10 +41,15 @@ def score() -> dict:
         for line in (repo_root() / "benchmark" / "citations.jsonl").read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
+    # The benchmark was drawn from the prototype and the citation sample.
+    # Later corpora (the contract gate, the full crawl) must not flip a
+    # not_ingested gold status by merely sitting in the same directory.
+    corpus_ids = _benchmark_corpus_ids()
     acts = {
         act.canonical_id: act
         for path in (data_dir() / "normalized" / "acts").glob("*.json.zst")
         for act in [Act.model_validate(decompress_json(path.read_bytes()))]
+        if act.canonical_id in corpus_ids
     }
     index = CorpusIndex.from_acts(list(acts.values()))
     predictions = _predictions(acts, index, rows)
@@ -77,6 +82,21 @@ def score() -> dict:
         "passes": passes,
         "by_tag": by_tag,
     }
+
+
+def _benchmark_corpus_ids() -> set[str]:
+    ids: set[str] = set()
+    for tag in ("prototype-3acts", "citation-sample"):
+        path = data_dir() / "manifests" / f"{tag}.jsonl"
+        for line in path.read_bytes().splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row.get("role") == "normalized" and row.get("canonical_id"):
+                ids.add(row["canonical_id"])
+    if not ids:
+        raise RuntimeError("Benchmark corpus manifests have no normalised acts")
+    return ids
 
 
 def _predictions(acts, index, rows) -> dict[tuple, list[dict]]:

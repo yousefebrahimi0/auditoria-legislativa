@@ -88,6 +88,7 @@ class DreClient:
         self.version_token: str | None = None
         self.csrf_token: str = FALLBACK_CSRF
         self.actions: dict[str, ScreenAction] = {}
+        self.requests_made = 0
         self._screen = json.loads(
             resources.files("legiaudit.sources.dre")
             .joinpath("legcons_detalhe_screen.json")
@@ -259,6 +260,7 @@ class DreClient:
     def _request(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
         assert_may_store("dre", url)
         self._pacer.wait(url)
+        self.requests_made += 1
         response = self._http.request(method, url, **kwargs)
         if response.status_code == 429 or response.status_code >= 500:
             raise DreRetry(f"{method} {url} -> {response.status_code}")

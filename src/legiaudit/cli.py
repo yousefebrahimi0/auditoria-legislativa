@@ -9,6 +9,7 @@ import sys
 from jsonschema import Draft202012Validator
 
 from legiaudit.citations.apply import apply_stored_references
+from legiaudit.collect.gate import collect_contract_gate, evaluate_committed
 from legiaudit.collect.prototype import CORPUS_TAG, collect_prototype, load_prototype_spec
 from legiaudit.collect.sample import collect_citation_sample
 from legiaudit.lean_gen import write_lean_shard
@@ -28,6 +29,14 @@ def main(argv: list[str] | None = None) -> int:
         "collect-citation-sample",
         help="Fetch the named citation-sample acts (local storage)",
     )
+    sub.add_parser(
+        "collect-contract-gate",
+        help="Select, fetch and normalise the 30 to 50 act contract-gate sample",
+    )
+    sub.add_parser(
+        "check-contracts",
+        help="Re-check the committed contract-gate corpus and the error-rate stop",
+    )
     fetch = sub.add_parser("fetch-raw", help="Restore a raw snapshot by sha256 or corpus tag")
     fetch.add_argument("target")
     sub.add_parser("extract-citations", help="Fill reference lists from the normalised articles")
@@ -41,6 +50,22 @@ def main(argv: list[str] | None = None) -> int:
         report = collect_citation_sample(storage)
         print(json.dumps({"storage": storage.backend, "report": report}, indent=2, default=str))
         return 0
+    if args.command == "collect-contract-gate":
+        storage = open_storage()
+        report = collect_contract_gate(storage)
+        keys = ("passes", "acts_selected", "acts_failed", "fail_fraction", "requests_made", "hard_stop")
+        brief = {key: report[key] for key in keys}
+        print(json.dumps({"storage": storage.backend, **brief}, indent=2))
+        return 0 if report["passes"] else 1
+    if args.command == "check-contracts":
+        outcome = evaluate_committed()
+        print(
+            json.dumps(
+                {key: outcome[key] for key in ("acts", "failed", "fail_fraction", "hard_stop", "passes")},
+                indent=2,
+            )
+        )
+        return 0 if outcome["passes"] else 1
     if args.command == "extract-citations":
         counts = apply_stored_references()
         print(json.dumps({"acts": len(counts), "references": sum(counts.values())}))
@@ -121,29 +146,31 @@ def validate_repo() -> list[str]:
         payload = decompress_json(path.read_bytes())
         errors.extend(_check(validators["act.schema.json"], payload, str(path)))
         Act.model_validate(payload)
-    relations_path = data_dir() / "relations" / "relations.jsonl.zst"
-    if relations_path.is_file():
-        raw = decompress_bytes(relations_path.read_bytes())
-        for index, line in enumerate(raw.splitlines(), start=1):
-            if not line.strip():
-                continue
-            payload = json.loads(line)
-            label = f"{relations_path}:{index}"
-            errors.extend(_check(validators["relation.schema.json"], payload, label))
-            Relation.model_validate(payload)
-    else:
+    relations_dir = data_dir() / "relations"
+    if not (relations_dir / "relations.jsonl.zst").is_file():
         errors.append("missing data/relations/relations.jsonl.zst")
-    manifest_path = data_dir() / "manifests" / f"{CORPUS_TAG}.jsonl"
-    if not manifest_path.is_file():
-        errors.append(f"missing {manifest_path}")
-    else:
-        for index, line in enumerate(manifest_path.read_bytes().splitlines(), start=1):
-            if not line.strip():
-                continue
-            payload = json.loads(line)
-            errors.extend(
-                _check(validators["manifest-row.schema.json"], payload, f"{manifest_path}:{index}")
-            )
+    if relations_dir.is_dir():
+        for relations_path in sorted(relations_dir.glob("*.jsonl.zst")):
+            raw = decompress_bytes(relations_path.read_bytes())
+            for index, line in enumerate(raw.splitlines(), start=1):
+                if not line.strip():
+                    continue
+                payload = json.loads(line)
+                label = f"{relations_path}:{index}"
+                errors.extend(_check(validators["relation.schema.json"], payload, label))
+                Relation.model_validate(payload)
+    manifest_dir = data_dir() / "manifests"
+    if not (manifest_dir / f"{CORPUS_TAG}.jsonl").is_file():
+        errors.append(f"missing {manifest_dir / f'{CORPUS_TAG}.jsonl'}")
+    if manifest_dir.is_dir():
+        for manifest_path in sorted(manifest_dir.glob("*.jsonl")):
+            for index, line in enumerate(manifest_path.read_bytes().splitlines(), start=1):
+                if not line.strip():
+                    continue
+                payload = json.loads(line)
+                errors.extend(
+                    _check(validators["manifest-row.schema.json"], payload, f"{manifest_path}:{index}")
+                )
     errors.extend(_compare_only_scan())
     return errors
 

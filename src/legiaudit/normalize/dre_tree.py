@@ -17,13 +17,22 @@ from typing import Any
 from legiaudit.model.types import (
     Act,
     Article,
+    ContentUnit,
     Division,
     NumberingBody,
     NumberingBodyKind,
     ProvisionNumber,
     ProvisionState,
     RawArtifact,
+    StructureNote,
 )
+from legiaudit.normalize.numbering import explain_numbering
+
+TABLE_RE = re.compile(r"<table\b", re.IGNORECASE)
+TABLE_BLOCK_RE = re.compile(r"<table\b.*?</table>", re.IGNORECASE | re.DOTALL)
+CELL_RE = re.compile(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", re.IGNORECASE | re.DOTALL)
+MAX_CELLS = 80
+MAX_CELL_CHARS = 500
 
 ARTICLE_RE = re.compile(r"^artigo\s+(\d+)\.º(?:-([A-Za-z]+))?$", re.IGNORECASE)
 ARTICLE_UNICO_RE = re.compile(r"^artigo\s+único\.?$", re.IGNORECASE)
@@ -79,7 +88,7 @@ def build_act(
     legis = detail.get("DiplomaLegis") or {}
     frag = detail.get("DiplomaFrag") or {}
     items = ((tree.get("LegConsBase") or {}).get("List")) or []
-    bodies, divisions, articles = _structure(items)
+    bodies, divisions, articles, structure_notes = _structure(items)
     title = _clean(legis.get("ConteudoTitle") or frag.get("ConteudoTitle") or bundle["key"])
     approved = _approved_title(articles)
     publication = _date(legis.get("DataPublicacao"))
@@ -114,13 +123,18 @@ def build_act(
         divisions=divisions,
         articles=articles,
         references=[],
+        source_fragment_ids=source_fragment_ids(items),
+        source_article_ids=source_article_ids(items),
+        content_units=content_units_from_items(items),
+        numbering_notes=explain_numbering(articles),
+        structure_notes=structure_notes,
         artifacts=artifacts,
     )
 
 
 def _structure(
     items: list[dict[str, Any]],
-) -> tuple[list[NumberingBody], list[Division], list[Article]]:
+) -> tuple[list[NumberingBody], list[Division], list[Article], list[StructureNote]]:
     by_id: dict[str, dict[str, Any]] = {}
     children: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for item in items:
@@ -142,7 +156,9 @@ def _structure(
     bodies: list[NumberingBody] = []
     divisions: list[Division] = []
     articles: list[Article] = []
+    structure_notes: list[StructureNote] = []
     used_eids: set[str] = set()
+    seen_ids: set[str] = set()
     annex_n = 0
     table_n = 0
 
@@ -184,6 +200,8 @@ def _structure(
         version = item.get("FragmentoVersao") or {}
         label = _clean(fragment.get("Name") or version.get("Tituo") or "")
         fragment_id = str(fragment.get("Id"))
+        seen_ids.add(fragment_id)
+        parent_fragment = _parent_fragment_id(fragment)
         own_body = body
         kind_name = _division_kind(label)
         article = _article_parts(label)
@@ -229,9 +247,10 @@ def _structure(
                     entry_into_force=entry,
                     dre_notes=notes,
                     source_fragment_id=fragment_id,
+                    source_parent_fragment_id=parent_fragment,
                 )
             )
-            next_parent = parent_eid
+            next_parent = eid
         else:
             kind = kind_name or "outro"
             slug = _slug(label) or "node"
@@ -250,6 +269,7 @@ def _structure(
                     entry_into_force=entry,
                     dre_notes=notes,
                     source_fragment_id=fragment_id,
+                    source_parent_fragment_id=parent_fragment,
                 )
             )
             next_parent = eid
@@ -259,9 +279,141 @@ def _structure(
 
     for root in roots:
         walk(root, None, None, decree)
+    for item in items:
+        fragment = item.get("ConsolidacaoFragmento") or {}
+        fragment_id = str(fragment.get("Id") or "")
+        if not fragment_id or fragment_id in seen_ids:
+            continue
+        parent_fragment = _parent_fragment_id(fragment)
+        structure_notes.append(
+            StructureNote(
+                fragment_id=fragment_id,
+                parent_fragment_id=parent_fragment,
+                reason="DRE parent fragment is not linked from a root of this tree.",
+            )
+        )
+        walk(item, None, None, decree)
     if not any(body.kind is NumberingBodyKind.approving_decree for body in bodies):
         bodies.insert(0, decree)
-    return bodies, divisions, articles
+    return bodies, divisions, articles, structure_notes
+
+
+def _parent_fragment_id(fragment: dict[str, Any]) -> str | None:
+    parent = str(fragment.get("PaiId") or "0")
+    if parent in {"", "0"}:
+        return None
+    return parent
+
+
+def source_fragment_ids(items: list[dict[str, Any]]) -> list[str]:
+    found: list[str] = []
+    for item in items:
+        fragment = item.get("ConsolidacaoFragmento") or {}
+        fragment_id = str(fragment.get("Id") or "")
+        if fragment_id:
+            found.append(fragment_id)
+    return found
+
+
+def source_article_ids(items: list[dict[str, Any]]) -> list[str]:
+    found: list[str] = []
+    for item in items:
+        fragment = item.get("ConsolidacaoFragmento") or {}
+        version = item.get("FragmentoVersao") or {}
+        fragment_id = str(fragment.get("Id") or "")
+        if not fragment_id:
+            continue
+        label = _clean(fragment.get("Name") or version.get("Tituo") or "")
+        if _article_parts(label):
+            found.append(fragment_id)
+    return found
+
+
+def content_units_from_items(items: list[dict[str, Any]]) -> list[ContentUnit]:
+    units: list[ContentUnit] = []
+    for item in items:
+        fragment = item.get("ConsolidacaoFragmento") or {}
+        version = item.get("FragmentoVersao") or {}
+        fragment_id = str(fragment.get("Id") or "")
+        if not fragment_id:
+            continue
+        label = _clean(fragment.get("Name") or version.get("Tituo") or "")
+        raw = str(version.get("Texto") or "")
+        cleaned = _clean_text(raw)
+        lowered = label.lower()
+        is_article = _article_parts(label) is not None
+        is_annex = lowered.startswith("anexo") or (bool(fragment.get("IsAnexo")) and not is_article)
+        is_table = lowered.startswith(("mapa", "quadro", "tabela"))
+        html_tables = len(TABLE_RE.findall(raw))
+        if is_annex:
+            units.append(
+                ContentUnit(
+                    fragment_id=fragment_id,
+                    role="annex",
+                    label=label or "Anexo",
+                    source_text_chars=len(cleaned),
+                    html_tables=0,
+                )
+            )
+        if is_table:
+            units.append(
+                ContentUnit(
+                    fragment_id=fragment_id,
+                    role="table",
+                    label=label or "Tabela",
+                    source_text_chars=len(cleaned),
+                    html_tables=0,
+                )
+            )
+        if html_tables:
+            cells, truncated = _table_cells(raw)
+            units.append(
+                ContentUnit(
+                    fragment_id=fragment_id,
+                    role="html_table",
+                    label=label,
+                    source_text_chars=len(cleaned),
+                    html_tables=html_tables,
+                    table_cells=cells,
+                    table_cells_truncated=truncated,
+                )
+            )
+    return units
+
+
+def probe_counts(items: list[dict[str, Any]]) -> dict[str, int]:
+    units = content_units_from_items(items)
+    text_chars = 0
+    for item in items:
+        version = item.get("FragmentoVersao") or {}
+        text_chars += len(_clean_text(version.get("Texto") or ""))
+    return {
+        "articles": len(source_article_ids(items)),
+        "text_chars": text_chars,
+        "annex_units": sum(1 for unit in units if unit.role == "annex"),
+        "table_headings": sum(1 for unit in units if unit.role == "table"),
+        "html_tables": sum(unit.html_tables for unit in units if unit.role == "html_table"),
+    }
+
+
+def _table_cells(raw: str) -> tuple[list[str], bool]:
+    cells: list[str] = []
+    truncated = False
+    for block in TABLE_BLOCK_RE.findall(raw):
+        for inner in CELL_RE.findall(block):
+            text = _clean_text(inner)
+            if not text:
+                continue
+            if len(cells) >= MAX_CELLS:
+                truncated = True
+                break
+            if len(text) > MAX_CELL_CHARS:
+                text = text[:MAX_CELL_CHARS]
+                truncated = True
+            cells.append(text)
+        if len(cells) >= MAX_CELLS:
+            break
+    return cells, truncated
 
 
 def _is_annex_heading(label: str, fragment: dict[str, Any]) -> bool:

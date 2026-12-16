@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 from legiaudit.model.schema_export import SCHEMAS
 from legiaudit.model.types import Provenance, ReferenceStatus
@@ -212,3 +212,41 @@ def test_timeline_relations_keep_effective_dates_and_tc():
     assert repeal.dre_note == "Revoga"
     fog = next(row for row in rows if row.type.value == "declared_unconstitutional_fog")
     assert "tribunal" in fog.source_canonical_id
+
+
+def test_unnumbered_retificacao_gets_a_source_token():
+    provenance = Provenance(
+        url="https://diariodarepublica.pt/dr/screenservices/example",
+        fetched_at=datetime(2026, 12, 16, tzinfo=UTC),
+        http_status=200,
+        version_token="tok",
+        sitemap_lastmod=None,
+        parser_version="0.3.0",
+        raw_sha256="abc",
+        storage_key="raw/dre/2026/abc.json",
+    )
+    timeline = {
+        "ModificacoesList": {
+            "List": [
+                {
+                    "IsDiplomaOriginal": False,
+                    "TipoDiploma": "Declaração",
+                    "Numero": "",
+                    "Title": "Declaração - 1.ª Série",
+                    "DiplomaLegisId": "435808",
+                    "LinkSitemap": "/dr/detalhe/declaracao/1983-435808",
+                    "DataPublicacao": "1983-05-01",
+                    "ModificacaoList": {"List": [{"TipoModificacao": "Retifica"}]},
+                }
+            ]
+        }
+    }
+    rows = relations_from_timeline(
+        timeline,
+        target_canonical_id="eli/declegreg/17/1983/a",
+        provenance=provenance,
+        version_token="tok",
+        sitemap_lastmod=date(2026, 12, 1),
+    )
+    assert rows[0].source_canonical_id == "pt:declaracao:unnumbered:dr435808"
+    assert rows[0].source_number is None

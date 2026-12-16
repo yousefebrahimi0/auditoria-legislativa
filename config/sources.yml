@@ -10,6 +10,11 @@ sources:
     rate_limit_per_host_seconds: 1
     user_agent_must_include: https://github.com/yousefebrahimi0/auditoria-legislativa
     terms: Free universal access (DL 83/2016, art. 3) and the open-data regime (Lei 68/2021).
+    note: >
+      The owner confirmed with INCM, verbally on 16 December 2026, that a bulk
+      download of the consolidated acts and reuse of the normalised dataset are
+      permitted. Requests stay at one per second, with the identifying User-Agent
+      and retries. See docs/data-sources.md.
   - id: dre-sitemap
     name: DR sitemaps
     role: discovery
