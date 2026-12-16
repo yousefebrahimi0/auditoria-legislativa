@@ -4,7 +4,7 @@ Independent audit of Portuguese law (national, and the Açores and Madeira decre
 
 This is not legal advice and it is not an official text. The electronic edition of the Diário da República is the authentic source. A defect in a DRE consolidation can be a consolidation slip rather than a defect in the enacted text.
 
-**Status: Phase 2 in progress.** The repository, the data model, storage, a three-act prototype, a Lean 4 skeleton and a draft citation benchmark with a parser are in place. The contract-test gate, the full crawl and the detectors are not.
+**Status: Phase 2 in progress.** The repository, the data model, storage, a three-act prototype, a Lean 4 skeleton, a draft citation benchmark with a parser, and the contract-test gate are in place. The full crawl and the detectors are not.
 
 ## What is in the prototype
 
@@ -30,7 +30,7 @@ Nothing in this phase is a reviewed legal finding. Lean proves that the declared
 | PGD Lisboa | Compare only. Text is never stored. |
 | Tribunal Constitucional website | Compare only. Text is never stored. FOG rulings are taken from the DR, where they are published. |
 
-Details, rate limits and the compare-only flag are in [`config/sources.yml`](config/sources.yml).
+Details, rate limits and the compare-only flag are in [`config/sources.yml`](config/sources.yml). The owner confirmed with INCM, verbally on 16 December 2026, that a bulk download and reuse are permitted. See [docs/data-sources.md](docs/data-sources.md).
 
 ## Data model
 

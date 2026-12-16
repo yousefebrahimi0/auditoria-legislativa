@@ -148,18 +148,13 @@ def _compress_bytes(raw: bytes) -> tuple[bytes, bytes, str]:
     return compress_bytes(raw), raw, sha256_bytes(raw)
 
 
-def _one_act(
+def load_or_fetch(
     dre: DreClient,
     storage: Storage,
-    spec_act: dict[str, Any],
-    *,
-    lastmods: dict[str, str | None],
-    sitemap_sha: str,
-    sitemap_key: str,
-    sitemap_fetched_at: datetime,
+    page_url: str,
     checkpoint: FetchCheckpoint,
-) -> tuple[Act, list[Relation], list[CorpusManifestRow], dict[str, Any]]:
-    page_url = str(spec_act["url"])
+) -> dict[str, Any]:
+    """Return the diploma, tree and timeline, using the per-act checkpoint when it is still valid."""
     tipo, key, year, frag_id = parse_consolidated_url(page_url)
     bundle = checkpoint.load_act(
         page_url,
@@ -172,6 +167,51 @@ def _one_act(
     )
     if bundle is None:
         bundle = dre.fetch_consolidated(page_url)
+        fetched_at = datetime.fromisoformat(bundle["fetched_at"])
+        stored_roles: dict[str, dict[str, Any]] = {}
+        for role in ("diploma", "tree", "timeline"):
+            body, status = bundle["raw"][role]
+            endpoint = bundle["endpoints"][role]
+            _digest, key = put_raw(
+                storage,
+                source="dre",
+                url=endpoint,
+                body=body,
+                ext="json",
+                fetched_at=fetched_at,
+                http_status=status,
+                method="POST",
+                content_type="application/json",
+                version_token=str(bundle["version_token"]),
+                sitemap_lastmod=None,
+                parser_version=PARSER_VERSION,
+                final_url=endpoint,
+            )
+            stored_roles[role] = {"storage_key": key, "http_status": status}
+        checkpoint.remember_act(
+            page_url,
+            version_token=str(bundle["version_token"]),
+            fetched_at=bundle["fetched_at"],
+            endpoints=dict(bundle["endpoints"]),
+            roles=stored_roles,
+        )
+    return bundle
+
+
+def _one_act(
+    dre: DreClient,
+    storage: Storage,
+    spec_act: dict[str, Any],
+    *,
+    lastmods: dict[str, str | None],
+    sitemap_sha: str,
+    sitemap_key: str,
+    sitemap_fetched_at: datetime,
+    checkpoint: FetchCheckpoint,
+    corpus_tag: str = CORPUS_TAG,
+) -> tuple[Act, list[Relation], list[CorpusManifestRow], dict[str, Any]]:
+    page_url = str(spec_act["url"])
+    bundle = load_or_fetch(dre, storage, page_url, checkpoint)
     fetched_at = datetime.fromisoformat(bundle["fetched_at"])
     lastmod_text = lastmods.get(page_url)
     lastmod = date.fromisoformat(lastmod_text) if lastmod_text else None
@@ -223,7 +263,7 @@ def _one_act(
         artifacts.append(RawArtifact(role=role, provenance=provenance))  # type: ignore[arg-type]
         rows.append(
             CorpusManifestRow(
-                corpus_tag=CORPUS_TAG,
+                corpus_tag=corpus_tag,
                 canonical_id=None,
                 role=role,  # type: ignore[arg-type]
                 sha256=digest,
@@ -279,7 +319,7 @@ def _one_act(
         row.canonical_id = act.canonical_id
     rows.append(
         CorpusManifestRow(
-            corpus_tag=CORPUS_TAG,
+            corpus_tag=corpus_tag,
             canonical_id=act.canonical_id,
             role="normalized",
             sha256=digest,

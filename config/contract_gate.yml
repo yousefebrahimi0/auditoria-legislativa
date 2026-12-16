@@ -1,0 +1,910 @@
+seed: auditoria-legislativa-contract-gate-v1
+corpus_tag: contract-gate
+algorithm: 'Seed string: auditoria-legislativa-contract-gate-v1.
+
+  Rank key: sha256(seed + newline + consolidated URL), hex.
+
+  Exclude every URL in the 3-act prototype and the citation-sample list.
+
+  Skip a sitemap row with no lastmod.
+
+  Pool an act by its URL: decreto-legislativo-regional, decreto-regulamentar-regional,
+
+  portaria, year < 1991, decreto-lei, lei, otherwise other.
+
+  Probe the seeded head of each pool (see initial_probes). If a quota is still
+
+  open, probe further down the feeder pools for that quota, up to 160 acts.
+
+  portaria_series is fed from portarias of 2024 on (pool portaria_recent). The
+
+  series suffix is the DRE number shape number/year/series, and the number may
+
+  carry a letter (109/2024/1, 322-B/2024/1).
+
+  Thresholds start at the defaults. If a quota is still short after the probe
+
+  cap, relax once (see relaxed_thresholds) and assign again.
+
+  Assignment walks the quotas in the listed order. An act is used once, as the
+
+  primary stratum that claims it. Every flag it matches is kept on strata, so a
+
+  long annex can still be counted as very long.
+
+  pre_1991 acts are also pre_eli: the EUR-Lex ELI register applies the act-level
+
+  ELI to the 1st series from 2 January 1991. A consolidation ELI that DRE stamps
+
+  on an older record does not change that. The pre_1991 draw prefers at least
+
+  one act whose record has no ELI, and spreads types.
+
+  national is a seeded mainland act from 1991 on, with a modest article count,
+
+  so the gate is not only the hard cases.'
+thresholds:
+  very_long_articles: 80
+  very_long_chars: 80000
+  very_short_articles: 3
+  very_short_chars: 8000
+  corrections: 4
+  tables: 3
+  annexes: 3
+thresholds_relaxed: false
+default_thresholds:
+  very_long_articles: 80
+  very_long_chars: 80000
+  very_short_articles: 3
+  very_short_chars: 8000
+  corrections: 4
+  tables: 3
+  annexes: 3
+relaxed_thresholds:
+  very_long_articles: 40
+  very_long_chars: 40000
+  very_short_articles: 5
+  very_short_chars: 12000
+  corrections: 2
+  tables: 1
+  annexes: 2
+initial_probes:
+  dlr: 14
+  drr: 10
+  portaria: 18
+  pre1991: 12
+  decreto_lei: 10
+  lei: 8
+  other: 8
+quotas:
+  no_article_tree: 2
+  portaria_series: 3
+  very_short: 3
+  very_long: 2
+  many_corrections: 3
+  table_heavy: 3
+  annex_heavy: 3
+  acores_drr: 2
+  madeira_drr: 2
+  acores_dlr: 3
+  madeira_dlr: 3
+  pre_1991: 4
+  national: 4
+sitemap_sha256: 2de5b3f459e4b6d50e3c53b99012570d03fedf6df16fda541569898111377d83
+sitemap_url: https://files.diariodarepublica.pt/sitemap/legislacao-consolidada-sitemap-1.xml
+excluded_urls: 28
+probes: 140
+probe_failures:
+- url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1962-1085021675
+  error: Diploma response did not include DiplomaLegis.Id
+shortfalls: {}
+acts:
+- name: Decreto Legislativo Regional n.º 2/2005/A
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2005-183407472
+  primary_stratum: acores_dlr
+  strata:
+  - acores_dlr
+  why: primary acores_dlr; 16 articles; 23262 chars; 0 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region a; year 2005; consolidation
+    ELI present
+  rank: 013b1ed2961ce9488e40ffb78bad427d01fa76706a5d6b80da1b8411116d6ee7
+  tipo: decreto-legislativo-regional
+  number: 2/2005/A
+  year: 2005
+  region: a
+  has_eli: true
+  articles: 16
+  text_chars: 23262
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto Legislativo Regional n.º 17/83/A
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/1983-912107259
+  primary_stratum: acores_dlr
+  strata:
+  - acores_dlr
+  - pre_1991
+  - pre_eli
+  why: primary acores_dlr; 4 articles; 3825 chars; 1 annex units; 0 table headings;
+    0 html tables; 2 retificações; 0 republicações; region a; year 1983; consolidation
+    ELI present
+  rank: 03b769c2efc21b69f96c999c0ac2e474d95f02e0a2d0a11f51227e2b8cb78f0a
+  tipo: decreto-legislativo-regional
+  number: 17/83/A
+  year: 1983
+  region: a
+  has_eli: true
+  articles: 4
+  text_chars: 3825
+  annex_units: 1
+  table_headings: 0
+  html_tables: 0
+  rectifies: 2
+  republishes: 0
+- name: Decreto Legislativo Regional n.º 41/2008/A
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2008-107749805
+  primary_stratum: acores_dlr
+  strata:
+  - very_long
+  - acores_dlr
+  why: primary acores_dlr; 95 articles; 99757 chars; 0 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region a; year 2008; consolidation
+    ELI present
+  rank: 0602e4f8de23c06fd3ce87ff06b8e99a97f9f9d2c86d8f8f54635af2530ed232
+  tipo: decreto-legislativo-regional
+  number: 41/2008/A
+  year: 2008
+  region: a
+  has_eli: true
+  articles: 95
+  text_chars: 99757
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto Regulamentar Regional n.º 22/2023/A
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/2023-915057639
+  primary_stratum: acores_drr
+  strata:
+  - acores_drr
+  why: primary acores_drr; 18 articles; 47848 chars; 2 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region a; year 2023; consolidation
+    ELI present
+  rank: 007e812336bef5a4120a967b650c38130dec2e7d54bd0f0c7fe0f6b6392254e3
+  tipo: decreto-regulamentar-regional
+  number: 22/2023/A
+  year: 2023
+  region: a
+  has_eli: true
+  articles: 18
+  text_chars: 47848
+  annex_units: 2
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto Regulamentar Regional n.º 4/2023/A
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/2023-207600853
+  primary_stratum: acores_drr
+  strata:
+  - very_long
+  - acores_drr
+  why: primary acores_drr; 68 articles; 138037 chars; 2 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region a; year 2023; consolidation
+    ELI present
+  rank: 01c45e441e28bad7810f50d3d87b1eb69597310e78c3a61c434cb0414e81e5ae
+  tipo: decreto-regulamentar-regional
+  number: 4/2023/A
+  year: 2023
+  region: a
+  has_eli: true
+  articles: 68
+  text_chars: 138037
+  annex_units: 2
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto-Lei n.º 276/2001
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2001-34555875
+  primary_stratum: annex_heavy
+  strata:
+  - very_long
+  - annex_heavy
+  why: primary annex_heavy; 87 articles; 72199 chars; 7 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region p; year 2001; consolidation
+    ELI present
+  rank: 0108f68a5699e98389595b17eda94ca6e9a238f2a6e3e276ff1339adceed1cea
+  tipo: decreto-lei
+  number: 276/2001
+  year: 2001
+  region: p
+  has_eli: true
+  articles: 87
+  text_chars: 72199
+  annex_units: 7
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto-Lei n.º 151-B/2013
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2013-70122774
+  primary_stratum: annex_heavy
+  strata:
+  - very_long
+  - annex_heavy
+  why: primary annex_heavy; 58 articles; 119781 chars; 7 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region p; year 2013; consolidation
+    ELI present
+  rank: 01bdb4bdf0988c41529cc6b263225f0cff7f0f0c56d30c0fdb506f6cd6e6ba63
+  tipo: decreto-lei
+  number: 151-B/2013
+  year: 2013
+  region: p
+  has_eli: true
+  articles: 58
+  text_chars: 119781
+  annex_units: 7
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Resolução do Conselho de Ministros n.º 190/2026
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/resolucao-conselho-ministros/2026-1175653175
+  primary_stratum: annex_heavy
+  strata:
+  - no_article_tree
+  - annex_heavy
+  why: primary annex_heavy; 0 articles; 12297 chars; 6 annex units; 0 table headings;
+    0 html tables; 1 retificações; 0 republicações; region p; year 2026; consolidation
+    ELI present
+  rank: 03217f0bba090f6d93075a3a9fe711f870889790b49176f3f742b1b9ad54e567
+  tipo: resolucao-conselho-ministros
+  number: 190/2026
+  year: 2026
+  region: p
+  has_eli: true
+  articles: 0
+  text_chars: 12297
+  annex_units: 6
+  table_headings: 0
+  html_tables: 0
+  rectifies: 1
+  republishes: 0
+- name: Decreto Legislativo Regional n.º 28-A/99/M
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/1999-1009146883
+  primary_stratum: madeira_dlr
+  strata:
+  - madeira_dlr
+  why: primary madeira_dlr; 42 articles; 25015 chars; 1 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region m; year 1999; consolidation
+    ELI present
+  rank: 004fe2a595fe0aedb756db947566db515e4ddeee95f9966ae18aebd3df25e753
+  tipo: decreto-legislativo-regional
+  number: 28-A/99/M
+  year: 1999
+  region: m
+  has_eli: true
+  articles: 42
+  text_chars: 25015
+  annex_units: 1
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto Legislativo Regional n.º 1/84/M
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/1984-889973562
+  primary_stratum: madeira_dlr
+  strata:
+  - madeira_dlr
+  - pre_1991
+  - pre_eli
+  why: primary madeira_dlr; 4 articles; 1965 chars; 0 annex units; 0 table headings;
+    0 html tables; 1 retificações; 0 republicações; region m; year 1984; consolidation
+    ELI present
+  rank: 03a64c4c76d6ab587f22ac52cd23a2074c761f121b5dd1251bcc0b8f292f9da6
+  tipo: decreto-legislativo-regional
+  number: 1/84/M
+  year: 1984
+  region: m
+  has_eli: true
+  articles: 4
+  text_chars: 1965
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 1
+  republishes: 0
+- name: Decreto Legislativo Regional n.º 21/2016/M
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2016-114513621
+  primary_stratum: madeira_dlr
+  strata:
+  - madeira_dlr
+  why: primary madeira_dlr; 28 articles; 24176 chars; 0 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region m; year 2016; consolidation
+    ELI present
+  rank: 040c882894b4789d0c1b9eabba5d82c12545fd68ec78b8363306e1ab461d8c1e
+  tipo: decreto-legislativo-regional
+  number: 21/2016/M
+  year: 2016
+  region: m
+  has_eli: true
+  articles: 28
+  text_chars: 24176
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto Regulamentar Regional n.º 13/93/M
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/1993-159219363
+  primary_stratum: madeira_drr
+  strata:
+  - annex_heavy
+  - madeira_drr
+  why: primary madeira_drr; 59 articles; 63442 chars; 3 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region m; year 1993; consolidation
+    ELI present
+  rank: 00dea860242aee992ab4165216e0b24c7ce1b500c7ed91004af46cb9560873f6
+  tipo: decreto-regulamentar-regional
+  number: 13/93/M
+  year: 1993
+  region: m
+  has_eli: true
+  articles: 59
+  text_chars: 63442
+  annex_units: 3
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto Regulamentar Regional n.º 11/2020/M
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/2020-182339841
+  primary_stratum: madeira_drr
+  strata:
+  - annex_heavy
+  - madeira_drr
+  why: primary madeira_drr; 21 articles; 16065 chars; 3 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region m; year 2020; consolidation
+    ELI present
+  rank: 0425996a6a641cf8cf307fe5c943ab1096ebf359e5cde0c08179a101f8325a1b
+  tipo: decreto-regulamentar-regional
+  number: 11/2020/M
+  year: 2020
+  region: m
+  has_eli: true
+  articles: 21
+  text_chars: 16065
+  annex_units: 3
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto-Lei n.º 211/98
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1998-177564296
+  primary_stratum: many_corrections
+  strata:
+  - many_corrections
+  - national
+  why: primary many_corrections; 21 articles; 23422 chars; 0 annex units; 0 table
+    headings; 0 html tables; 9 retificações; 0 republicações; region p; year 1998;
+    consolidation ELI present
+  rank: 000fbf2aeaf006dfa7fb3b0c7a31598c0950a83aedc04883fbaef6ba8a5eaf95
+  tipo: decreto-lei
+  number: 211/98
+  year: 1998
+  region: p
+  has_eli: true
+  articles: 21
+  text_chars: 23422
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 9
+  republishes: 0
+- name: Portaria n.º 390/94
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/1994-886672879
+  primary_stratum: many_corrections
+  strata:
+  - many_corrections
+  why: primary many_corrections; 61 articles; 34912 chars; 1 annex units; 0 table
+    headings; 0 html tables; 9 retificações; 0 republicações; region p; year 1994;
+    consolidation ELI present
+  rank: 029fb7ef1b97ef73e07e2179ef8e9bf9cd2c9084dbff39e6b5ef5cde72189657
+  tipo: portaria
+  number: 390/94
+  year: 1994
+  region: p
+  has_eli: true
+  articles: 61
+  text_chars: 34912
+  annex_units: 1
+  table_headings: 0
+  html_tables: 0
+  rectifies: 9
+  republishes: 0
+- name: Portaria n.º 57/2018
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2018-114946609
+  primary_stratum: many_corrections
+  strata:
+  - many_corrections
+  - annex_heavy
+  why: primary many_corrections; 16 articles; 19772 chars; 18 annex units; 0 table
+    headings; 0 html tables; 7 retificações; 0 republicações; region p; year 2018;
+    consolidation ELI present
+  rank: 0447077f966889c52e32d83c9bfe8777c2e73e1db96fddfff4527b113ffc5c1c
+  tipo: portaria
+  number: 57/2018
+  year: 2018
+  region: p
+  has_eli: true
+  articles: 16
+  text_chars: 19772
+  annex_units: 18
+  table_headings: 0
+  html_tables: 0
+  rectifies: 7
+  republishes: 0
+- name: Decreto-Lei n.º 209/2012
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2012-34582575
+  primary_stratum: national
+  strata:
+  - national
+  why: primary national; 19 articles; 48842 chars; 0 annex units; 0 table headings;
+    0 html tables; 2 retificações; 0 republicações; region p; year 2012; consolidation
+    ELI present
+  rank: 00025c7b7d0e01ec648e50c233aca62b798c45c5dec7cf3a3de857dd550f6592
+  tipo: decreto-lei
+  number: 209/2012
+  year: 2012
+  region: p
+  has_eli: true
+  articles: 19
+  text_chars: 48842
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 2
+  republishes: 0
+- name: Decreto-Lei n.º 69/2004
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2004-107596723
+  primary_stratum: national
+  strata:
+  - national
+  why: primary national; 28 articles; 17871 chars; 1 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region p; year 2004; consolidation
+    ELI present
+  rank: 00096979abe291258f8d7fe80be15d6c27a61e153fba859bf396ca14ad43b2f3
+  tipo: decreto-lei
+  number: 69/2004
+  year: 2004
+  region: p
+  has_eli: true
+  articles: 28
+  text_chars: 17871
+  annex_units: 1
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto-Lei n.º 15/2016
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2016-946151344
+  primary_stratum: national
+  strata:
+  - national
+  why: primary national; 10 articles; 7862 chars; 0 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region p; year 2016; consolidation
+    ELI present
+  rank: 0015719f7c2194ee124b3324c7299edcff73ea27add68b917a40b7ce3cd12657
+  tipo: decreto-lei
+  number: 15/2016
+  year: 2016
+  region: p
+  has_eli: true
+  articles: 10
+  text_chars: 7862
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto-Lei n.º 37/2004
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2004-156546113
+  primary_stratum: national
+  strata:
+  - national
+  why: primary national; 17 articles; 17660 chars; 2 annex units; 0 table headings;
+    0 html tables; 2 retificações; 0 republicações; region p; year 2004; consolidation
+    ELI present
+  rank: 0040bd109ac48f5295d36db925d9376874ac93409e53786e909c852874d098c2
+  tipo: decreto-lei
+  number: 37/2004
+  year: 2004
+  region: p
+  has_eli: true
+  articles: 17
+  text_chars: 17660
+  annex_units: 2
+  table_headings: 0
+  html_tables: 0
+  rectifies: 2
+  republishes: 0
+- name: Portaria n.º 968/98
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/1998-169842203
+  primary_stratum: no_article_tree
+  strata:
+  - no_article_tree
+  why: primary no_article_tree; 0 articles; 4268 chars; 1 annex units; 0 table headings;
+    0 html tables; 1 retificações; 0 republicações; region p; year 1998; consolidation
+    ELI present
+  rank: 005c8461a1177f896f4eff31a5c4518f23eee313e87b418ab121ed92f87d1a58
+  tipo: portaria
+  number: 968/98
+  year: 1998
+  region: p
+  has_eli: true
+  articles: 0
+  text_chars: 4268
+  annex_units: 1
+  table_headings: 0
+  html_tables: 0
+  rectifies: 1
+  republishes: 0
+- name: Portaria n.º 716/94
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/1994-869920562
+  primary_stratum: no_article_tree
+  strata:
+  - no_article_tree
+  why: primary no_article_tree; 0 articles; 2997 chars; 0 annex units; 0 table headings;
+    0 html tables; 1 retificações; 0 republicações; region p; year 1994; consolidation
+    ELI present
+  rank: 007987ebe2264cfdf53a9dbb064263c8ec32db7620671b8b0cd9ff07a36a2cc4
+  tipo: portaria
+  number: 716/94
+  year: 1994
+  region: p
+  has_eli: true
+  articles: 0
+  text_chars: 2997
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 1
+  republishes: 0
+- name: Portaria n.º 44/2025/1
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2025-907746553
+  primary_stratum: portaria_series
+  strata:
+  - portaria_series
+  why: primary portaria_series; 3 articles; 8599 chars; 0 annex units; 0 table headings;
+    0 html tables; 1 retificações; 0 republicações; region p; year 2025; consolidation
+    ELI present
+  rank: 0b6cfed7e410ff01697e904cbebcedfddafa9c256640794cecced82cf90d8608
+  tipo: portaria
+  number: 44/2025/1
+  year: 2025
+  region: p
+  has_eli: true
+  articles: 3
+  text_chars: 8599
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 1
+  republishes: 0
+- name: Portaria n.º 281/2026/1
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1140047475
+  primary_stratum: portaria_series
+  strata:
+  - portaria_series
+  why: primary portaria_series; 18 articles; 37922 chars; 0 annex units; 0 table headings;
+    2 html tables; 0 retificações; 0 republicações; region p; year 2026; consolidation
+    ELI present
+  rank: 0b81165735224553478fc0ab2f095230a6c523d93331e06325a8c0d68d04e90f
+  tipo: portaria
+  number: 281/2026/1
+  year: 2026
+  region: p
+  has_eli: true
+  articles: 18
+  text_chars: 37922
+  annex_units: 0
+  table_headings: 0
+  html_tables: 2
+  rectifies: 0
+  republishes: 0
+- name: Portaria n.º 362/2024/1
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2024-907097174
+  primary_stratum: portaria_series
+  strata:
+  - portaria_series
+  - table_heavy
+  - annex_heavy
+  why: primary portaria_series; 27 articles; 28456 chars; 6 annex units; 0 table headings;
+    6 html tables; 1 retificações; 0 republicações; region p; year 2024; consolidation
+    ELI present
+  rank: 0dc51a2d7acb6c9dd57318be203b51219c8b3eee057e3528f536fd4cade3c26b
+  tipo: portaria
+  number: 362/2024/1
+  year: 2024
+  region: p
+  has_eli: true
+  articles: 27
+  text_chars: 28456
+  annex_units: 6
+  table_headings: 0
+  html_tables: 6
+  rectifies: 1
+  republishes: 0
+- name: Decreto-Lei n.º 260/90
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1990-979311276
+  primary_stratum: pre_1991
+  strata:
+  - pre_1991
+  - pre_eli
+  why: primary pre_1991; 13 articles; 9988 chars; 0 annex units; 0 table headings;
+    0 html tables; 1 retificações; 0 republicações; region p; year 1990; consolidation
+    ELI present
+  rank: 00285d99d3cc560090c286e4cd56f5d8ac126a468b0bfc2d118ff7993e5f55bd
+  tipo: decreto-lei
+  number: 260/90
+  year: 1990
+  region: p
+  has_eli: true
+  articles: 13
+  text_chars: 9988
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 1
+  republishes: 0
+- name: Decreto-Lei n.º 232/90
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1990-839795002
+  primary_stratum: pre_1991
+  strata:
+  - pre_1991
+  - pre_eli
+  why: primary pre_1991; 16 articles; 17909 chars; 0 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region p; year 1990; consolidation
+    ELI present
+  rank: 00dbe04551eb611a20f9fe47e83cfce88cbd9556c45c22b5eaa833b859337a05
+  tipo: decreto-lei
+  number: 232/90
+  year: 1990
+  region: p
+  has_eli: true
+  articles: 16
+  text_chars: 17909
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto n.º 647/76
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto/1976-213463256
+  primary_stratum: pre_1991
+  strata:
+  - pre_1991
+  - pre_eli
+  why: primary pre_1991; 10 articles; 4013 chars; 0 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region p; year 1976; consolidation
+    ELI present
+  rank: 03cb95e38ebc1225aeffff0521f7138c3e24292b292c1d7ee80a944cb0759675
+  tipo: decreto
+  number: 647/76
+  year: 1976
+  region: p
+  has_eli: true
+  articles: 10
+  text_chars: 4013
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Portaria n.º 18209
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/1961-919685120
+  primary_stratum: pre_1991
+  strata:
+  - no_article_tree
+  - pre_1991
+  - pre_eli
+  why: primary pre_1991; 0 articles; 3462 chars; 0 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region p; year 1961; consolidation
+    ELI present
+  rank: 0509a77b5cd9be1c2786430a03132c575fe1082fe2dafb79c730da83b386734e
+  tipo: portaria
+  number: '18209'
+  year: 1961
+  region: p
+  has_eli: true
+  articles: 0
+  text_chars: 3462
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto Legislativo Regional n.º 1/2015/A
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2015-67396717
+  primary_stratum: table_heavy
+  strata:
+  - table_heavy
+  - acores_dlr
+  why: primary table_heavy; 45 articles; 27426 chars; 0 annex units; 11 table headings;
+    0 html tables; 0 retificações; 0 republicações; region a; year 2015; consolidation
+    ELI present
+  rank: 0001dc740b2dd00b2bdd1139554bbe87884e23885555e5857aeb4ba83bb69060
+  tipo: decreto-legislativo-regional
+  number: 1/2015/A
+  year: 2015
+  region: a
+  has_eli: true
+  articles: 45
+  text_chars: 27426
+  annex_units: 0
+  table_headings: 11
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto Legislativo Regional n.º 2/2025/M
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2025-923290723
+  primary_stratum: table_heavy
+  strata:
+  - very_long
+  - table_heavy
+  - madeira_dlr
+  why: primary table_heavy; 128 articles; 170175 chars; 1 annex units; 14 table headings;
+    99 html tables; 2 retificações; 0 republicações; region m; year 2025; consolidation
+    ELI present
+  rank: 080a28ff11306017b16645bf04286e939e6a7ce1a63ea0146476bb15f436ad1d
+  tipo: decreto-legislativo-regional
+  number: 2/2025/M
+  year: 2025
+  region: m
+  has_eli: true
+  articles: 128
+  text_chars: 170175
+  annex_units: 1
+  table_headings: 14
+  html_tables: 99
+  rectifies: 2
+  republishes: 0
+- name: Portaria n.º 90/2024/1
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2024-855132042
+  primary_stratum: table_heavy
+  strata:
+  - portaria_series
+  - very_long
+  - table_heavy
+  - annex_heavy
+  why: primary table_heavy; 24 articles; 98880 chars; 16 annex units; 0 table headings;
+    30 html tables; 0 retificações; 0 republicações; region p; year 2024; consolidation
+    ELI present
+  rank: 1192d089bb63b01622dfe6c9a147cb71ed01e66fbdf533f9e79e4a6a12d5cf3a
+  tipo: portaria
+  number: 90/2024/1
+  year: 2024
+  region: p
+  has_eli: true
+  articles: 24
+  text_chars: 98880
+  annex_units: 16
+  table_headings: 0
+  html_tables: 30
+  rectifies: 0
+  republishes: 0
+- name: Decreto-Lei n.º 69/2011
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2011-56369552
+  primary_stratum: very_long
+  strata:
+  - very_long
+  - annex_heavy
+  why: primary very_long; 161 articles; 234051 chars; 3 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region p; year 2011; consolidation
+    ELI present
+  rank: 01324e2be8e0735467ebdd8b3ed445b80b475d500109a4edcc5a7c5c9262ac8f
+  tipo: decreto-lei
+  number: 69/2011
+  year: 2011
+  region: p
+  has_eli: true
+  articles: 161
+  text_chars: 234051
+  annex_units: 3
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto Regulamentar n.º 10/2015
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2015-74543456
+  primary_stratum: very_long
+  strata:
+  - very_long
+  - many_corrections
+  why: primary very_long; 219 articles; 178609 chars; 2 annex units; 0 table headings;
+    0 html tables; 16 retificações; 0 republicações; region p; year 2015; consolidation
+    ELI present
+  rank: 03b051e4e96cf17d3e0331be69cb357d902c1cd6076e1b1da518e859971ea280
+  tipo: decreto-regulamentar
+  number: 10/2015
+  year: 2015
+  region: p
+  has_eli: true
+  articles: 219
+  text_chars: 178609
+  annex_units: 2
+  table_headings: 0
+  html_tables: 0
+  rectifies: 16
+  republishes: 0
+- name: Decreto-Lei n.º 185/75
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1975-181429392
+  primary_stratum: very_short
+  strata:
+  - very_short
+  - pre_1991
+  - pre_eli
+  why: primary very_short; 3 articles; 1309 chars; 0 annex units; 0 table headings;
+    0 html tables; 1 retificações; 0 republicações; region p; year 1975; consolidation
+    ELI present
+  rank: 00e83b4ce065d8982117f09879a5ac2f97a438a46c7467992da99f766cb00ca3
+  tipo: decreto-lei
+  number: 185/75
+  year: 1975
+  region: p
+  has_eli: true
+  articles: 3
+  text_chars: 1309
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 1
+  republishes: 0
+- name: Portaria n.º 467/2010
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2010-894002398
+  primary_stratum: very_short
+  strata:
+  - very_short
+  why: primary very_short; 2 articles; 4420 chars; 0 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region p; year 2010; consolidation
+    ELI present
+  rank: 05b0c22214c5add340374e87acc48e407d0317028af86d93cf65e830b3c0bc43
+  tipo: portaria
+  number: 467/2010
+  year: 2010
+  region: p
+  has_eli: true
+  articles: 2
+  text_chars: 4420
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+- name: Decreto Regulamentar Regional n.º 16/2011/A
+  url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/2011-131016753
+  primary_stratum: very_short
+  strata:
+  - very_short
+  - acores_drr
+  why: primary very_short; 3 articles; 2698 chars; 0 annex units; 0 table headings;
+    0 html tables; 0 retificações; 0 republicações; region a; year 2011; consolidation
+    ELI present
+  rank: 0825d73471698c21dbd0ff29d3b3169406f6e48b35df72feabcc054fd92ca378
+  tipo: decreto-regulamentar-regional
+  number: 16/2011/A
+  year: 2011
+  region: a
+  has_eli: true
+  articles: 3
+  text_chars: 2698
+  annex_units: 0
+  table_headings: 0
+  html_tables: 0
+  rectifies: 0
+  republishes: 0
+requests_made: 97

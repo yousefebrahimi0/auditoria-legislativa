@@ -1,0 +1,1724 @@
+{
+  "acts": [
+    {
+      "articles": 16,
+      "canonical_id": "eli/declegreg/2/2005/a",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 2,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto Legislativo Regional n.º 2/2005/A",
+      "passed": true,
+      "primary_stratum": "acores_dlr",
+      "references": 33,
+      "references_by_status": {
+        "missing": 7,
+        "not_ingested": 10,
+        "resolved": 16
+      },
+      "relations": 25,
+      "sitemap_lastmod": "2026-11-23",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2005-183407472",
+      "strata": [
+        "acores_dlr"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary acores_dlr; 16 articles; 23262 chars; 0 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region a; year 2005; consolidation ELI present"
+    },
+    {
+      "articles": 4,
+      "canonical_id": "eli/declegreg/17/1983/a",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 3,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto Legislativo Regional n.º 17/83/A",
+      "passed": true,
+      "primary_stratum": "acores_dlr",
+      "references": 5,
+      "references_by_status": {
+        "external_named": 1,
+        "resolved": 4
+      },
+      "relations": 3,
+      "sitemap_lastmod": "2025-03-24",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/1983-912107259",
+      "strata": [
+        "acores_dlr",
+        "pre_1991",
+        "pre_eli"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary acores_dlr; 4 articles; 3825 chars; 1 annex units; 0 table headings; 0 html tables; 2 retificações; 0 republicações; region a; year 1983; consolidation ELI present"
+    },
+    {
+      "articles": 95,
+      "canonical_id": "eli/declegreg/41/2008/a",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 26,
+      "explanations": [
+        "anx_2 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+15): These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+28): These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+63): These article numbers are not labels in the DRE fragment tree.",
+        "anx_6 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+66): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto Legislativo Regional n.º 41/2008/A",
+      "passed": true,
+      "primary_stratum": "acores_dlr",
+      "references": 175,
+      "references_by_status": {
+        "external_named": 2,
+        "historical": 2,
+        "missing": 1,
+        "not_ingested": 5,
+        "repealed": 1,
+        "resolved": 164
+      },
+      "relations": 101,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2008-107749805",
+      "strata": [
+        "very_long",
+        "acores_dlr"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary acores_dlr; 95 articles; 99757 chars; 0 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region a; year 2008; consolidation ELI present"
+    },
+    {
+      "articles": 18,
+      "canonical_id": "eli/decregulreg/22/2023/a",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 4,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto Regulamentar Regional n.º 22/2023/A",
+      "passed": true,
+      "primary_stratum": "acores_drr",
+      "references": 49,
+      "references_by_status": {
+        "eu": 3,
+        "not_ingested": 15,
+        "resolved": 31
+      },
+      "relations": 12,
+      "sitemap_lastmod": "2025-04-15",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/2023-915057639",
+      "strata": [
+        "acores_drr"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary acores_drr; 18 articles; 47848 chars; 2 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region a; year 2023; consolidation ELI present"
+    },
+    {
+      "articles": 68,
+      "canonical_id": "eli/decregulreg/4/2023/a",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 18,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto Regulamentar Regional n.º 4/2023/A",
+      "passed": true,
+      "primary_stratum": "acores_drr",
+      "references": 80,
+      "references_by_status": {
+        "ambiguous": 1,
+        "external_named": 16,
+        "historical": 17,
+        "missing": 2,
+        "not_ingested": 10,
+        "repealed": 2,
+        "resolved": 32
+      },
+      "relations": 3,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/2023-207600853",
+      "strata": [
+        "very_long",
+        "acores_drr"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary acores_drr; 68 articles; 138037 chars; 2 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region a; year 2023; consolidation ELI present"
+    },
+    {
+      "articles": 87,
+      "canonical_id": "eli/dec-lei/276/2001/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 23,
+      "explanations": [
+        "anx_2 omits articles 1, 2, 3, 4, 5: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+11): These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+26): These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+30): These article numbers are not labels in the DRE fragment tree.",
+        "anx_6 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+34): These article numbers are not labels in the DRE fragment tree.",
+        "anx_7 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+40): These article numbers are not labels in the DRE fragment tree.",
+        "anx_8 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+46): These article numbers are not labels in the DRE fragment tree.",
+        "anx_9 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+52): These article numbers are not labels in the DRE fragment tree.",
+        "anx_10 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+53): These article numbers are not labels in the DRE fragment tree.",
+        "anx_11 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+58): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto-Lei n.º 276/2001",
+      "passed": true,
+      "primary_stratum": "annex_heavy",
+      "references": 123,
+      "references_by_status": {
+        "ambiguous": 1,
+        "not_ingested": 21,
+        "resolved": 101
+      },
+      "relations": 114,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2001-34555875",
+      "strata": [
+        "very_long",
+        "annex_heavy"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary annex_heavy; 87 articles; 72199 chars; 7 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region p; year 2001; consolidation ELI present"
+    },
+    {
+      "articles": 58,
+      "canonical_id": "eli/dec-lei/151-b/2013/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 23,
+      "explanations": [
+        "anx_2 omits articles 1, 2, 3, 4, 5: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11: These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+18): These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+19): These article numbers are not labels in the DRE fragment tree.",
+        "anx_6 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+24): These article numbers are not labels in the DRE fragment tree.",
+        "anx_7 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+32): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto-Lei n.º 151-B/2013",
+      "passed": true,
+      "primary_stratum": "annex_heavy",
+      "references": 228,
+      "references_by_status": {
+        "eu": 2,
+        "external_named": 2,
+        "historical": 4,
+        "missing": 2,
+        "not_ingested": 19,
+        "resolved": 199
+      },
+      "relations": 86,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2013-70122774",
+      "strata": [
+        "very_long",
+        "annex_heavy"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary annex_heavy; 58 articles; 119781 chars; 7 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region p; year 2013; consolidation ELI present"
+    },
+    {
+      "articles": 0,
+      "canonical_id": "eli/resolconsmin/190/2026/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 8,
+      "explanations": [],
+      "failures": [],
+      "name": "Resolução do Conselho de Ministros n.º 190/2026",
+      "passed": true,
+      "primary_stratum": "annex_heavy",
+      "references": 0,
+      "references_by_status": {},
+      "relations": 1,
+      "sitemap_lastmod": "2026-10-26",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/resolucao-conselho-ministros/2026-1175653175",
+      "strata": [
+        "no_article_tree",
+        "annex_heavy"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary annex_heavy; 0 articles; 12297 chars; 6 annex units; 0 table headings; 0 html tables; 1 retificações; 0 republicações; region p; year 2026; consolidation ELI present"
+    },
+    {
+      "articles": 42,
+      "canonical_id": "eli/declegreg/28-a/1999/m",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 13,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto Legislativo Regional n.º 28-A/99/M",
+      "passed": true,
+      "primary_stratum": "madeira_dlr",
+      "references": 18,
+      "references_by_status": {
+        "ambiguous": 1,
+        "external_named": 1,
+        "historical": 2,
+        "not_ingested": 4,
+        "resolved": 10
+      },
+      "relations": 15,
+      "sitemap_lastmod": "2026-11-30",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/1999-1009146883",
+      "strata": [
+        "madeira_dlr"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary madeira_dlr; 42 articles; 25015 chars; 1 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region m; year 1999; consolidation ELI present"
+    },
+    {
+      "articles": 4,
+      "canonical_id": "eli/declegreg/1/1984/m",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 2,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto Legislativo Regional n.º 1/84/M",
+      "passed": true,
+      "primary_stratum": "madeira_dlr",
+      "references": 6,
+      "references_by_status": {
+        "not_ingested": 2,
+        "resolved": 4
+      },
+      "relations": 1,
+      "sitemap_lastmod": "2024-10-04",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/1984-889973562",
+      "strata": [
+        "madeira_dlr",
+        "pre_1991",
+        "pre_eli"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary madeira_dlr; 4 articles; 1965 chars; 0 annex units; 0 table headings; 0 html tables; 1 retificações; 0 republicações; region m; year 1984; consolidation ELI present"
+    },
+    {
+      "articles": 28,
+      "canonical_id": "eli/declegreg/21/2016/m",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 11,
+      "explanations": [
+        "anx_2 omits articles 1, 2, 3: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5: These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12: These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+3): These article numbers are not labels in the DRE fragment tree.",
+        "anx_6 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+7): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto Legislativo Regional n.º 21/2016/M",
+      "passed": true,
+      "primary_stratum": "madeira_dlr",
+      "references": 29,
+      "references_by_status": {
+        "external_named": 4,
+        "historical": 4,
+        "not_ingested": 11,
+        "resolved": 10
+      },
+      "relations": 14,
+      "sitemap_lastmod": "2025-10-16",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2016-114513621",
+      "strata": [
+        "madeira_dlr"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary madeira_dlr; 28 articles; 24176 chars; 0 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region m; year 2016; consolidation ELI present"
+    },
+    {
+      "articles": 59,
+      "canonical_id": "eli/decregulreg/13/1993/m",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 24,
+      "explanations": [
+        "anx_2 omits articles 1, 2: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+7): These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+9): These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+12): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto Regulamentar Regional n.º 13/93/M",
+      "passed": true,
+      "primary_stratum": "madeira_drr",
+      "references": 52,
+      "references_by_status": {
+        "ambiguous": 8,
+        "external_named": 1,
+        "not_ingested": 12,
+        "resolved": 31
+      },
+      "relations": 14,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/1993-159219363",
+      "strata": [
+        "annex_heavy",
+        "madeira_drr"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary madeira_drr; 59 articles; 63442 chars; 3 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region m; year 1993; consolidation ELI present"
+    },
+    {
+      "articles": 21,
+      "canonical_id": "eli/decregulreg/11/2020/m",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 14,
+      "explanations": [
+        "anx_2 omits articles 1, 2, 3: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5, 6, 7: These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11: These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12: These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto Regulamentar Regional n.º 11/2020/M",
+      "passed": true,
+      "primary_stratum": "madeira_drr",
+      "references": 30,
+      "references_by_status": {
+        "historical": 2,
+        "missing": 1,
+        "not_ingested": 11,
+        "repealed": 4,
+        "resolved": 12
+      },
+      "relations": 4,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/2020-182339841",
+      "strata": [
+        "annex_heavy",
+        "madeira_drr"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary madeira_drr; 21 articles; 16065 chars; 3 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region m; year 2020; consolidation ELI present"
+    },
+    {
+      "articles": 21,
+      "canonical_id": "eli/dec-lei/211/1998/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 6,
+      "explanations": [
+        "anx_2 omits articles 1, 2, 3, 4, 5, 6, 7: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+4): These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+6): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto-Lei n.º 211/98",
+      "passed": true,
+      "primary_stratum": "many_corrections",
+      "references": 37,
+      "references_by_status": {
+        "external_named": 1,
+        "missing": 1,
+        "not_ingested": 2,
+        "resolved": 33
+      },
+      "relations": 22,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1998-177564296",
+      "strata": [
+        "many_corrections",
+        "national"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary many_corrections; 21 articles; 23422 chars; 0 annex units; 0 table headings; 0 html tables; 9 retificações; 0 republicações; region p; year 1998; consolidation ELI present"
+    },
+    {
+      "articles": 61,
+      "canonical_id": "eli/port/390/1994/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 13,
+      "explanations": [],
+      "failures": [],
+      "name": "Portaria n.º 390/94",
+      "passed": true,
+      "primary_stratum": "many_corrections",
+      "references": 38,
+      "references_by_status": {
+        "not_ingested": 2,
+        "repealed": 26,
+        "resolved": 10
+      },
+      "relations": 13,
+      "sitemap_lastmod": "2024-09-02",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/1994-886672879",
+      "strata": [
+        "many_corrections"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary many_corrections; 61 articles; 34912 chars; 1 annex units; 0 table headings; 0 html tables; 9 retificações; 0 republicações; region p; year 1994; consolidation ELI present"
+    },
+    {
+      "articles": 16,
+      "canonical_id": "eli/port/57/2018/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 20,
+      "explanations": [],
+      "failures": [],
+      "name": "Portaria n.º 57/2018",
+      "passed": true,
+      "primary_stratum": "many_corrections",
+      "references": 32,
+      "references_by_status": {
+        "missing": 17,
+        "not_ingested": 3,
+        "repealed": 9,
+        "resolved": 3
+      },
+      "relations": 21,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2018-114946609",
+      "strata": [
+        "many_corrections",
+        "annex_heavy"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary many_corrections; 16 articles; 19772 chars; 18 annex units; 0 table headings; 0 html tables; 7 retificações; 0 republicações; region p; year 2018; consolidation ELI present"
+    },
+    {
+      "articles": 19,
+      "canonical_id": "eli/dec-lei/209/2012/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 4,
+      "explanations": [
+        "anx_2 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+4): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto-Lei n.º 209/2012",
+      "passed": true,
+      "primary_stratum": "national",
+      "references": 146,
+      "references_by_status": {
+        "ambiguous": 1,
+        "external_named": 5,
+        "historical": 83,
+        "missing": 6,
+        "not_ingested": 35,
+        "resolved": 16
+      },
+      "relations": 2,
+      "sitemap_lastmod": "2024-09-12",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2012-34582575",
+      "strata": [
+        "national"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary national; 19 articles; 48842 chars; 0 annex units; 0 table headings; 0 html tables; 2 retificações; 0 republicações; region p; year 2012; consolidation ELI present"
+    },
+    {
+      "articles": 28,
+      "canonical_id": "eli/dec-lei/69/2004/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 8,
+      "explanations": [
+        "anx_2 omits articles 1, 2, 3: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11: These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+4): These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+8): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto-Lei n.º 69/2004",
+      "passed": true,
+      "primary_stratum": "national",
+      "references": 44,
+      "references_by_status": {
+        "eu": 1,
+        "external_named": 9,
+        "historical": 2,
+        "missing": 4,
+        "not_ingested": 3,
+        "resolved": 25
+      },
+      "relations": 39,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2004-107596723",
+      "strata": [
+        "national"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary national; 28 articles; 17871 chars; 1 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region p; year 2004; consolidation ELI present"
+    },
+    {
+      "articles": 10,
+      "canonical_id": "eli/dec-lei/15/2016/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 2,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto-Lei n.º 15/2016",
+      "passed": true,
+      "primary_stratum": "national",
+      "references": 13,
+      "references_by_status": {
+        "external_named": 1,
+        "historical": 2,
+        "not_ingested": 2,
+        "resolved": 8
+      },
+      "relations": 2,
+      "sitemap_lastmod": "2025-11-14",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2016-946151344",
+      "strata": [
+        "national"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary national; 10 articles; 7862 chars; 0 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region p; year 2016; consolidation ELI present"
+    },
+    {
+      "articles": 17,
+      "canonical_id": "eli/dec-lei/37/2004/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 4,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto-Lei n.º 37/2004",
+      "passed": true,
+      "primary_stratum": "national",
+      "references": 19,
+      "references_by_status": {
+        "historical": 1,
+        "resolved": 18
+      },
+      "relations": 6,
+      "sitemap_lastmod": "2025-06-11",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2004-156546113",
+      "strata": [
+        "national"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary national; 17 articles; 17660 chars; 2 annex units; 0 table headings; 0 html tables; 2 retificações; 0 republicações; region p; year 2004; consolidation ELI present"
+    },
+    {
+      "articles": 0,
+      "canonical_id": "eli/port/968/1998/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 11,
+      "explanations": [],
+      "failures": [],
+      "name": "Portaria n.º 968/98",
+      "passed": true,
+      "primary_stratum": "no_article_tree",
+      "references": 0,
+      "references_by_status": {},
+      "relations": 2,
+      "sitemap_lastmod": "2025-06-20",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/1998-169842203",
+      "strata": [
+        "no_article_tree"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary no_article_tree; 0 articles; 4268 chars; 1 annex units; 0 table headings; 0 html tables; 1 retificações; 0 republicações; region p; year 1998; consolidation ELI present"
+    },
+    {
+      "articles": 0,
+      "canonical_id": "eli/port/716/1994/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 8,
+      "explanations": [],
+      "failures": [],
+      "name": "Portaria n.º 716/94",
+      "passed": true,
+      "primary_stratum": "no_article_tree",
+      "references": 0,
+      "references_by_status": {},
+      "relations": 2,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/1994-869920562",
+      "strata": [
+        "no_article_tree"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary no_article_tree; 0 articles; 2997 chars; 0 annex units; 0 table headings; 0 html tables; 1 retificações; 0 republicações; region p; year 1994; consolidation ELI present"
+    },
+    {
+      "articles": 3,
+      "canonical_id": "eli/port/44/2025/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 2,
+      "explanations": [],
+      "failures": [],
+      "name": "Portaria n.º 44/2025/1",
+      "passed": true,
+      "primary_stratum": "portaria_series",
+      "references": 13,
+      "references_by_status": {
+        "historical": 7,
+        "missing": 1,
+        "not_ingested": 3,
+        "resolved": 2
+      },
+      "relations": 2,
+      "sitemap_lastmod": "2025-04-14",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2025-907746553",
+      "strata": [
+        "portaria_series"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary portaria_series; 3 articles; 8599 chars; 0 annex units; 0 table headings; 0 html tables; 1 retificações; 0 republicações; region p; year 2025; consolidation ELI present"
+    },
+    {
+      "articles": 18,
+      "canonical_id": "eli/port/281/2026/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 6,
+      "explanations": [
+        "anx_2 omits articles 1, 2: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5: These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+1): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Portaria n.º 281/2026/1",
+      "passed": true,
+      "primary_stratum": "portaria_series",
+      "references": 47,
+      "references_by_status": {
+        "historical": 2,
+        "missing": 18,
+        "not_ingested": 7,
+        "resolved": 20
+      },
+      "relations": 15,
+      "sitemap_lastmod": "2026-12-15",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1140047475",
+      "strata": [
+        "portaria_series"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary portaria_series; 18 articles; 37922 chars; 0 annex units; 0 table headings; 2 html tables; 0 retificações; 0 republicações; region p; year 2026; consolidation ELI present"
+    },
+    {
+      "articles": 27,
+      "canonical_id": "eli/port/362/2024/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 15,
+      "explanations": [
+        "anx_2 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+3): These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+9): These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+11): These article numbers are not labels in the DRE fragment tree.",
+        "anx_6 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+14): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Portaria n.º 362/2024/1",
+      "passed": true,
+      "primary_stratum": "portaria_series",
+      "references": 35,
+      "references_by_status": {
+        "eu": 6,
+        "external_named": 1,
+        "not_ingested": 10,
+        "repealed": 2,
+        "resolved": 16
+      },
+      "relations": 9,
+      "sitemap_lastmod": "2026-09-17",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2024-907097174",
+      "strata": [
+        "portaria_series",
+        "table_heavy",
+        "annex_heavy"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary portaria_series; 27 articles; 28456 chars; 6 annex units; 0 table headings; 6 html tables; 1 retificações; 0 republicações; region p; year 2024; consolidation ELI present"
+    },
+    {
+      "articles": 13,
+      "canonical_id": "eli/dec-lei/260/1990/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 2,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto-Lei n.º 260/90",
+      "passed": true,
+      "primary_stratum": "pre_1991",
+      "references": 30,
+      "references_by_status": {
+        "not_ingested": 3,
+        "resolved": 27
+      },
+      "relations": 1,
+      "sitemap_lastmod": "2025-12-12",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1990-979311276",
+      "strata": [
+        "pre_1991",
+        "pre_eli"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary pre_1991; 13 articles; 9988 chars; 0 annex units; 0 table headings; 0 html tables; 1 retificações; 0 republicações; region p; year 1990; consolidation ELI present"
+    },
+    {
+      "articles": 16,
+      "canonical_id": "eli/dec-lei/232/1990/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 2,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto-Lei n.º 232/90",
+      "passed": true,
+      "primary_stratum": "pre_1991",
+      "references": 33,
+      "references_by_status": {
+        "historical": 2,
+        "not_ingested": 4,
+        "resolved": 27
+      },
+      "relations": 8,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1990-839795002",
+      "strata": [
+        "pre_1991",
+        "pre_eli"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary pre_1991; 16 articles; 17909 chars; 0 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region p; year 1990; consolidation ELI present"
+    },
+    {
+      "articles": 10,
+      "canonical_id": "eli/dec/647/1976/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 2,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto n.º 647/76",
+      "passed": true,
+      "primary_stratum": "pre_1991",
+      "references": 4,
+      "references_by_status": {
+        "not_ingested": 1,
+        "resolved": 3
+      },
+      "relations": 4,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto/1976-213463256",
+      "strata": [
+        "pre_1991",
+        "pre_eli"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary pre_1991; 10 articles; 4013 chars; 0 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region p; year 1976; consolidation ELI present"
+    },
+    {
+      "articles": 0,
+      "canonical_id": "eli/port/18209/1961/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 11,
+      "explanations": [],
+      "failures": [],
+      "name": "Portaria n.º 18209",
+      "passed": true,
+      "primary_stratum": "pre_1991",
+      "references": 0,
+      "references_by_status": {},
+      "relations": 3,
+      "sitemap_lastmod": "2025-05-27",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/1961-919685120",
+      "strata": [
+        "no_article_tree",
+        "pre_1991",
+        "pre_eli"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary pre_1991; 0 articles; 3462 chars; 0 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region p; year 1961; consolidation ELI present"
+    },
+    {
+      "articles": 45,
+      "canonical_id": "eli/declegreg/1/2015/a",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 24,
+      "explanations": [
+        "anx_2 omits articles 1: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5: These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6: These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8: These article numbers are not labels in the DRE fragment tree.",
+        "anx_6 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9: These article numbers are not labels in the DRE fragment tree.",
+        "anx_7 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+3): These article numbers are not labels in the DRE fragment tree.",
+        "anx_8 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+5): These article numbers are not labels in the DRE fragment tree.",
+        "anx_9 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+16): These article numbers are not labels in the DRE fragment tree.",
+        "anx_10 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+18): These article numbers are not labels in the DRE fragment tree.",
+        "anx_11 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+20): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto Legislativo Regional n.º 1/2015/A",
+      "passed": true,
+      "primary_stratum": "table_heavy",
+      "references": 53,
+      "references_by_status": {
+        "historical": 4,
+        "not_ingested": 20,
+        "resolved": 29
+      },
+      "relations": 11,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2015-67396717",
+      "strata": [
+        "table_heavy",
+        "acores_dlr"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary table_heavy; 45 articles; 27426 chars; 0 annex units; 11 table headings; 0 html tables; 0 retificações; 0 republicações; region a; year 2015; consolidation ELI present"
+    },
+    {
+      "articles": 128,
+      "canonical_id": "eli/declegreg/2/2025/m",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 35,
+      "explanations": [
+        "anx_2 omits articles 1, 2, 3: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5, 6: These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10: These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+4): These article numbers are not labels in the DRE fragment tree.",
+        "anx_6 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+8): These article numbers are not labels in the DRE fragment tree.",
+        "anx_7 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+14): These article numbers are not labels in the DRE fragment tree.",
+        "anx_8 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+23): These article numbers are not labels in the DRE fragment tree.",
+        "anx_9 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+34): These article numbers are not labels in the DRE fragment tree.",
+        "anx_10 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+35): These article numbers are not labels in the DRE fragment tree.",
+        "anx_11 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+37): These article numbers are not labels in the DRE fragment tree.",
+        "anx_12 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+65): These article numbers are not labels in the DRE fragment tree.",
+        "anx_13 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+98): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto Legislativo Regional n.º 2/2025/M",
+      "passed": true,
+      "primary_stratum": "table_heavy",
+      "references": 443,
+      "references_by_status": {
+        "eu": 2,
+        "external_named": 4,
+        "historical": 169,
+        "missing": 12,
+        "not_ingested": 95,
+        "resolved": 161
+      },
+      "relations": 4,
+      "sitemap_lastmod": "2025-07-09",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2025-923290723",
+      "strata": [
+        "very_long",
+        "table_heavy",
+        "madeira_dlr"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary table_heavy; 128 articles; 170175 chars; 1 annex units; 14 table headings; 99 html tables; 2 retificações; 0 republicações; region m; year 2025; consolidation ELI present"
+    },
+    {
+      "articles": 24,
+      "canonical_id": "eli/port/90/2024/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 24,
+      "explanations": [
+        "anx_2 omits articles 1, 2: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5, 6, 7: These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9: These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+2): These article numbers are not labels in the DRE fragment tree.",
+        "anx_6 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+7): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Portaria n.º 90/2024/1",
+      "passed": true,
+      "primary_stratum": "table_heavy",
+      "references": 15,
+      "references_by_status": {
+        "historical": 1,
+        "missing": 1,
+        "not_ingested": 4,
+        "resolved": 9
+      },
+      "relations": 23,
+      "sitemap_lastmod": "2025-04-14",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2024-855132042",
+      "strata": [
+        "portaria_series",
+        "very_long",
+        "table_heavy",
+        "annex_heavy"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary table_heavy; 24 articles; 98880 chars; 16 annex units; 0 table headings; 30 html tables; 0 retificações; 0 republicações; region p; year 2024; consolidation ELI present"
+    },
+    {
+      "articles": 161,
+      "canonical_id": "eli/dec-lei/69/2011/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 40,
+      "explanations": [
+        "anx_2 omits articles 1: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3: These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5: These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6: These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto-Lei n.º 69/2011",
+      "passed": true,
+      "primary_stratum": "very_long",
+      "references": 745,
+      "references_by_status": {
+        "ambiguous": 206,
+        "eu": 1,
+        "external_named": 6,
+        "historical": 248,
+        "missing": 8,
+        "not_ingested": 57,
+        "resolved": 219
+      },
+      "relations": 1,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2011-56369552",
+      "strata": [
+        "very_long",
+        "annex_heavy"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary very_long; 161 articles; 234051 chars; 3 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region p; year 2011; consolidation ELI present"
+    },
+    {
+      "articles": 219,
+      "canonical_id": "eli/decregul/10/2015/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 42,
+      "explanations": [
+        "anx_2 omits articles 1, 2, 3, 4, 5, 6, 7: These article numbers are not labels in the DRE fragment tree.",
+        "anx_3 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+5): These article numbers are not labels in the DRE fragment tree.",
+        "anx_4 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+46): These article numbers are not labels in the DRE fragment tree.",
+        "anx_5 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+55): These article numbers are not labels in the DRE fragment tree.",
+        "anx_6 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+61): These article numbers are not labels in the DRE fragment tree.",
+        "anx_7 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+88): These article numbers are not labels in the DRE fragment tree.",
+        "anx_8 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+95): These article numbers are not labels in the DRE fragment tree.",
+        "anx_9 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+125): These article numbers are not labels in the DRE fragment tree.",
+        "anx_10 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+129): These article numbers are not labels in the DRE fragment tree.",
+        "anx_11 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+130): These article numbers are not labels in the DRE fragment tree.",
+        "anx_12 omits articles 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+138): These article numbers are not labels in the DRE fragment tree."
+      ],
+      "failures": [],
+      "name": "Decreto Regulamentar n.º 10/2015",
+      "passed": true,
+      "primary_stratum": "very_long",
+      "references": 55,
+      "references_by_status": {
+        "ambiguous": 6,
+        "external_named": 4,
+        "historical": 17,
+        "not_ingested": 5,
+        "resolved": 23
+      },
+      "relations": 177,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2015-74543456",
+      "strata": [
+        "very_long",
+        "many_corrections"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary very_long; 219 articles; 178609 chars; 2 annex units; 0 table headings; 0 html tables; 16 retificações; 0 republicações; region p; year 2015; consolidation ELI present"
+    },
+    {
+      "articles": 3,
+      "canonical_id": "eli/dec-lei/185/1975/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 2,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto-Lei n.º 185/75",
+      "passed": true,
+      "primary_stratum": "very_short",
+      "references": 1,
+      "references_by_status": {
+        "external_named": 1
+      },
+      "relations": 2,
+      "sitemap_lastmod": "2025-06-18",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1975-181429392",
+      "strata": [
+        "very_short",
+        "pre_1991",
+        "pre_eli"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary very_short; 3 articles; 1309 chars; 0 annex units; 0 table headings; 0 html tables; 1 retificações; 0 republicações; region p; year 1975; consolidation ELI present"
+    },
+    {
+      "articles": 2,
+      "canonical_id": "eli/port/467/2010/p",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 2,
+      "explanations": [],
+      "failures": [],
+      "name": "Portaria n.º 467/2010",
+      "passed": true,
+      "primary_stratum": "very_short",
+      "references": 1,
+      "references_by_status": {
+        "external_named": 1
+      },
+      "relations": 1,
+      "sitemap_lastmod": "2024-10-29",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2010-894002398",
+      "strata": [
+        "very_short"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary very_short; 2 articles; 4420 chars; 0 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region p; year 2010; consolidation ELI present"
+    },
+    {
+      "articles": 3,
+      "canonical_id": "eli/decregulreg/16/2011/a",
+      "contracts": {
+        "annex_and_tables": "pass",
+        "article_numbering": "pass",
+        "article_text": "pass",
+        "division_nesting": "pass",
+        "reference_spans": "pass",
+        "relation_targets": "pass",
+        "schema": "pass",
+        "status_counts": "pass",
+        "unique_stable_eids": "pass",
+        "version_and_lastmod": "pass"
+      },
+      "divisions": 2,
+      "explanations": [],
+      "failures": [],
+      "name": "Decreto Regulamentar Regional n.º 16/2011/A",
+      "passed": true,
+      "primary_stratum": "very_short",
+      "references": 2,
+      "references_by_status": {
+        "resolved": 2
+      },
+      "relations": 1,
+      "sitemap_lastmod": "2024-06-25",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar-regional/2011-131016753",
+      "strata": [
+        "very_short",
+        "acores_drr"
+      ],
+      "version_token": "293j1VDuTrI4NTqwrPI2Yw",
+      "why": "primary very_short; 3 articles; 2698 chars; 0 annex units; 0 table headings; 0 html tables; 0 retificações; 0 republicações; region a; year 2011; consolidation ELI present"
+    }
+  ],
+  "acts_failed": 0,
+  "acts_selected": 37,
+  "algorithm": "Seed string: auditoria-legislativa-contract-gate-v1.\nRank key: sha256(seed + newline + consolidated URL), hex.\nExclude every URL in the 3-act prototype and the citation-sample list.\nSkip a sitemap row with no lastmod.\nPool an act by its URL: decreto-legislativo-regional, decreto-regulamentar-regional,\nportaria, year < 1991, decreto-lei, lei, otherwise other.\nProbe the seeded head of each pool (see initial_probes). If a quota is still\nopen, probe further down the feeder pools for that quota, up to 160 acts.\nportaria_series is fed from portarias of 2024 on (pool portaria_recent). The\nseries suffix is the DRE number shape number/year/series, and the number may\ncarry a letter (109/2024/1, 322-B/2024/1).\nThresholds start at the defaults. If a quota is still short after the probe\ncap, relax once (see relaxed_thresholds) and assign again.\nAssignment walks the quotas in the listed order. An act is used once, as the\nprimary stratum that claims it. Every flag it matches is kept on strata, so a\nlong annex can still be counted as very long.\npre_1991 acts are also pre_eli: the EUR-Lex ELI register applies the act-level\nELI to the 1st series from 2 January 1991. A consolidation ELI that DRE stamps\non an older record does not change that. The pre_1991 draw prefers at least\none act whose record has no ELI, and spreads types.\nnational is a seeded mainland act from 1991 on, with a modest article count,\nso the gate is not only the hard cases.",
+  "benchmark_after": {
+    "false_positives": 2,
+    "matched": 188,
+    "passes": true,
+    "precision": 0.9895,
+    "recall": 0.9895,
+    "status": 0.867,
+    "structure": 0.8032
+  },
+  "benchmark_before": {
+    "false_positives": 2,
+    "matched": 188,
+    "passes": true,
+    "precision": 0.9895,
+    "recall": 0.9895,
+    "status": 0.9096,
+    "structure": 0.867
+  },
+  "benchmark_moved": true,
+  "by_stratum": {
+    "acores_dlr": [
+      "eli/declegreg/2/2005/a",
+      "eli/declegreg/17/1983/a",
+      "eli/declegreg/41/2008/a",
+      "eli/declegreg/1/2015/a"
+    ],
+    "acores_drr": [
+      "eli/decregulreg/22/2023/a",
+      "eli/decregulreg/4/2023/a",
+      "eli/decregulreg/16/2011/a"
+    ],
+    "annex_heavy": [
+      "eli/dec-lei/276/2001/p",
+      "eli/dec-lei/151-b/2013/p",
+      "eli/resolconsmin/190/2026/p",
+      "eli/decregulreg/13/1993/m",
+      "eli/decregulreg/11/2020/m",
+      "eli/port/57/2018/p",
+      "eli/port/362/2024/p",
+      "eli/port/90/2024/p",
+      "eli/dec-lei/69/2011/p"
+    ],
+    "madeira_dlr": [
+      "eli/declegreg/28-a/1999/m",
+      "eli/declegreg/1/1984/m",
+      "eli/declegreg/21/2016/m",
+      "eli/declegreg/2/2025/m"
+    ],
+    "madeira_drr": [
+      "eli/decregulreg/13/1993/m",
+      "eli/decregulreg/11/2020/m"
+    ],
+    "many_corrections": [
+      "eli/dec-lei/211/1998/p",
+      "eli/port/390/1994/p",
+      "eli/port/57/2018/p",
+      "eli/decregul/10/2015/p"
+    ],
+    "national": [
+      "eli/dec-lei/211/1998/p",
+      "eli/dec-lei/209/2012/p",
+      "eli/dec-lei/69/2004/p",
+      "eli/dec-lei/15/2016/p",
+      "eli/dec-lei/37/2004/p"
+    ],
+    "no_article_tree": [
+      "eli/resolconsmin/190/2026/p",
+      "eli/port/968/1998/p",
+      "eli/port/716/1994/p",
+      "eli/port/18209/1961/p"
+    ],
+    "portaria_series": [
+      "eli/port/44/2025/p",
+      "eli/port/281/2026/p",
+      "eli/port/362/2024/p",
+      "eli/port/90/2024/p"
+    ],
+    "pre_1991": [
+      "eli/declegreg/17/1983/a",
+      "eli/declegreg/1/1984/m",
+      "eli/dec-lei/260/1990/p",
+      "eli/dec-lei/232/1990/p",
+      "eli/dec/647/1976/p",
+      "eli/port/18209/1961/p",
+      "eli/dec-lei/185/1975/p"
+    ],
+    "pre_eli": [
+      "eli/declegreg/17/1983/a",
+      "eli/declegreg/1/1984/m",
+      "eli/dec-lei/260/1990/p",
+      "eli/dec-lei/232/1990/p",
+      "eli/dec/647/1976/p",
+      "eli/port/18209/1961/p",
+      "eli/dec-lei/185/1975/p"
+    ],
+    "primary:acores_dlr": [
+      "eli/declegreg/2/2005/a",
+      "eli/declegreg/17/1983/a",
+      "eli/declegreg/41/2008/a"
+    ],
+    "primary:acores_drr": [
+      "eli/decregulreg/22/2023/a",
+      "eli/decregulreg/4/2023/a"
+    ],
+    "primary:annex_heavy": [
+      "eli/dec-lei/276/2001/p",
+      "eli/dec-lei/151-b/2013/p",
+      "eli/resolconsmin/190/2026/p"
+    ],
+    "primary:madeira_dlr": [
+      "eli/declegreg/28-a/1999/m",
+      "eli/declegreg/1/1984/m",
+      "eli/declegreg/21/2016/m"
+    ],
+    "primary:madeira_drr": [
+      "eli/decregulreg/13/1993/m",
+      "eli/decregulreg/11/2020/m"
+    ],
+    "primary:many_corrections": [
+      "eli/dec-lei/211/1998/p",
+      "eli/port/390/1994/p",
+      "eli/port/57/2018/p"
+    ],
+    "primary:national": [
+      "eli/dec-lei/209/2012/p",
+      "eli/dec-lei/69/2004/p",
+      "eli/dec-lei/15/2016/p",
+      "eli/dec-lei/37/2004/p"
+    ],
+    "primary:no_article_tree": [
+      "eli/port/968/1998/p",
+      "eli/port/716/1994/p"
+    ],
+    "primary:portaria_series": [
+      "eli/port/44/2025/p",
+      "eli/port/281/2026/p",
+      "eli/port/362/2024/p"
+    ],
+    "primary:pre_1991": [
+      "eli/dec-lei/260/1990/p",
+      "eli/dec-lei/232/1990/p",
+      "eli/dec/647/1976/p",
+      "eli/port/18209/1961/p"
+    ],
+    "primary:table_heavy": [
+      "eli/declegreg/1/2015/a",
+      "eli/declegreg/2/2025/m",
+      "eli/port/90/2024/p"
+    ],
+    "primary:very_long": [
+      "eli/dec-lei/69/2011/p",
+      "eli/decregul/10/2015/p"
+    ],
+    "primary:very_short": [
+      "eli/dec-lei/185/1975/p",
+      "eli/port/467/2010/p",
+      "eli/decregulreg/16/2011/a"
+    ],
+    "table_heavy": [
+      "eli/port/362/2024/p",
+      "eli/declegreg/1/2015/a",
+      "eli/declegreg/2/2025/m",
+      "eli/port/90/2024/p"
+    ],
+    "very_long": [
+      "eli/declegreg/41/2008/a",
+      "eli/decregulreg/4/2023/a",
+      "eli/dec-lei/276/2001/p",
+      "eli/dec-lei/151-b/2013/p",
+      "eli/declegreg/2/2025/m",
+      "eli/port/90/2024/p",
+      "eli/dec-lei/69/2011/p",
+      "eli/decregul/10/2015/p"
+    ],
+    "very_short": [
+      "eli/dec-lei/185/1975/p",
+      "eli/port/467/2010/p",
+      "eli/decregulreg/16/2011/a"
+    ]
+  },
+  "corpus_tag": "contract-gate",
+  "excluded_urls": 28,
+  "fail_fraction": 0.0,
+  "failure_classes": [],
+  "fixes": [
+    "A declaração de retificação often has an empty Numero. Its relation source id now uses the token unnumbered (pt:declaracao:unnumbered:dr{id}) instead of an empty path segment.",
+    "Portaria series numbers are number/year/series from 2024, including a lettered supplement such as 322-B/2024/1. That quota is filled from portarias of 2024 on, because a hash sample of every portaria stayed on the older two-part numbers."
+  ],
+  "hard_stop": false,
+  "hard_stop_message": "",
+  "manifest_path": "data/manifests/contract-gate.jsonl",
+  "manifest_sha256": "2e353856dbcb8396ecaf3fb892e13c059a552941c5c59adaf5ed946429e12b97",
+  "max_fail_fraction": 0.05,
+  "min_acts_before_stop": 20,
+  "passes": true,
+  "probe_failures": [
+    {
+      "error": "Diploma response did not include DiplomaLegis.Id",
+      "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1962-1085021675"
+    }
+  ],
+  "probes": 140,
+  "quotas": {
+    "acores_dlr": 3,
+    "acores_drr": 2,
+    "annex_heavy": 3,
+    "madeira_dlr": 3,
+    "madeira_drr": 2,
+    "many_corrections": 3,
+    "national": 4,
+    "no_article_tree": 2,
+    "portaria_series": 3,
+    "pre_1991": 4,
+    "table_heavy": 3,
+    "very_long": 2,
+    "very_short": 3
+  },
+  "requests_made": 97,
+  "seed": "auditoria-legislativa-contract-gate-v1",
+  "shortfalls": {},
+  "sitemap_sha256": "2de5b3f459e4b6d50e3c53b99012570d03fedf6df16fda541569898111377d83",
+  "thresholds": {
+    "annexes": 3,
+    "corrections": 4,
+    "tables": 3,
+    "very_long_articles": 80,
+    "very_long_chars": 80000,
+    "very_short_articles": 3,
+    "very_short_chars": 8000
+  },
+  "thresholds_relaxed": false,
+  "unfixable": [
+    "Every pre-1991 act in the probed slice carries a consolidation ELI stamped by DRE. The draw prefers a record with no ELI, and none was available, so pre_eli is the year (before 2 January 1991) rather than a missing identifier."
+  ]
+}
