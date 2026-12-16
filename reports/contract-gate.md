@@ -253,9 +253,9 @@ Numbering gaps and repeated labels are listed on each act as explanations when t
 
 Thresholds: precision ≥ 0.85, recall ≥ 0.80, structure ≥ 0.75, status ≥ 0.75.
 
-- Before this change: precision 0.9895, recall 0.9895, structure 0.867, status 0.9096 (pass).
-- After: precision 0.9895, recall 0.9895, structure 0.867, status 0.9096 (pass).
-- Moved: False.
+- Before this change, on the pre-freeze gold: precision 0.9895, recall 0.9895, structure 0.867, status 0.9096 (pass).
+- After, on the current gold: precision 0.9895, recall 0.9895, structure 0.8032, status 0.867 (pass).
+- Moved: True.
 
 ## Error-rate gate
 

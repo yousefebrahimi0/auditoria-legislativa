@@ -64,7 +64,7 @@ from legiaudit.storage.compress import compress_bytes, compress_json, decompress
 CORPUS_TAG = "contract-gate"
 SELECTION_REL = "config/contract_gate.yml"
 
-# Measured on main before this change, with scripts/score_citations.py.
+# Measured on main before this change, against the pre-freeze gold.
 BENCHMARK_BEFORE = {
     "precision": 0.9895,
     "recall": 0.9895,
@@ -774,9 +774,9 @@ def render_markdown(report: dict[str, Any]) -> str:
             "",
             "Thresholds: precision ≥ 0.85, recall ≥ 0.80, structure ≥ 0.75, status ≥ 0.75.",
             "",
-            f"- Before this change: precision {before['precision']}, recall {before['recall']}, "
-            f"structure {before['structure']}, status {before['status']} (pass).",
-            f"- After: precision {after['precision']}, recall {after['recall']}, "
+            f"- Before this change, on the pre-freeze gold: precision {before['precision']}, "
+            f"recall {before['recall']}, structure {before['structure']}, status {before['status']} (pass).",
+            f"- After, on the current gold: precision {after['precision']}, recall {after['recall']}, "
             f"structure {after['structure']}, status {after['status']} "
             f"({'pass' if after['passes'] else 'fail'}).",
             f"- Moved: {report['benchmark_moved']}.",
