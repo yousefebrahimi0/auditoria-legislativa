@@ -71,6 +71,10 @@ def score() -> dict:
     }
     index = CorpusIndex.from_acts(list(acts.values()))
     predictions = _predictions(acts, index, rows)
+    return score_predictions(rows, predictions)
+
+
+def score_predictions(rows: list[dict], predictions: dict) -> dict:
     pairs, false_positives, matched_gold = _align(rows, predictions)
     positives = [row for row in rows if row["is_citation"]]
     hits = len(pairs)

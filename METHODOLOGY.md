@@ -38,7 +38,9 @@ The citation parser is the existing one. Phase 3 adds three readings that the Eu
 
 A citation that would otherwise be `resolved` becomes `pending_repeal` when a repeal or a suspension in the relations takes effect after the release date. The other false-alarm rules already in the parser stay: a journal, a cadastral article or a road number is dropped; text inside «…», a redirection (`consideram-se feitas`), a saving clause, and a repealing clause are `historical`. The note on the citation names that class. No new status name was added.
 
-The frozen benchmark is not edited and is not used to choose these rules. The scores before the Phase 3 parser changes are in `reports/phase3/benchmark-baseline.json`. A later run fails if precision, recall, structure or status falls below those numbers. The seven hand-checked cases in `benchmark/heldout/` come from the 2026-12-17 release. The abbreviations `DLR` and `DL` do not occur as act citations in that release, so they are covered by unit tests.
+The frozen benchmark is not edited and is not used to choose these rules. The scores before the Phase 3 parser changes are in `reports/phase3/benchmark-baseline.json`. A later run fails if precision, recall, structure or status falls below those numbers. On that frozen set the later scores are higher only for `internal_relative` and `repealed_target`. The `de`/`do` particle change does not move the frozen scores.
+
+`benchmark/heldout/targeted.jsonl` is seven cases read while those parser changes were checked. `benchmark/heldout/blind.jsonl` is a later draw: the five lowest hashes in each parser kind, plus a non-citation window from the same units, read against the act text and not used to change the parser. Its score is in `reports/phase3/blind-baseline.json`. The abbreviations `DLR` and `DL` do not occur as act citations in this release, so they are covered by unit tests.
 
 Compact counts for the full release are in `reports/phase3/`. The citation list itself is not committed.
 

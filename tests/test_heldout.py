@@ -14,7 +14,7 @@ from legiaudit.paths import repo_root
 
 
 def _rows():
-    path = repo_root() / "benchmark" / "heldout" / "citations.jsonl"
+    path = repo_root() / "benchmark" / "heldout" / "targeted.jsonl"
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
@@ -40,6 +40,18 @@ def _unit(act: Act, eid: str) -> str:
             if number.eId == eid:
                 return number.text
     raise KeyError(eid)
+
+
+def test_blind_spans_still_match_the_release_text():
+    path = repo_root() / "benchmark" / "heldout" / "blind.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(rows) >= 80
+    assert sum(1 for row in rows if not row["is_citation"]) >= 10
+    acts = _acts({row["act_id"] for row in rows})
+    for row in rows:
+        text = _unit(acts[row["act_id"]], row["unit_eid"])
+        assert text[row["span_start"] : row["span_end"]] == row["span"]
+        assert hashlib.sha256(text.encode("utf-8")).hexdigest() == row["unit_sha256"]
 
 
 def test_heldout_spans_still_match_the_release_and_the_parser():

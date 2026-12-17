@@ -1,31 +1,21 @@
 # Held-out citation cases
 
-This is not the frozen benchmark. `benchmark/citations.jsonl` stays frozen. These seven cases were drawn from the corpus release `2026-12-17` and read against the act text before they were written down.
+This directory is not the frozen benchmark. `benchmark/citations.jsonl` stays frozen.
+
+## Targeted
+
+`targeted.jsonl` has seven cases (sha256 `66f2e7b1168bf9671cb0e64ac845a287f13b31a3fb3265735ba0766f8e1802ed`). They were read while the Phase 3 parser changes were checked: a relative alínea, an in-force range, `presente diploma`, Código da Estrada, Código do Processo Civil (`do` against the consolidated `de`), a repealed range in Lei n.º 67/98, and `Diário da República` as a non-provision.
 
 Seed: `auditoria-legislativa-phase3-heldout-v1`.
 
-The draw keeps, inside each stratum, the lowest `sha256(seed + "\n" + act_id + "\n" + source_eid + "\n" + span)` values. The file records the cases that were then checked by hand. It is not a dump of parser output. A later edit has to say what was re-read.
+The frozen release does not use `DLR n.º`, `DRR n.º` or `DL n.º` as act citations. Those abbreviations are covered by unit tests.
 
-`citations.jsonl` sha256: `66f2e7b1168bf9671cb0e64ac845a287f13b31a3fb3265735ba0766f8e1802ed`
+## Blind
 
-## What was checked
+`blind.jsonl` has 96 cases: 80 citations and 16 non-citations. sha256 `2e221597171da5e46c3b6be79261f5866693687bc41eee86d219cf05990b4956`. Seed: `auditoria-legislativa-phase3-blind-v1`.
 
-| Id | Stratum | Reading |
-| --- | --- | --- |
-| h-001 | relative alínea | Artigo 131.º n.º 2 of the Código das Sociedades Comerciais cites alínea c) of the previous number. N.º 1 is in force. |
-| h-002 | range | Artigos 2.º to 6.º of Decreto-Lei n.º 24/2022 are in the approving decree and are in force. |
-| h-003 | presente diploma | The phrase names the citing act and no article. |
-| h-004 | code by name | "Código da Estrada" is Lei n.º 72/2013. |
-| h-005 | code by name | The consolidated title is "Código de Processo Civil". The citation writes "Código do Processo Civil". Both name Lei n.º 41/2013. |
-| h-006 | range, repealed target | Artigos 43.º to 47.º of Lei n.º 67/98 are in the corpus and marked repealed. |
-| h-007 | non-provision | "Diário da República" in the Código do Trabalho is the journal, not a provision. |
+The draw does not look at which parser rules changed. From the full-corpus parse of release `2026-12-17`, each parser `kind` keeps the five citations with the lowest `sha256(seed + newline + act id + newline + source eid + newline + span start)`. One non-citation window is then taken from the unit of the lowest citation in that kind: the unmasked run of at least 40 characters with the lowest hash, cut to at most 90 characters on a space.
 
-## Abbreviations
+Each span was read against the act text. The expected status uses the ten data-model statuses. A bare article number that exists in two numbering bodies is `ambiguous`. Text inside «…», and a unit that is a repeal list, is `historical`. The parser was not edited to match this file.
 
-The frozen release does not use `DLR n.º`, `DRR n.º` or `DL n.º` as act citations. `DLR` occurs as the name DLRR, and `DRR` as the name DRRF. Those abbreviations are covered by unit tests on synthetic sentences, not by this file.
-
-## Deferred
-
-A bare code name is stored with the annex numbering body when the act has an annex. The benchmark notes say a citation that names only the act has a null numbering body. That difference is left as it was, because changing it was not required to read these cases.
-
-Subalíneas are split only when they are roman numerals on their own lines under an alínea (`i)`, `ii)`). A broken letter sequence is not split.
+`reports/phase3/blind-baseline.json` is the score of the current parser. The Phase 3 CI job fails if a later score is lower. The misses are listed in [docs/phase3.md](../../docs/phase3.md).
