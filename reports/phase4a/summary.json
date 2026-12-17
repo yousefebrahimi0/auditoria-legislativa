@@ -5,48 +5,49 @@
   "release_sha256": "b6d82b4cf31ad4b3a1343c0a051f90df98b0a867fc89cd8b814cdb2bb6644bbe",
   "subset": "all",
   "acts": 6099,
-  "findings": 12873,
-  "findings_sha256": "ac8b4b1ba3e378537bc6b1c3868b889b37d441c6ede9ae215e811f3a473c5e5b",
-  "findings_bytes": 1883310,
+  "findings": 5221,
+  "duplicate_rows_dropped": 0,
+  "findings_sha256": "7819d7bdd897c33adf3285b70a0a7429a8a77f5c7af55a5348e26b5fa6cd4564",
+  "findings_bytes": 809446,
   "by_detector": {
-    "broken_reference": 11580,
+    "broken_reference": 3928,
     "numbering_integrity": 1293
   },
   "by_taxonomy_class": {
-    "repealed_placeholder": 2417,
+    "repealed_placeholder": 2001,
     "editorial": 180,
     "tagging_parser_gap": 420,
-    "confirmed_enacted_defect": 9163,
-    "consolidation_slip": 693
+    "consolidation_slip": 1602,
+    "enacted_reference_defect_candidate": 714,
+    "amending_formula": 304
   },
   "by_status": {
-    "candidate": 12854,
+    "candidate": 5202,
     "proven in Lean": 19
   },
   "by_detector_and_act_type": {
-    "broken_reference|aviso": 5,
+    "broken_reference|aviso": 1,
     "broken_reference|aviso-banco-portugal": 1,
-    "broken_reference|decreto": 83,
-    "broken_reference|decreto-legislativo-regional": 633,
-    "broken_reference|decreto-lei": 5870,
-    "broken_reference|decreto-presidente-republica": 119,
-    "broken_reference|decreto-regulamentar": 177,
-    "broken_reference|decreto-regulamentar-regional": 126,
+    "broken_reference|decreto": 53,
+    "broken_reference|decreto-legislativo-regional": 192,
+    "broken_reference|decreto-lei": 1708,
+    "broken_reference|decreto-presidente-republica": 15,
+    "broken_reference|decreto-regulamentar": 72,
+    "broken_reference|decreto-regulamentar-regional": 47,
     "broken_reference|deliberacao": 1,
-    "broken_reference|despacho": 22,
-    "broken_reference|despacho-normativo": 18,
-    "broken_reference|diretiva": 36,
-    "broken_reference|lei": 3049,
-    "broken_reference|lei-organica": 13,
-    "broken_reference|portaria": 1826,
+    "broken_reference|despacho": 7,
+    "broken_reference|despacho-normativo": 4,
+    "broken_reference|lei": 1178,
+    "broken_reference|lei-organica": 5,
+    "broken_reference|portaria": 605,
     "broken_reference|regimento": 2,
-    "broken_reference|regimento-assembleia-republica": 17,
-    "broken_reference|regulamento": 41,
-    "broken_reference|regulamento-cmvm": 71,
-    "broken_reference|resolucao-assembleia-legislativa-regiao-autonoma-acores": 3,
-    "broken_reference|resolucao-assembleia-legislativa-regiao-autonoma-madeira": 5,
-    "broken_reference|resolucao-assembleia-republica": 22,
-    "broken_reference|resolucao-conselho-ministros": 26,
+    "broken_reference|regimento-assembleia-republica": 3,
+    "broken_reference|regulamento": 5,
+    "broken_reference|regulamento-cmvm": 6,
+    "broken_reference|resolucao-assembleia-legislativa-regiao-autonoma-acores": 1,
+    "broken_reference|resolucao-assembleia-legislativa-regiao-autonoma-madeira": 2,
+    "broken_reference|resolucao-assembleia-republica": 2,
+    "broken_reference|resolucao-conselho-ministros": 18,
     "numbering_integrity|decreto": 9,
     "numbering_integrity|decreto-legislativo-regional": 58,
     "numbering_integrity|decreto-lei": 610,
@@ -69,14 +70,10 @@
   "top_grouped_broken_reference_targets": [
     {
       "group_key": "eli/dec-lei/127/2012/p|art:5|suf:",
-      "count": 55
+      "count": 54
     },
     {
       "group_key": "eli/lei/12-a/2008/p|eid:anx_2__art_6",
-      "count": 41
-    },
-    {
-      "group_key": "eli/dec-lei/555/1999/p|eid:anx_2__art_14|n.º 2",
       "count": 41
     },
     {
@@ -89,15 +86,11 @@
     },
     {
       "group_key": "eli/dec-lei/20-a/2023/p|art:14|suf:",
-      "count": 31
+      "count": 30
     },
     {
       "group_key": "eli/lei/62/2007/p|art:109|suf:",
       "count": 28
-    },
-    {
-      "group_key": "eli/dec-lei/18/2008/p|eid:anx_5__art_474|n.º 3",
-      "count": 27
     },
     {
       "group_key": "eli/lei/23/2007/p|art:122|suf:",
@@ -106,28 +99,19 @@
     {
       "group_key": "eli/dec-lei/20-a/2023/p|art:28|suf:",
       "count": 25
+    },
+    {
+      "group_key": "eli/dec-lei/144/2008/p|eid:anx_3__art_12",
+      "count": 25
+    },
+    {
+      "group_key": "eli/lei/12-a/2008/p|eid:anx_3__art_35",
+      "count": 21
     }
   ],
   "examples": [
     {
-      "id": "7da5ae690f1e42cc30ef",
-      "detector": "broken_reference",
-      "status": "candidate",
-      "taxonomy_class": "repealed_placeholder",
-      "reference_status": "repealed",
-      "canonical_id": "eli/dec-lei/10-a/2020/p",
-      "act_type": "decreto-lei",
-      "eId": "anx_11__art_35-O",
-      "group_key": "eli/dec-lei/10-a/2020/p|eid:anx_11__art_31",
-      "quote": "alínea a) do n.º 1 do artigo 31.º",
-      "source_text": "Ficam dispensados do licenciamento prévio, pelo Instituto da Mobilidade e dos Transportes, I. P., previsto no n.º 1 do artigo 6.º do Decreto-Lei n.º 38/92, de 28 de março, na sua redação atual, os veículos utilizados no transporte de doentes, estando os mesmos autorizados a circular apenas com o certificado de vistoria de veículo previsto na alínea a) do n.º 1 do artigo 31.º do Regulamento do Tran",
-      "target_text": "Podem ser promovidas ações de voluntariado para assegurar as funções que não consigam ser garantidas de outra forma, nos termos do regime geral.",
-      "absence_proof": null,
-      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2020-130241777",
-      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
-    },
-    {
-      "id": "7437ed794d11af692a85",
+      "id": "84cd1ed970e22621c96b",
       "detector": "broken_reference",
       "status": "candidate",
       "taxonomy_class": "repealed_placeholder",
@@ -144,7 +128,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "b7e68602a70694321bd1",
+      "id": "c111310d70664c527411",
       "detector": "broken_reference",
       "status": "candidate",
       "taxonomy_class": "repealed_placeholder",
@@ -161,7 +145,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "707ca0a3dcee056bf66f",
+      "id": "3f15424ace581bfed2e2",
       "detector": "broken_reference",
       "status": "candidate",
       "taxonomy_class": "repealed_placeholder",
@@ -178,7 +162,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "8426a605eae6247fff87",
+      "id": "f077c9f9f8c674faf3a2",
       "detector": "broken_reference",
       "status": "candidate",
       "taxonomy_class": "repealed_placeholder",
@@ -195,24 +179,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "68e652e9b64242e0b28b",
-      "detector": "broken_reference",
-      "status": "candidate",
-      "taxonomy_class": "repealed_placeholder",
-      "reference_status": "repealed",
-      "canonical_id": "eli/dec-lei/10-a/2020/p",
-      "act_type": "decreto-lei",
-      "eId": "anx__art_1__num_3",
-      "group_key": "eli/dec-lei/10-a/2020/p|eid:anx_2__art_2",
-      "quote": "artigo 2.º",
-      "source_text": "As medidas excecionais previstas no artigo 2.º são aplicáveis, com as necessárias adaptações, às entidades adjudicantes previstas no artigo 2.º do Código dos Contratos Públicos, aprovado pelo Decreto-Lei n.º 18/2008, de 29 de janeiro, na sua redação atual.",
-      "target_text": "Regime excecional de contratação pública",
-      "absence_proof": null,
-      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2020-130241777",
-      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
-    },
-    {
-      "id": "22ed7dd0632155b82d43",
+      "id": "924b8b038f5551295830",
       "detector": "numbering_integrity",
       "status": "candidate",
       "taxonomy_class": "editorial",
@@ -229,7 +196,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "cff8350419b615850de0",
+      "id": "5991db43bb3928bd1400",
       "detector": "numbering_integrity",
       "status": "candidate",
       "taxonomy_class": "tagging_parser_gap",
@@ -246,7 +213,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "2b7568630b71eb5585fb",
+      "id": "af62b824113e6c7fe0ae",
       "detector": "broken_reference",
       "status": "candidate",
       "taxonomy_class": "repealed_placeholder",
@@ -263,10 +230,10 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "be09ea39ea1bb73d263c",
+      "id": "5e30f83b9b1a1a856579",
       "detector": "broken_reference",
       "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
+      "taxonomy_class": "consolidation_slip",
       "reference_status": "missing",
       "canonical_id": "eli/dec-lei/100/1999/p",
       "act_type": "decreto-lei",
@@ -280,10 +247,10 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "e19ad3029c6c198a0d16",
+      "id": "93a65dfed61015d86963",
       "detector": "broken_reference",
       "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
+      "taxonomy_class": "consolidation_slip",
       "reference_status": "missing",
       "canonical_id": "eli/dec-lei/100/1999/p",
       "act_type": "decreto-lei",
@@ -297,41 +264,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "c405d2ea03dfab5c0e16",
-      "detector": "broken_reference",
-      "status": "candidate",
-      "taxonomy_class": "repealed_placeholder",
-      "reference_status": "repealed",
-      "canonical_id": "eli/dec-lei/100/1999/p",
-      "act_type": "decreto-lei",
-      "eId": "anx_6__art_101-B__num_1",
-      "group_key": "eli/dec-lei/100/1999/p|eid:anx_2__art_3",
-      "quote": "artigo 3.º",
-      "source_text": "São afectos à secretaria-geral do ministério em que se integrava o órgão ou serviço a que pertenciam, ou o que lhe sucedeu, os trabalhadores em funções públicas que reúnam os seguintes requisitos cumulativos:\na) Que tenham sido abrangidos pelo âmbito subjectivo de aplicação previsto no artigo 3.º e no n.º 4 do artigo 8.º, ambos do Decreto-Lei n.º 193/2002, de 25 de Setembro;\nb) Que o órgão ou serv",
-      "target_text": "No ano civil de ingresso, decorrido um período de 60 dias de prestação efectiva de serviço, o funcionário ou agente tem direito a dois dias úteis de férias por cada um dos meses completos de serviço até 31 de Dezembro desse ano.",
-      "absence_proof": null,
-      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1999-1011853559",
-      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
-    },
-    {
-      "id": "4a32ae970daa3acbcada",
-      "detector": "broken_reference",
-      "status": "candidate",
-      "taxonomy_class": "repealed_placeholder",
-      "reference_status": "repealed",
-      "canonical_id": "eli/dec-lei/100/1999/p",
-      "act_type": "decreto-lei",
-      "eId": "anx_6__art_101-B__num_1",
-      "group_key": "eli/dec-lei/100/1999/p|eid:anx_2__art_8",
-      "quote": "n.º 4 do artigo 8.º",
-      "source_text": "São afectos à secretaria-geral do ministério em que se integrava o órgão ou serviço a que pertenciam, ou o que lhe sucedeu, os trabalhadores em funções públicas que reúnam os seguintes requisitos cumulativos:\na) Que tenham sido abrangidos pelo âmbito subjectivo de aplicação previsto no artigo 3.º e no n.º 4 do artigo 8.º, ambos do Decreto-Lei n.º 193/2002, de 25 de Setembro;\nb) Que o órgão ou serv",
-      "target_text": "Salvo nos casos previstos no presente diploma, as férias devem ser gozadas no decurso do ano civil em que se vencem.",
-      "absence_proof": null,
-      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1999-1011853559",
-      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
-    },
-    {
-      "id": "ff3dd693623d90e499ba",
+      "id": "186045397dd59fd42fb0",
       "detector": "broken_reference",
       "status": "candidate",
       "taxonomy_class": "repealed_placeholder",
@@ -348,7 +281,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "bef58615a4ff44b12c44",
+      "id": "3647511e46b8c31ac1cf",
       "detector": "numbering_integrity",
       "status": "candidate",
       "taxonomy_class": "consolidation_slip",
@@ -365,7 +298,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "ed39c4de20486b00b47a",
+      "id": "7ee5cc2cf2e1350022f7",
       "detector": "numbering_integrity",
       "status": "candidate",
       "taxonomy_class": "consolidation_slip",
@@ -382,7 +315,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "6320d89d60ad657cc399",
+      "id": "9053f5d0085afa9c1114",
       "detector": "numbering_integrity",
       "status": "candidate",
       "taxonomy_class": "consolidation_slip",
@@ -399,7 +332,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "c28bbeeaaf594bb0c7fe",
+      "id": "9731bef84c71332d449a",
       "detector": "numbering_integrity",
       "status": "candidate",
       "taxonomy_class": "consolidation_slip",
@@ -416,27 +349,10 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "6fef94173424ef4659cc",
+      "id": "42c535a068c034e60f1f",
       "detector": "broken_reference",
       "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
-      "reference_status": "missing",
-      "canonical_id": "eli/dec-lei/101-d/2020/p",
-      "act_type": "decreto-lei",
-      "eId": "anx_3__art_20__num_5",
-      "group_key": "eli/dec-lei/101-d/2020/p|eid:anx_2__art_13|n.º 8",
-      "quote": "n.º 8 do artigo 13.º",
-      "source_text": "O pré-certificado energético e o certificado energético são considerados certificações técnicas para efeitos do disposto no n.º 8 do artigo 13.º do RJUE.",
-      "target_text": null,
-      "absence_proof": "Artigo 13.º splits n.ºs 1, 2, 3, 4, 5; n.º 8 is not among them.",
-      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2020-150571263",
-      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
-    },
-    {
-      "id": "93818d8f5c1bad79a1d6",
-      "detector": "broken_reference",
-      "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
+      "taxonomy_class": "enacted_reference_defect_candidate",
       "reference_status": "missing",
       "canonical_id": "eli/dec-lei/101-d/2020/p",
       "act_type": "decreto-lei",
@@ -450,10 +366,10 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "4a4107cef6ff22345a10",
+      "id": "382cae2bd0c7b2efcc8b",
       "detector": "broken_reference",
       "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
+      "taxonomy_class": "enacted_reference_defect_candidate",
       "reference_status": "missing",
       "canonical_id": "eli/dec-lei/101-d/2020/p",
       "act_type": "decreto-lei",
@@ -467,10 +383,10 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "f4581e9a7be20bc783dd",
+      "id": "5b12c5120d95caae3270",
       "detector": "broken_reference",
       "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
+      "taxonomy_class": "enacted_reference_defect_candidate",
       "reference_status": "missing",
       "canonical_id": "eli/dec-lei/101-d/2020/p",
       "act_type": "decreto-lei",
@@ -484,10 +400,10 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "13e6926768856ca5f505",
+      "id": "f5b01610f423f8ae3eec",
       "detector": "broken_reference",
       "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
+      "taxonomy_class": "enacted_reference_defect_candidate",
       "reference_status": "missing",
       "canonical_id": "eli/dec-lei/101-d/2020/p",
       "act_type": "decreto-lei",
@@ -501,7 +417,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "fb898724af2d88b64f22",
+      "id": "1fb50d506a8a2e4225ad",
       "detector": "numbering_integrity",
       "status": "candidate",
       "taxonomy_class": "consolidation_slip",
@@ -518,7 +434,7 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "7c48fc1dbc3455412153",
+      "id": "050da5ac855f3df59f0f",
       "detector": "numbering_integrity",
       "status": "candidate",
       "taxonomy_class": "consolidation_slip",
@@ -535,61 +451,10 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "0b2406f9b83702d48fc2",
+      "id": "afbd24580ded94fe8745",
       "detector": "broken_reference",
       "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
-      "reference_status": "missing",
-      "canonical_id": "eli/dec-lei/101/2015/p",
-      "act_type": "decreto-lei",
-      "eId": "dec__art_2__num_3",
-      "group_key": "eli/dec-lei/101/2015/p|art:30|suf:",
-      "quote": "artigo 30.º",
-      "source_text": "Aos trabalhadores médicos que sejam colocados em zonas carenciadas são atribuídos os seguintes incentivos de natureza não pecuniária:\na) A garantia de transferência escolar dos filhos de qualquer dos cônjuges ou de pessoa com quem viva em união de facto;\nb) O direito a dispensa de serviço, até cinco dias úteis, no período imediatamente anterior ou posterior ao início de funções no posto de trabalh",
-      "target_text": null,
-      "absence_proof": "No artigo 30.º in the act. Article numbers present: 1, 2, 3, 4, 5, 6, 7. A revoked placeholder would still be stored, so this number is absent rather than marked (Revogado.).",
-      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-105821479",
-      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
-    },
-    {
-      "id": "34cebfc41280f88caf75",
-      "detector": "broken_reference",
-      "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
-      "reference_status": "missing",
-      "canonical_id": "eli/dec-lei/101/2015/p",
-      "act_type": "decreto-lei",
-      "eId": "dec__art_2__num_3",
-      "group_key": "eli/dec-lei/101/2015/p|art:243|suf:",
-      "quote": "n.º 1 do artigo 243.º",
-      "source_text": "Aos trabalhadores médicos que sejam colocados em zonas carenciadas são atribuídos os seguintes incentivos de natureza não pecuniária:\na) A garantia de transferência escolar dos filhos de qualquer dos cônjuges ou de pessoa com quem viva em união de facto;\nb) O direito a dispensa de serviço, até cinco dias úteis, no período imediatamente anterior ou posterior ao início de funções no posto de trabalh",
-      "target_text": null,
-      "absence_proof": "No artigo 243.º in the act. Article numbers present: 1, 2, 3, 4, 5, 6, 7. A revoked placeholder would still be stored, so this number is absent rather than marked (Revogado.).",
-      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-105821479",
-      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
-    },
-    {
-      "id": "1b99383682c017ba6b94",
-      "detector": "broken_reference",
-      "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
-      "reference_status": "missing",
-      "canonical_id": "eli/dec-lei/101/2019/p",
-      "act_type": "decreto-lei",
-      "eId": "dec__art_13__num_2",
-      "group_key": "eli/dec-lei/101/2019/p|eid:dec__art_14|n.º 3",
-      "quote": "n.º 3 do artigo 14.º",
-      "source_text": "Constitui contraordenação ambiental grave, punível nos termos da lei-quadro das contraordenações ambientais, a prática dos seguintes atos:\na) A recuperação de mercúrio proveniente da eliminação dos resíduos de mercúrio, em violação do disposto no segundo parágrafo do artigo 11.º do Regulamento;\nb) O incumprimento, pelos operadores das instalações que procedem à armazenagem temporária de resíduos d",
-      "target_text": null,
-      "absence_proof": "Artigo 14.º splits n.ºs 1, 2; n.º 3 is not among them.",
-      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2019-123704731",
-      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
-    },
-    {
-      "id": "1cfa834721385ef88d07",
-      "detector": "broken_reference",
-      "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
+      "taxonomy_class": "enacted_reference_defect_candidate",
       "reference_status": "missing",
       "canonical_id": "eli/dec-lei/101/2019/p",
       "act_type": "decreto-lei",
@@ -603,25 +468,159 @@
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     },
     {
-      "id": "063fd57fd617bb2cc39f",
+      "id": "3f7ffa1bc5447821d989",
       "detector": "broken_reference",
       "status": "candidate",
-      "taxonomy_class": "confirmed_enacted_defect",
-      "reference_status": "missing",
-      "canonical_id": "eli/dec-lei/101/2019/p",
+      "taxonomy_class": "repealed_placeholder",
+      "reference_status": "repealed",
+      "canonical_id": "eli/dec-lei/102-d/2020/p",
       "act_type": "decreto-lei",
-      "eId": "dec__art_13__num_3",
-      "group_key": "eli/dec-lei/101/2019/p|eid:dec__art_10|n.º 6",
-      "quote": "n.º 6 do artigo 10.º",
-      "source_text": "Constitui contraordenação ambiental muito grave, punível nos termos da lei-quadro das contraordenações ambientais, a prática dos seguintes atos:\na) A utilização não autorizada de mercúrio e de misturas de mercúrio, em violação do disposto no segundo parágrafo do n.º 1 do artigo 4.º do Regulamento;\nb) A utilização de mercúrio e de compostos de mercúrio nos processos de fabrico constantes na parte I",
+      "eId": "anx_20__art_103__num_2",
+      "group_key": "eli/dec-lei/178/2006/p|eid:anx_5__art_67",
+      "quote": "alínea q) do n.º 2 do artigo 67.º do Decreto-Lei n.º 178/2006, de 5 de setembro",
+      "source_text": "São também revogadas as alíneas c) e g) do n.º 1 e a alínea q) do n.º 2 do artigo 67.º do Decreto-Lei n.º 178/2006, de 5 de setembro, que aprovou o regime geral da gestão de resíduos.",
+      "target_text": "Contra-ordenações ambientais",
+      "absence_proof": null,
+      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2020-150908020",
+      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
+    },
+    {
+      "id": "adb6414a8eff8d3676a6",
+      "detector": "broken_reference",
+      "status": "candidate",
+      "taxonomy_class": "repealed_placeholder",
+      "reference_status": "repealed",
+      "canonical_id": "eli/dec-lei/102-d/2020/p",
+      "act_type": "decreto-lei",
+      "eId": "anx_20__art_52__num_1",
+      "group_key": "eli/dec-lei/183/2009/p|eid:anx_2__art_6",
+      "quote": "alínea d) do n.º 1 do artigo 6.º do Decreto-Lei n.º 183/2009, de 10 de agosto",
+      "source_text": "Os produtores de pneus devem garantir:\na) A recolha de pneus usados numa proporção, em peso, de, pelo menos, 96 % dos pneus usados anualmente gerados;\nb) A valorização da totalidade dos pneus usados recolhidos seletivamente, sem prejuízo do estabelecido na alínea d) do n.º 1 do artigo 6.º do Decreto-Lei n.º 183/2009, de 10 de agosto, na sua redação atual;\nc) A preparação para reutilização e recicl",
+      "target_text": "Resíduos não admissíveis em aterros",
+      "absence_proof": null,
+      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2020-150908020",
+      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
+    },
+    {
+      "id": "ae1284edcc13fefb5bd8",
+      "detector": "broken_reference",
+      "status": "candidate",
+      "taxonomy_class": "repealed_placeholder",
+      "reference_status": "repealed",
+      "canonical_id": "eli/dec-lei/102-d/2020/p",
+      "act_type": "decreto-lei",
+      "eId": "anx_4__art_59__num_1",
+      "group_key": "eli/dec-lei/63/2019/p|eid:dec__art_14",
+      "quote": "artigo 14.º do Decreto-Lei n.º 63/2019, de 16 de maio",
+      "source_text": "A atividade de tratamento de resíduos está sujeita a licenciamento, nos termos do presente capítulo.2 - O disposto no presente capítulo aplica-se, com as necessárias adaptações, às operações de remediação dos solos e de valorização agrícola de resíduos, sem prejuízo do disposto em legislação específica.3 - O disposto no presente capítulo é ainda aplicável, com as necessárias adaptações, às operaçõ",
+      "target_text": "O sistema nacional de ciência e tecnologia é integrado pelas entidades, estruturas e redes dedicadas à produção, difusão e transmissão do conhecimento, entre as quais:\na) As instituições de I&D, designadamente:\ni) As unidades de I&D;\nii) Os laboratórios do Estado; ou\niii) Os laboratórios associados;\nb) Os laboratórios colaborativos;\nc) Os centros de tecnologia e inovação;\nd) As infraestruturas de ciência e tecnologia;\ne) As redes e consórcios de ciência e tecnologia.",
+      "absence_proof": null,
+      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2020-150908020",
+      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
+    },
+    {
+      "id": "69bb2b9327c8de00c311",
+      "detector": "broken_reference",
+      "status": "candidate",
+      "taxonomy_class": "enacted_reference_defect_candidate",
+      "reference_status": "missing",
+      "canonical_id": "eli/dec-lei/102-d/2020/p",
+      "act_type": "decreto-lei",
+      "eId": "anx_4__art_66__num_1",
+      "group_key": "eli/dec-lei/102-d/2020/p|eid:anx_4__art_59|n.º 6",
+      "quote": "n.º 6 do artigo 59.º",
+      "source_text": "Nos casos previstos no n.º 6 do artigo 59.º podem ser estabelecidas regras gerais que enquadrem isenções de licenciamento, desde que definam, para a operação de tratamento de resíduos em causa, pelo menos os tipos e quantidades de resíduos abrangidos e o método de tratamento a utilizar, de modo a assegurar que os resíduos são valorizados e/ou eliminados em conformidade com os princípios constantes",
       "target_text": null,
-      "absence_proof": "Artigo 10.º splits n.ºs 1, 2, 3, 4, 5; n.º 6 is not among them.",
-      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2019-123704731",
+      "absence_proof": "Artigo 59.º splits n.ºs 1, 2, 3, 4, 7, 8, 9, 10, 11; n.º 6 is not among them.",
+      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2020-150908020",
+      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
+    },
+    {
+      "id": "a8760898a3cf6357694f",
+      "detector": "numbering_integrity",
+      "status": "candidate",
+      "taxonomy_class": "editorial",
+      "reference_status": null,
+      "canonical_id": "eli/dec-lei/102-d/2020/p",
+      "act_type": "decreto-lei",
+      "eId": "anx_4__art_13__num_2",
+      "group_key": "eli/dec-lei/102-d/2020/p|anx_4|alinea-skip:d",
+      "quote": "No âmbito de um sistema individual ou de um sistema integrado de gestão de fluxos específicos de resíduos, os produtores de produtos ou as entidades gestoras devem:",
+      "source_text": "No âmbito de um sistema individual ou de um sistema integrado de gestão de fluxos específicos de resíduos, os produtores de produtos ou as entidades gestoras devem:\na) Ter um âmbito geográfico, de produtos e material claramente definidos, sem que esses domínios se encontrem limitados àqueles em que a gestão de resíduos seja a mais rentável;\nb) Assegurar a disponibilização adequada de sistemas de r",
+      "target_text": null,
+      "absence_proof": null,
+      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2020-150908020",
+      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
+    },
+    {
+      "id": "33d6050804c6983fcb22",
+      "detector": "numbering_integrity",
+      "status": "candidate",
+      "taxonomy_class": "editorial",
+      "reference_status": null,
+      "canonical_id": "eli/dec-lei/102-d/2020/p",
+      "act_type": "decreto-lei",
+      "eId": "anx_20__art_3__num_1",
+      "group_key": "eli/dec-lei/102-d/2020/p|anx_20|alinea-skip:p",
+      "quote": "Para efeitos de aplicação do presente decreto-lei, entende-se por:",
+      "source_text": "Para efeitos de aplicação do presente decreto-lei, entende-se por:\na) «Acessório», artigo, enquanto equipamento elétrico e eletrónico, que, embora não sendo um dispositivo médico, seja especificamente destinado pelo seu fabricante a ser utilizado em conjunto com um dispositivo, por forma a permitir a utilização deste de acordo com a sua finalidade;\nb) «Acordo de financiamento», qualquer acordo ou ",
+      "target_text": null,
+      "absence_proof": null,
+      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2020-150908020",
+      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
+    },
+    {
+      "id": "29012d9bb659f0267de0",
+      "detector": "broken_reference",
+      "status": "candidate",
+      "taxonomy_class": "enacted_reference_defect_candidate",
+      "reference_status": "missing",
+      "canonical_id": "eli/dec-lei/102/2001/p",
+      "act_type": "decreto-lei",
+      "eId": "anx_4__art_32",
+      "group_key": "eli/dec-lei/343/1999/p|art:7|suf:",
+      "quote": "artigo 7.º do Estatuto dos Funcionários de Justiça",
+      "source_text": "À Direcção de Serviços de Planeamento da Formação compete:\na) Preparar o plano e relatório anuais de formação;\nb) Colaborar com os competentes serviços do Ministério da Educação e com os estabelecimentos de ensino que ministrarem os cursos a que se refere o artigo 7.º do Estatuto dos Funcionários de Justiça (EFJ), aprovado pelo Decreto-Lei n.º 343/99, de 26 de Agosto, no planeamento da formação té",
+      "target_text": null,
+      "absence_proof": "No artigo 7.º in the act. Article numbers present: 1, 2, 3, 4, 5, 6, 13, 14, 15, 16, 17, 18, 19, 36, 37, 38, 47, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, …. A revoked placeholder would still be stored, so this number is absent rather than marked (Revogado.).",
+      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2001-911807462",
+      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
+    },
+    {
+      "id": "41cae3dd42313da57e8f",
+      "detector": "broken_reference",
+      "status": "candidate",
+      "taxonomy_class": "consolidation_slip",
+      "reference_status": "missing",
+      "canonical_id": "eli/dec-lei/102/2001/p",
+      "act_type": "decreto-lei",
+      "eId": "anx_4__art_33",
+      "group_key": "eli/dec-lei/343/1999/p|art:8|suf:",
+      "quote": "artigo 8.º do Estatuto dos Funcionários de Justiça",
+      "source_text": "À Direcção de Serviços de Organização da Formação compete:\na) Organizar e coordenar as acções de formação dos candidatos a oficial de justiça admitidos aos cursos de habilitação a que se refere o artigo 8.º do Estatuto dos Funcionários de Justiça (EFJ);\nb) Organizar e coordenar as acções de formação dos candidatos admitidos às provas de acesso nas carreiras de pessoal oficial de justiça;\nc) Organi",
+      "target_text": null,
+      "absence_proof": "No artigo 8.º in the act. Article numbers present: 1, 2, 3, 4, 5, 6, 13, 14, 15, 16, 17, 18, 19, 36, 37, 38, 47, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, …. A revoked placeholder would still be stored, so this number is absent rather than marked (Revogado.).",
+      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2001-911807462",
+      "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
+    },
+    {
+      "id": "9cb1eb57e868818abca6",
+      "detector": "broken_reference",
+      "status": "candidate",
+      "taxonomy_class": "repealed_placeholder",
+      "reference_status": "repealed",
+      "canonical_id": "eli/dec-lei/102/2001/p",
+      "act_type": "decreto-lei",
+      "eId": "anx_7__art_46",
+      "group_key": "eli/dec-lei/62/1999/p|eid:dec__art_11",
+      "quote": "n.º 2 do artigo 11.º do Decreto-Lei n.º 62/99, de 2 de Março",
+      "source_text": "O acesso ao sector de informática e aos demais sectores com responsabilidade pelo acesso aos ficheiros informáticos de identificação criminal é condicionado, de acordo com o disposto no n.º 3 do artigo 29.º do Decreto-Lei n.º 381/98, de 27 de Novembro, e do n.º 2 do artigo 11.º do Decreto-Lei n.º 62/99, de 2 de Março, em termos a fixar por despacho do director-geral.",
+      "target_text": "Segurança da informação",
+      "absence_proof": null,
+      "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2001-911807462",
       "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed."
     }
   ],
   "error_count": 0,
-  "errors": [],
-  "raw_rows": 13459,
-  "distinct_note": "Counts are distinct finding ids. The dump also contains repeated rows of the same id (586 extra rows). A repeated row is not a second defect. by_detector_and_act_type still counts raw rows, including repeats."
+  "errors": []
 }

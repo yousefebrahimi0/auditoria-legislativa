@@ -1,76 +1,274 @@
 {
   "disclaimer": "Candidate review, AI-generated, not lawyer-reviewed.",
-  "seed": "auditoria-legislativa-phase4a-precision-v1",
-  "draw": "lowest sha256(seed + finding id), after the detector code stopped changing",
-  "by_detector": {
-    "broken_reference": {
-      "n": 40,
-      "true": 25,
-      "precision": 0.625,
-      "false_alarm_causes": {
-        "Other act after a list (todos da Lei n.º)": 1,
-        "Abbreviated statute (EBF)": 1,
-        "Abbreviated statute (LPCJP)": 1,
-        "Other act after a coordinated citation (Lei n.º 147/99)": 1,
-        "Other act named earlier (aditamento ao Decreto n.º 44623) and quoted new wording": 1,
-        "Named regime or estatutos (Lei do Orçamento do Estado)": 2,
-        "Other act named earlier (aditamento ao Decreto-Lei n.º 287/2003)": 1,
-        "Abbreviated statute (CCP)": 1,
-        "Named regime or estatutos (Lei Geral do Trabalho em Funções Públicas)": 1,
-        "Abbreviated statute (ETAF)": 1,
-        "Named regime or estatutos (Regime Geral das Instituições de Crédito e Sociedades Financeiras)": 1,
-        "Named regime or estatutos (Regulamento referido na alínea anterior)": 1,
-        "Named regime or estatutos (regime jurídico)": 1,
-        "Named regime or estatutos (dos Estatutos)": 1
+  "before": {
+    "seed": "auditoria-legislativa-phase4a-precision-v1",
+    "note": "Phase 4a sample, class confirmed_enacted_defect.",
+    "by_detector": {
+      "broken_reference": {
+        "n": 40,
+        "true": 25,
+        "precision": 0.625,
+        "false_alarm_causes": {
+          "Other act after a list (todos da Lei n.º)": 1,
+          "Abbreviated statute (EBF)": 1,
+          "Abbreviated statute (LPCJP)": 1,
+          "Other act after a coordinated citation (Lei n.º 147/99)": 1,
+          "Other act named earlier (aditamento ao Decreto n.º 44623) and quoted new wording": 1,
+          "Named regime or estatutos (Lei do Orçamento do Estado)": 2,
+          "Other act named earlier (aditamento ao Decreto-Lei n.º 287/2003)": 1,
+          "Abbreviated statute (CCP)": 1,
+          "Named regime or estatutos (Lei Geral do Trabalho em Funções Públicas)": 1,
+          "Abbreviated statute (ETAF)": 1,
+          "Named regime or estatutos (Regime Geral das Instituições de Crédito e Sociedades Financeiras)": 1,
+          "Named regime or estatutos (Regulamento referido na alínea anterior)": 1,
+          "Named regime or estatutos (regime jurídico)": 1,
+          "Named regime or estatutos (dos Estatutos)": 1
+        }
+      },
+      "numbering_integrity": {
+        "n": 40,
+        "true": 40,
+        "precision": 1.0,
+        "false_alarm_causes": {}
       }
     },
-    "numbering_integrity": {
-      "n": 40,
-      "true": 40,
-      "precision": 1.0,
-      "false_alarm_causes": {}
+    "by_class": {
+      "confirmed_enacted_defect": {
+        "n": 15,
+        "true": 8,
+        "precision": 0.5333,
+        "false_alarm_causes": {
+          "Other act after a list (todos da Lei n.º)": 1,
+          "Abbreviated statute (EBF)": 1,
+          "Abbreviated statute (LPCJP)": 1,
+          "Other act after a coordinated citation (Lei n.º 147/99)": 1,
+          "Other act named earlier (aditamento ao Decreto n.º 44623) and quoted new wording": 1,
+          "Named regime or estatutos (Lei do Orçamento do Estado)": 1,
+          "Other act named earlier (aditamento ao Decreto-Lei n.º 287/2003)": 1
+        }
+      },
+      "repealed_placeholder": {
+        "n": 15,
+        "true": 15,
+        "precision": 1.0,
+        "false_alarm_causes": {}
+      },
+      "editorial": {
+        "n": 15,
+        "true": 15,
+        "precision": 1.0,
+        "false_alarm_causes": {}
+      },
+      "consolidation_slip": {
+        "n": 15,
+        "true": 15,
+        "precision": 1.0,
+        "false_alarm_causes": {}
+      },
+      "tagging_parser_gap": {
+        "n": 15,
+        "true": 14,
+        "precision": 0.9333,
+        "false_alarm_causes": {
+          "Two revoked endpoints": 1
+        }
+      }
     }
   },
-  "by_class": {
-    "confirmed_enacted_defect": {
-      "n": 15,
-      "true": 8,
-      "precision": 0.5333,
-      "false_alarm_causes": {
-        "Other act after a list (todos da Lei n.º)": 1,
-        "Abbreviated statute (EBF)": 1,
-        "Abbreviated statute (LPCJP)": 1,
-        "Other act after a coordinated citation (Lei n.º 147/99)": 1,
-        "Other act named earlier (aditamento ao Decreto n.º 44623) and quoted new wording": 1,
-        "Named regime or estatutos (Lei do Orçamento do Estado)": 1,
-        "Other act named earlier (aditamento ao Decreto-Lei n.º 287/2003)": 1
+  "after": {
+    "seed": "auditoria-legislativa-phase4a2-precision-v1",
+    "draw": "lowest sha256(seed + finding id), after the Phase 4a.2 code stopped changing",
+    "by_detector": {
+      "broken_reference": {
+        "n": 40,
+        "true": 16,
+        "precision": 0.4,
+        "false_alarm_causes": {
+          "Named EU regulation (EMIR)": 1,
+          "Unmapped abbreviation (RME)": 1,
+          "Regime named with the approving decree (DL 129/98)": 1,
+          "Fee table cites another code's article": 1,
+          "Article number far above the act (Estatuto)": 1,
+          "Named statute (Lei-Quadro das Contraordenações Ambientais)": 1,
+          "Treaty article (Convenção)": 1,
+          "Code articles inside a short amending decree": 1,
+          "Inserted article heading read as a citation": 1,
+          "Regulamento ora revogado": 1,
+          "Other regime in a sanction list (CLP)": 1,
+          "EU treaty (TFUE)": 3,
+          "Aditamento names another decree": 1,
+          "Suffix -A checked against the unsuffixed article": 1,
+          "Code named earlier (Código da Contribuição Industrial)": 1,
+          "Anexo of another portaria (referida Portaria)": 1,
+          "Named regulation (REACH)": 1,
+          "Treaty (Convenção das Nações Unidas)": 1,
+          "Named regulation (Regulamento das Alfândegas)": 1,
+          "Code named later (Código do IRS)": 1,
+          "Act named as the one being altered": 1,
+          "Constitution not attached (da Constituição)": 1
+        }
+      },
+      "numbering_integrity": {
+        "n": 40,
+        "true": 39,
+        "precision": 0.975,
+        "false_alarm_causes": {
+          "Subalínea i) under a) read as a missing b)": 1
+        }
       }
     },
-    "repealed_placeholder": {
-      "n": 15,
-      "true": 15,
-      "precision": 1.0,
-      "false_alarm_causes": {}
-    },
-    "editorial": {
-      "n": 15,
-      "true": 15,
-      "precision": 1.0,
-      "false_alarm_causes": {}
-    },
-    "consolidation_slip": {
-      "n": 15,
-      "true": 15,
-      "precision": 1.0,
-      "false_alarm_causes": {}
-    },
-    "tagging_parser_gap": {
-      "n": 15,
-      "true": 14,
-      "precision": 0.9333,
-      "false_alarm_causes": {
-        "Two revoked endpoints": 1
+    "by_class": {
+      "enacted_reference_defect_candidate": {
+        "n": 15,
+        "true": 3,
+        "precision": 0.2,
+        "false_alarm_causes": {
+          "Named EU regulation (EMIR)": 1,
+          "Unmapped abbreviation (RME)": 1,
+          "Regime named with the approving decree (DL 129/98)": 1,
+          "Fee table cites another code's article": 1,
+          "Article number far above the act (Estatuto)": 1,
+          "Named statute (Lei-Quadro das Contraordenações Ambientais)": 1,
+          "Treaty article (Convenção)": 1,
+          "Code articles inside a short amending decree": 1,
+          "Inserted article heading read as a citation": 1,
+          "Regulamento ora revogado": 1,
+          "Other regime in a sanction list (CLP)": 1,
+          "EU treaty (TFUE)": 1
+        }
+      },
+      "amending_formula": {
+        "n": 15,
+        "true": 7,
+        "precision": 0.4667,
+        "false_alarm_causes": {
+          "Aditamento names another decree": 1,
+          "Named regulation (Regulamento das Alfândegas)": 2,
+          "Act named as the one being altered": 1,
+          "Old decree not in the corpus": 1,
+          "Sigla before the articles (EBF)": 1,
+          "Unmapped abbreviation (CIMI)": 1,
+          "Code named before the article": 1
+        }
+      },
+      "repealed_placeholder": {
+        "n": 15,
+        "true": 15,
+        "precision": 1.0,
+        "false_alarm_causes": {}
+      },
+      "editorial": {
+        "n": 15,
+        "true": 14,
+        "precision": 0.9333,
+        "false_alarm_causes": {
+          "Subalínea i) under a) read as a missing b)": 1
+        }
+      },
+      "consolidation_slip": {
+        "n": 15,
+        "true": 15,
+        "precision": 1.0,
+        "false_alarm_causes": {}
+      },
+      "tagging_parser_gap": {
+        "n": 15,
+        "true": 13,
+        "precision": 0.8667,
+        "false_alarm_causes": {
+          "Two revoked endpoints": 1,
+          "Sparse revoked endpoints": 1
+        }
       }
     }
-  }
+  },
+  "self_reference": {
+    "seed": "auditoria-legislativa-phase4a2-precision-v2",
+    "draw": "lowest sha256(seed + finding id), after default-deny self-reference. 80 broken_reference, 40 numbering_integrity, 15 per class.",
+    "review": "benchmark/findings_review/phase4a2b.jsonl",
+    "before_seed": "auditoria-legislativa-phase4a2-precision-v1",
+    "note": "Wilson intervals are 95%. The point estimate for broken_reference is at or above 0.85. The interval still reaches below 0.85.",
+    "by_detector": {
+      "broken_reference": {
+        "n": 80,
+        "true": 73,
+        "precision": 0.9125,
+        "wilson95": [0.8302, 0.957],
+        "before_precision": 0.4,
+        "before_wilson95": [0.2635, 0.554],
+        "false_alarm_causes": {
+          "Anaphora (daquela lei orgânica) still resolved to the citing act": 1,
+          "Suffix -AA checked as -A": 1,
+          "da Portaria without a number, cited from a despacho": 1,
+          "Repealing clause (São ainda revogados) still emitted": 1,
+          "Bare «do regulamento» kept as this diploma": 1,
+          "Civil Code article numbers with no code named in the sentence": 1,
+          "Renumbering sentence (passam a constituir)": 1
+        }
+      },
+      "numbering_integrity": {
+        "n": 40,
+        "true": 37,
+        "precision": 0.925,
+        "wilson95": [0.8014, 0.9742],
+        "before_precision": 0.975,
+        "before_wilson95": [0.8712, 0.9956],
+        "false_alarm_causes": {
+          "Suffix series starts at C; 77-A was never stored": 1,
+          "Cited alínea i) read as a missing list letter": 1,
+          "Suffix series starts at E; 20-A was never stored": 1
+        }
+      }
+    },
+    "by_class": {
+      "enacted_reference_defect_candidate": {
+        "n": 15,
+        "true": 9,
+        "precision": 0.6,
+        "wilson95": [0.3575, 0.8018],
+        "before_precision": 0.2,
+        "before_wilson95": [0.0705, 0.4519]
+      },
+      "amending_formula": {
+        "n": 15,
+        "true": 14,
+        "precision": 0.9333,
+        "wilson95": [0.7018, 0.9881],
+        "before_precision": 0.4667,
+        "before_wilson95": [0.2481, 0.6988]
+      },
+      "repealed_placeholder": {
+        "n": 15,
+        "true": 15,
+        "precision": 1.0,
+        "wilson95": [0.7961, 1.0],
+        "before_precision": 1.0
+      },
+      "editorial": {
+        "n": 15,
+        "true": 10,
+        "precision": 0.6667,
+        "wilson95": [0.4171, 0.8482],
+        "before_precision": 0.9333,
+        "before_wilson95": [0.7018, 0.9881]
+      },
+      "consolidation_slip": {
+        "n": 15,
+        "true": 15,
+        "precision": 1.0,
+        "wilson95": [0.7961, 1.0],
+        "before_precision": 1.0
+      },
+      "tagging_parser_gap": {
+        "n": 15,
+        "true": 15,
+        "precision": 1.0,
+        "wilson95": [0.7961, 1.0],
+        "before_precision": 0.8667,
+        "before_wilson95": [0.6212, 0.9626]
+      }
+    }
+  },
+  "target_broken_reference": 0.85,
+  "target_met": true
 }

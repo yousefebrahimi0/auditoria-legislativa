@@ -191,7 +191,8 @@
     },
     "TaxonomyClass": {
       "enum": [
-        "confirmed_enacted_defect",
+        "enacted_reference_defect_candidate",
+        "amending_formula",
         "consolidation_slip",
         "rectified_or_republished",
         "repealed_placeholder",

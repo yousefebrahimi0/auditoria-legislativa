@@ -24,8 +24,11 @@ reference_statuses:
   - not_ingested
   - unverifiable_structure
 taxonomy:
-  - id: confirmed_enacted_defect
-    handling: publishable_after_review
+  - id: enacted_reference_defect_candidate
+    handling: candidate_only
+    note: Renamed from confirmed_enacted_defect on 2026-12-17. The old string is not a published verdict.
+  - id: amending_formula
+    handling: reported_separately
   - id: consolidation_slip
     handling: reported_separately
   - id: rectified_or_republished

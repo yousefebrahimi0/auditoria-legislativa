@@ -6,6 +6,7 @@ from datetime import UTC, date, datetime
 from legiaudit.citations.bodies import choose_numbering_body
 from legiaudit.citations.extract import CorpusIndex, extract_references
 from legiaudit.detect.broken import broken_reference_findings
+from legiaudit.detect.common import finding_id
 from legiaudit.detect.numbering import numbering_findings
 from legiaudit.detect.numbering_rules import alinea_faults, article_faults, number_faults
 from legiaudit.model.types import ReferenceStatus
@@ -136,15 +137,15 @@ def test_letter_list_range_and_suffixed_end_and_repealed_number():
 def test_detectors_skip_false_alarms_and_keep_real_gaps():
     citing, _other = _pair()
     index = CorpusIndex.from_acts([citing])
-    citing.articles[2].text = "É revogado o artigo 99.º."
-    citing.articles[3].text = "Aplica-se o artigo 99.º e o artigo 2.º."
+    citing.articles[2].text = "É revogado o artigo 8.º."
+    citing.articles[3].text = "Aplica-se o artigo 8.º e o artigo 2.º."
     citing.articles[2].numbers_split = False
     citing.articles[3].numbers_split = False
     refs = extract_references(citing, index)
     payload = citing.model_dump(mode="json")
     found = broken_reference_findings(payload, refs, [], "abc")
     quotes = [item.quote for item in found]
-    assert any("artigo 99" in quote for quote in quotes)
+    assert any("artigo 8" in quote for quote in quotes)
     assert not any(item.evidence.source_text.startswith("É revogado") for item in found)
     assert any(item.reference_status.value == "repealed" and "artigo 2" in item.quote for item in found)
     assert all(item.status.value == "candidate" for item in found)
@@ -154,6 +155,205 @@ def test_detectors_skip_false_alarms_and_keep_real_gaps():
     faults = [item.group_key.rsplit("|", 1)[-1] for item in numbering]
     assert "gap:3" in faults
     assert "gap:2" not in faults
+
+
+def test_a_later_sigla_does_not_become_the_citation_target():
+    from legiaudit.citations.abbreviations import AbbreviationIndex
+    from legiaudit.detect.foreign import SKIP, foreign_act
+
+    text = "constantes do artigo 1376.º do Código Civil e da unidade, do RJUE."
+    start = text.index("artigo")
+    end = start + len("artigo 1376.º")
+    decision = foreign_act(
+        citing_id="eli/dec-lei/72/2023/p",
+        target="eli/dec-lei/72/2023/p",
+        span=text[start:end],
+        prefix=text[:start],
+        following=text[end:],
+        index=None,
+        abbreviations=AbbreviationIndex(
+            resolved={"RJUE": "eli/dec-lei/555/1999/p"},
+            known=frozenset({"RJUE"}),
+        ),
+        catalogue={"eli/dec-lei/555/1999/p": []},
+    )
+    assert decision != "eli/dec-lei/555/1999/p"
+    assert decision == SKIP
+
+
+def test_finding_id_uses_detector_act_eid_span_and_target():
+    first = finding_id("broken_reference", "eli/a", "art_1", "0:12", "eli/b|art:5|suf:")
+    same = finding_id("broken_reference", "eli/a", "art_1", "0:12", "eli/b|art:5|suf:")
+    other_target = finding_id("broken_reference", "eli/a", "art_1", "0:12", "eli/b|art:6|suf:")
+    assert first == same
+    assert first != other_target
+    assert len(first) == 20
+
+
+def test_duplicate_citations_collapse_and_glued_numbers_are_present():
+    text = "Aplica-se o n.º 2 do artigo 14.º."
+    article = {
+        "eId": "n1",
+        "body_id": "anx",
+        "number": "14",
+        "suffix": None,
+        "state": "in_force",
+        "text": "",
+        "epigrafe": "",
+        "numbers_split": True,
+        "numbers": [
+            {
+                "number": "1",
+                "eId": "n1",
+                "text": "Qualquer interessado pode pedir.2 - O interessado pode requerer o resto.",
+            }
+        ],
+    }
+    ref = {
+        "note": None,
+        "source_repealed": False,
+        "status": "resolved",
+        "raw": "n.º 2 do artigo 14.º",
+        "start": text.index("n.º"),
+        "end": text.index("n.º") + len("n.º 2 do artigo 14.º"),
+        "source_eId": "n1",
+        "structure": {
+            "target_act": "this",
+            "numbering_body": "anx",
+            "selectors": [{"article": "14", "number": "2"}],
+        },
+    }
+    act = {"canonical_id": "eli/dec-lei/1/2020/p", "source_url": "https://example.test/act", "articles": [article]}
+    article["text"] = text
+    assert broken_reference_findings(act, [ref, dict(ref)], [], "abc") == []
+
+    article["numbers"][0]["text"] = "Só o n.º 1 foi publicado."
+    found = broken_reference_findings(act, [ref, dict(ref)], [], "abc")
+    assert len(found) == 1
+    assert found[0].id == finding_id(
+        "broken_reference",
+        act["canonical_id"],
+        "n1",
+        f"{ref['start']}:{ref['end']}",
+        found[0].group_key,
+    )
+    assert found[0].taxonomy_class.value == "enacted_reference_defect_candidate"
+
+
+def test_other_statute_and_amending_formula_are_not_operative_defects():
+    text = "Os artigos 12.º passam a ter a seguinte redação: «Artigo 12.º Novo.»"
+    start = text.index("artigos")
+    end = start + len("artigos 12.º")
+    ref = {
+        "note": None,
+        "source_repealed": False,
+        "status": "missing",
+        "raw": "artigos 12.º",
+        "start": start,
+        "end": end,
+        "source_eId": "a1",
+        "structure": {
+            "target_act": "eli/dec-lei/20-a/2023/p",
+            "numbering_body": None,
+            "selectors": [{"article": "12"}],
+        },
+    }
+    act = {
+        "canonical_id": "eli/dec-lei/165/2026/p",
+        "source_url": "https://example.test/act",
+        "articles": [{"eId": "a1", "body_id": "dec", "number": "1", "suffix": None, "state": "in_force", "text": text}],
+    }
+    catalogue = {"eli/dec-lei/20-a/2023/p": []}
+    found = broken_reference_findings(act, [ref], [], "abc", catalogue)
+    assert len(found) == 1
+    assert found[0].taxonomy_class.value == "amending_formula"
+
+    sentence = "Aplica-se o artigo 58.º da LPCJP."
+    abbrev = {
+        "note": None,
+        "source_repealed": False,
+        "status": "missing",
+        "raw": "artigo 58.º",
+        "start": sentence.index("artigo 58.º"),
+        "end": sentence.index("artigo 58.º") + len("artigo 58.º"),
+        "source_eId": "a1",
+        "structure": {"target_act": "this", "numbering_body": None, "selectors": [{"article": "58"}]},
+    }
+    act["articles"][0]["text"] = sentence
+    assert broken_reference_findings(act, [abbrev], [], "abc") == []
+
+    sentence = "Revê os n.os 4 e 6 do artigo 73.º, todos da Lei n.º 64-A/2008."
+    listed = dict(abbrev)
+    listed["raw"] = "n.os 4 e 6 do artigo 73.º"
+    listed["start"] = sentence.index(listed["raw"])
+    listed["end"] = listed["start"] + len(listed["raw"])
+    act["articles"][0]["text"] = sentence
+    assert broken_reference_findings(act, [listed], [], "abc") == []
+
+
+def test_negative_self_reference_set_emits_no_finding():
+    """Development set from the Phase 4a reviews. Not a score gate."""
+    path = repo_root() / "benchmark" / "heldout" / "negative-selfref.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(rows) >= 15
+    citing, _other = _pair()
+    index = CorpusIndex.from_acts([citing])
+    for row in rows:
+        citing.articles[0].text = row["text"]
+        citing.articles[0].numbers_split = False
+        citing.articles[0].numbers = []
+        refs = extract_references(citing, index)
+        found = broken_reference_findings(citing.model_dump(mode="json"), refs, [], "abc", {}, index)
+        assert found == [], row["id"]
+
+
+def test_explicit_self_reference_is_still_checked():
+    citing, _other = _pair()
+    index = CorpusIndex.from_acts([citing])
+    citing.articles[0].text = "Aplica-se o artigo 99.º do presente decreto-lei e o artigo 98.º deste diploma."
+    refs = extract_references(citing, index)
+    found = broken_reference_findings(citing.model_dump(mode="json"), refs, [], "abc", {}, index)
+    quotes = " ".join(item.quote for item in found)
+    assert "99" in quotes
+    assert "98" in quotes
+
+
+def test_consolidation_gap_is_not_an_enacted_candidate():
+    text = "O apoio depende do artigo 5.º."
+    ref = {
+        "note": None,
+        "source_repealed": False,
+        "status": "missing",
+        "raw": "artigo 5.º",
+        "start": text.index("artigo"),
+        "end": text.index("artigo") + len("artigo 5.º"),
+        "source_eId": "a1",
+        "structure": {"target_act": "this", "numbering_body": None, "selectors": [{"article": "5"}]},
+    }
+    act = {
+        "canonical_id": "eli/dec-lei/127/2012/p",
+        "source_url": "https://example.test/act",
+        "articles": [
+            {"eId": "a1", "body_id": "dec", "number": "3", "suffix": None, "state": "in_force", "text": text}
+        ],
+        "numbering_bodies": [{"id": "dec", "title": "Decreto"}],
+    }
+    relations = [
+        {
+            "id": "r1",
+            "type": "amends",
+            "target_canonical_id": act["canonical_id"],
+            "affected_label": "Artigo 5.º",
+        }
+    ]
+    found = broken_reference_findings(act, [ref], relations, "abc")
+    assert len(found) == 1
+    assert found[0].taxonomy_class.value == "consolidation_slip"
+
+    ranged = dict(relations[0])
+    ranged["affected_label"] = "artigos 4.º a 8.º"
+    ranged_found = broken_reference_findings(act, [ref], [ranged], "abc")
+    assert ranged_found[0].taxonomy_class.value == "consolidation_slip"
 
 
 def _by_raw(refs, raw):

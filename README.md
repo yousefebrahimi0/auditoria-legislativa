@@ -4,7 +4,7 @@ Independent audit of Portuguese law (national, and the Açores and Madeira decre
 
 This is not legal advice and it is not an official text. The electronic edition of the Diário da República is the authentic source. A defect in a DRE consolidation can be a consolidation slip rather than a defect in the enacted text.
 
-**Status: Phase 4a.** The frozen corpus release, the citation parser and two candidate detectors (broken references and numbering integrity) are in place. Detector output is a candidate, AI-generated, and not lawyer-reviewed. See [docs/phase4a.md](docs/phase4a.md).
+**Status: Phase 4a.2.** The frozen corpus release, the citation parser and two candidate detectors (broken references and numbering integrity) are in place. Detector output is a candidate, AI-generated, and not lawyer-reviewed. See [docs/phase4a.md](docs/phase4a.md).
 
 ## What is in the prototype
 

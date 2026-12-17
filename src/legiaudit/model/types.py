@@ -37,7 +37,11 @@ class FindingStatus(StrEnum):
 
 
 class TaxonomyClass(StrEnum):
-    confirmed_enacted_defect = "confirmed_enacted_defect"
+    # Renamed from confirmed_enacted_defect. That label claimed a confirmed
+    # defect; the Phase 4a sample put the class at about 0.53 precision.
+    # Old rows used the old string. They are the same candidate class.
+    enacted_reference_defect_candidate = "enacted_reference_defect_candidate"
+    amending_formula = "amending_formula"
     consolidation_slip = "consolidation_slip"
     rectified_or_republished = "rectified_or_republished"
     repealed_placeholder = "repealed_placeholder"

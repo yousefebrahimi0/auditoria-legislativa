@@ -24,6 +24,10 @@ Each span was read against the act text. The expected status uses the ten data-m
 
 `dev.jsonl` has 96 citations. It was read while the numbering-body rules were written, so it is not held-out. Ninety rows are the lowest hash in each of the five Phase 3 ambiguous causes (18 each), seed `auditoria-legislativa-phase4a-heldout-v1`. Six more are the misses named in `docs/phase3.md`.
 
+## Negative self-reference set
+
+`negative-selfref.jsonl` is a short development set, not a score gate. Each sentence is a false alarm from the Phase 4a or Phase 4a.2 review: the article number was checked against the citing act even though the sentence names another instrument, or the words are inserted text. The unit test asserts that none of them emits a broken-reference finding. It is not held-out and it does not move the frozen floors.
+
 ## Phase 4a blind set
 
 `phase4a-blind.jsonl` was drawn after the parser and detectors stopped changing. Seed `auditoria-legislativa-phase4a-blind-v2`. Fourteen citations from each of act-collision, multi-body, range and unsplit-número, and all five remaining relative-cross citations. The draw is the lowest `sha256(seed + newline + canonical id + newline + source eId + newline + span start)`. The expected status was read from the article text. `reports/phase4a/blind-baseline.json` is that score. The Phase 4a CI job fails if a later score is lower. The parser was not changed after this score.
