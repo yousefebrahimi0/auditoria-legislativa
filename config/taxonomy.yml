@@ -63,3 +63,25 @@ taxonomy:
     handling: tooling_bug
   - id: regional_application
     handling: false_positive_if_target_resolves
+  - id: pending_repeal
+    handling: candidate_only
+  - id: entry_into_force
+    handling: candidate_only
+  - id: spent_transitional
+    handling: candidate_only
+  - id: consolidation_wording
+    handling: candidate_only
+  - id: consolidation_added_absent
+    handling: candidate_only
+  - id: consolidation_repeal_present
+    handling: candidate_only
+  - id: rectification_not_applied
+    handling: candidate_only
+  - id: republication_newer
+    handling: candidate_only
+  - id: extinct_body
+    handling: candidate_only
+  - id: obsolete_currency
+    handling: candidate_only
+  - id: stale_reference
+    handling: candidate_only

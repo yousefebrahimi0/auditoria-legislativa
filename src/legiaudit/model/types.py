@@ -59,6 +59,17 @@ class TaxonomyClass(StrEnum):
     non_provision_number = "non_provision_number"
     regional_or_series_mismatch = "regional_or_series_mismatch"
     regional_application = "regional_application"
+    pending_repeal = "pending_repeal"
+    entry_into_force = "entry_into_force"
+    spent_transitional = "spent_transitional"
+    consolidation_wording = "consolidation_wording"
+    consolidation_added_absent = "consolidation_added_absent"
+    consolidation_repeal_present = "consolidation_repeal_present"
+    rectification_not_applied = "rectification_not_applied"
+    republication_newer = "republication_newer"
+    extinct_body = "extinct_body"
+    obsolete_currency = "obsolete_currency"
+    stale_reference = "stale_reference"
 
 
 class RelationType(StrEnum):
@@ -347,7 +358,13 @@ class AuditFinding(_Model):
 
     schema_version: Literal["1"] = "1"
     id: str
-    detector: Literal["broken_reference", "numbering_integrity"]
+    detector: Literal[
+        "broken_reference",
+        "numbering_integrity",
+        "temporal",
+        "consolidation",
+        "stale",
+    ]
     status: FindingStatus = FindingStatus.candidate
     canonical_id: str
     eId: str | None = None

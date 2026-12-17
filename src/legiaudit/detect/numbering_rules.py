@@ -81,13 +81,30 @@ def article_faults(rows: list[dict], *, occupied_elsewhere: set[int] | None = No
             label = f"{number}-{suffix}" if suffix else str(number)
             faults.append(f"duplicate:{label}")
     for number, suffixes in by_number.items():
-        letters = sorted(item for item in suffixes if re.fullmatch(r"[A-Z]", item))
-        for index, letter in enumerate(letters):
-            expected = chr(ord("A") + index)
-            if letter != expected:
-                faults.append(f"suffix-skip:{number}-{expected}")
-                break
+        faults.extend(_suffix_skips(number, suffixes))
     return sorted(set(faults))
+
+
+# Portuguese drafting does not use k, w or y as article suffixes, the same letters
+# an alínea list skips. J followed by L is not a missing K.
+_SUFFIX_UNUSED = set("KWY")
+# A body that stores 77.º-C onwards did not lose 77.º-A. A and B often sit in the
+# previous annex. An internal hole (C then E) is still a skip: the neighbours prove it.
+_SUFFIX_LATE_START = set("CEF")
+
+
+def _suffix_skips(number: int, suffixes: set[str]) -> list[str]:
+    letters = sorted(item for item in suffixes if re.fullmatch(r"[A-Z]", item))
+    if not letters:
+        return []
+    expected = letters[0] if letters[0] in _SUFFIX_LATE_START else "A"
+    for letter in letters:
+        while expected in _SUFFIX_UNUSED and expected != letter:
+            expected = chr(ord(expected) + 1)
+        if letter != expected:
+            return [f"suffix-skip:{number}-{expected}"]
+        expected = chr(ord(letter) + 1)
+    return []
 
 
 def number_faults(numbers: list[str]) -> list[str]:
@@ -149,7 +166,31 @@ def alinea_faults(text: str) -> list[str]:
         if _ARTICLE_HEAD.match(raw) or _NUMBER_HEAD.match(raw):
             expected, next_roman, started, previous = "a", 1, False, ""
             continue
+        if started and re.match(r"^\)\s+\S", raw):
+            # The letter before the parenthesis was stripped («i)» printed as «)»).
+            # «alínea i)» cited inside an earlier item is not that missing letter.
+            expected = chr(ord(expected) + 1)
+            while expected in _UNUSED_LETTERS:
+                expected = chr(ord(expected) + 1)
+            next_roman = 1
+            previous = raw
+            continue
+        glued = re.match(r"^([a-z])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", raw)
         mark = _LINE_MARK.match(raw)
+        if glued and not mark:
+            token = glued.group(1).lower()
+            if not started:
+                if token != "a":
+                    continue
+                started = True
+            if token == expected:
+                expected = chr(ord(token) + 1)
+                next_roman = 1
+                previous = raw
+                continue
+            if token < expected:
+                continue
+            return [f"alinea-skip:{expected}"]
         if not mark:
             continue
         token = mark.group(1).lower()

@@ -31,8 +31,9 @@ _AMENDING = re.compile(
     r"seguinte redac|"
     r"\b(?:e|sao|fica|ficam|foi|foram)\s+aditad|"
     r"\baditamento\b|"
-    r"\b(?:sao|e|fica|ficam)\s+revogad|"
-    r"\bpassa a ser revogad"
+    r"\b(?:sao|e|fica|ficam)(?:\s+\w+){0,3}\s+revogad|"
+    r"\bpassa(?:m)? a ser revogad|"
+    r"\bpassam a constituir|\bpassa a constituir"
 )
 
 # Acronyms that name an instrument even when the corpus has no such designation.
@@ -157,6 +158,12 @@ def foreign_act(
     if _explicit_self(text[rel_start:rel_end], text[rel_end:]):
         return None
     sentence = _sentence(text, rel_start, rel_end)
+    # «daquela lei orgânica» names an earlier act. It is not this diploma.
+    if _OTHER_ANAPHORA.search(fold(sentence)):
+        return SKIP
+    # «da Portaria» with no number is another act. A numbered portaria is resolved below.
+    if _bare_portaria(sentence):
+        return SKIP
     results = _instruments(sentence, index, citing_id, catalogue, abbreviations)
     if not results:
         return None
@@ -293,16 +300,35 @@ def _title_instruments(sentence: str, index, citing_id: str, catalogue: dict) ->
     return rows
 
 
+# «daquela lei orgânica», «daquele diploma». Not «do presente decreto-lei».
+_OTHER_ANAPHORA = re.compile(
+    r"\b(?:daquela|daquele|desse|dessa|do mesmo|da mesma|do referido|da referida|"
+    r"do citado|da citada)\s+(?:lei(?:\s+organica)?|diploma|decreto-lei|decreto|"
+    r"portaria|codigo|regime|regulamento)\b"
+)
+
+
+def _bare_portaria(sentence: str) -> bool:
+    """True when the sentence says Portaria and does not give it a number."""
+    folded = fold(sentence)
+    if not re.search(r"\bportaria\b", folded):
+        return False
+    return re.search(r"\bportaria\s+n\b", folded) is None
+
+
 def _bare_self_title(title: str) -> bool:
     """``do código`` / ``do regime`` with no further name is this diploma.
 
+    ``do regulamento`` with no further name is not: it is the instrument defined
+    earlier, often an EU regulation («adiante designado por regulamento»).
+    ``do presente regulamento`` is explicit self-reference and is handled first.
     ``dos Estatutos`` and ``Regulamento referido`` name another instrument.
     """
     folded = fold(title)
     if _SELF_PRESENT.search(folded):
         return True
     words = [word for word in folded.split() if word not in {"de", "do", "da", "dos", "das", "no", "na"}]
-    return words in (["codigo"], ["regime"], ["regulamento"])
+    return words in (["codigo"], ["regime"])
 
 
 def _match_title(title: str, index, citing_id: str, catalogue: dict) -> str:
