@@ -13,7 +13,9 @@ from legiaudit.citations.apply import apply_stored_references
 from legiaudit.collect.full import collect_full, crawl_status
 from legiaudit.collect.gate import collect_contract_gate, evaluate_committed
 from legiaudit.collect.prototype import CORPUS_TAG, collect_prototype, load_prototype_spec
+from legiaudit.collect.renormalize import renormalize
 from legiaudit.collect.sample import collect_citation_sample
+from legiaudit.contracts.check import evaluate_stored_acts
 from legiaudit.lean_gen import write_lean_shard
 from legiaudit.model.schema_export import SCHEMAS, export_schemas, load_schema
 from legiaudit.model.types import Act, Relation
@@ -35,9 +37,15 @@ def main(argv: list[str] | None = None) -> int:
         "collect-contract-gate",
         help="Select, fetch and normalise the 30 to 50 act contract-gate sample",
     )
-    sub.add_parser(
+    contracts = sub.add_parser(
         "check-contracts",
-        help="Re-check the committed contract-gate corpus and the error-rate stop",
+        help="Re-check the committed contract-gate corpus, or a crawl data dir",
+    )
+    contracts.add_argument(
+        "--data-dir",
+        type=Path,
+        default=None,
+        help="Re-check <data-dir>/normalized instead of the committed sample. No network.",
     )
     fetch = sub.add_parser("fetch-raw", help="Restore a raw snapshot by sha256 or corpus tag")
     fetch.add_argument("target")
@@ -78,6 +86,18 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Count failed acts as remaining work when estimating ETA",
     )
+    renorm = sub.add_parser(
+        "renormalize",
+        help="Rebuild normalized/ from stored raw responses. Does not contact DRE.",
+    )
+    renorm.add_argument("--data-dir", type=Path, required=True)
+    renorm.add_argument("--corpus-tag", default=None)
+    renorm.add_argument(
+        "--output-normalized-dir",
+        type=Path,
+        default=None,
+        help="Where normalised JSON is written (default <data-dir>/normalized)",
+    )
     args = parser.parse_args(argv)
     if args.command == "collect-prototype":
         return _collect()
@@ -94,6 +114,10 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"storage": storage.backend, **brief}, indent=2))
         return 0 if report["passes"] else 1
     if args.command == "check-contracts":
+        if args.data_dir is not None:
+            outcome = evaluate_stored_acts(args.data_dir / "normalized")
+            print(json.dumps(outcome, indent=2))
+            return 0 if outcome["passes"] else 1
         outcome = evaluate_committed()
         print(
             json.dumps(
@@ -118,6 +142,8 @@ def main(argv: list[str] | None = None) -> int:
         return _collect_full(args)
     if args.command == "crawl-status":
         return _crawl_status(args)
+    if args.command == "renormalize":
+        return _renormalize(args)
     parser.error(args.command)
     return 2
 
@@ -137,6 +163,22 @@ def _collect_full(args: argparse.Namespace) -> int:
         return 2
     print(json.dumps(_crawl_brief(report), indent=2))
     return 1 if report.get("hard_stop") else 0
+
+
+def _renormalize(args: argparse.Namespace) -> int:
+    try:
+        report = renormalize(
+            args.data_dir,
+            corpus_tag=args.corpus_tag,
+            normalized_dir=args.output_normalized_dir,
+        )
+    except FileNotFoundError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print(json.dumps(report, indent=2))
+    if report["failed"] or report["duplicate_canonical_ids"]:
+        return 1
+    return 0
 
 
 def _crawl_status(args: argparse.Namespace) -> int:
@@ -167,6 +209,8 @@ def _crawl_brief(report: dict) -> dict:
         "coverage_json",
         "coverage_markdown",
         "normalized_manifest",
+        "duplicate_canonical_ids",
+        "canonical_collisions",
     )
     return {key: report.get(key) for key in keys}
 

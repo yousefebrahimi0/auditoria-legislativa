@@ -69,6 +69,12 @@ STATE_BY_VERSAO = {
     "4": ProvisionState.repealed,
     "2": ProvisionState.suspended,
 }
+# "(Revogado.)", "(Revogado)", "Revogado." and the same words with different case or spacing.
+_REVOKED_EPIGRAPH = re.compile(r"^\(?\s*revogado\.?\s*\)?\.?$", re.IGNORECASE)
+REPEAL_INFERRED_NOTE = (
+    "Status inferred as repealed from the epigraph {epigraph}; "
+    "DRE marks the article in force and the text is empty."
+)
 
 
 def build_act(
@@ -222,6 +228,7 @@ def _structure(
         notes = _notes(item)
         state = _state(version.get("VersaoEstadoId"))
         entry = _date(version.get("DataEntradaVigor"))
+        epigrafe = _clean(version.get("Epigrafe") or fragment.get("Epigrafe")) or None
         if article is not None:
             number, suffix = article
             base = f"{own_body.id}__art_{number}"
@@ -229,6 +236,7 @@ def _structure(
                 base += f"-{suffix}"
             eid = fresh_eid(base)
             text = _clean_text(version.get("Texto") or "")
+            state, notes = _infer_repealed_epigraph(state, text, epigrafe, notes)
             chapeau, numbers, split = _split_numbers(text, eid)
             articles.append(
                 Article(
@@ -238,7 +246,7 @@ def _structure(
                     label=label,
                     number=number,
                     suffix=suffix,
-                    epigrafe=_clean(version.get("Epigrafe")) or None,
+                    epigrafe=epigrafe,
                     text=chapeau if split else text,
                     numbers=numbers,
                     numbers_split=split,
@@ -253,16 +261,16 @@ def _structure(
             next_parent = eid
         else:
             kind = kind_name or "outro"
-            slug = _slug(label) or "node"
-            eid = fresh_eid(f"{own_body.id}__{kind}_{slug}")
+            stored_label, base = division_eid_base(own_body.id, kind, label)
+            eid = fresh_eid(base)
             divisions.append(
                 Division(
                     eId=eid,
                     body_id=own_body.id,
                     parent_eId=parent_eid,
                     kind=kind,
-                    label=label or kind,
-                    epigrafe=_clean(version.get("Epigrafe")) or None,
+                    label=stored_label,
+                    epigrafe=epigrafe,
                     text=_clean_text(version.get("Texto") or "") or None,
                     state=state,
                     versao_estado_id=_str_or_none(version.get("VersaoEstadoId")),
@@ -475,7 +483,7 @@ def _notes(item: dict[str, Any]) -> list[str]:
 
 def _html_note(value: str) -> str:
     hrefs = HREF_RE.findall(value)
-    text = TAG_RE.sub(" ", unescape(value))
+    text = unescape(TAG_RE.sub(" ", value))
     text = text.replace("[L]", " ").replace("[/L]", " ")
     text = re.sub(r"\s+", " ", text).strip()
     if hrefs:
@@ -536,9 +544,12 @@ def _clean(value: Any) -> str:
 
 
 def _clean_text(value: Any) -> str:
-    text = unescape(str(value or ""))
+    # Strip tags before unescaping. `&lt; 2 MW</td>` would otherwise become
+    # `< 2 MW</td>` and the tag pattern would delete the cell text up to the next `>`.
+    text = str(value or "")
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = TAG_RE.sub("", text)
+    text = unescape(text)
     lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.split("\n")]
     return "\n".join(line for line in lines if line).strip()
 
@@ -547,6 +558,35 @@ _SLUG_PREFIX = (
     r"^(livro|título|titulo|capítulo|capitulo|secção|secao|seção|subsecção|"
     r"divisão|parte|anexo|mapa|quadro|tabela|diploma|assinatura)\s+"
 )
+
+
+def division_eid_base(body_id: str, kind: str, label: str) -> tuple[str, str]:
+    """Return the stored label and the stable eId base for one division.
+
+    An empty DRE name is stored as ``kind`` (``outro`` when the fragment is not a
+    known division). The slug is taken from that stored label, so the eId cannot
+    be ``dec__outro_node`` while the label is ``outro``. A second fragment with
+    the same base receives ``__2`` from the caller. The contract check uses this
+    same function.
+    """
+    stored = label.strip() or kind or "outro"
+    slug = _slug(stored) or "node"
+    return stored, f"{body_id}__{kind}_{slug}"
+
+
+def _infer_repealed_epigraph(
+    state: ProvisionState,
+    text: str,
+    epigrafe: str | None,
+    notes: list[str],
+) -> tuple[ProvisionState, list[str]]:
+    """DRE sometimes leaves VersaoEstadoId=6 on an article whose only text is the epigraph "(Revogado.)"."""
+    if state is not ProvisionState.in_force or text.strip() or not epigrafe:
+        return state, notes
+    shown = epigrafe.strip()
+    if not _REVOKED_EPIGRAPH.match(shown):
+        return state, notes
+    return ProvisionState.repealed, [*notes, REPEAL_INFERRED_NOTE.format(epigraph=shown)]
 
 
 def _slug(label: str) -> str:

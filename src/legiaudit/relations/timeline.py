@@ -40,6 +40,7 @@ def relations_from_timeline(
     sitemap_lastmod: date | None,
 ) -> list[Relation]:
     rows: list[Relation] = []
+    seen: set[str] = set()
     acts = ((timeline.get("ModificacoesList") or {}).get("List")) or []
     for act in acts:
         if act.get("IsDiplomaOriginal"):
@@ -63,21 +64,26 @@ def relations_from_timeline(
             fragment_version = change.get("FragmentoVersaoDestinoId")
             if fragment_version in (None, "", "0", 0):
                 fragment_version = None
-            identity = "|".join(
-                [
-                    target_canonical_id,
-                    source_id,
-                    relation_type.value,
-                    note,
-                    str(affected or ""),
-                    str(path or ""),
-                    effective.isoformat() if effective else "",
-                    str(fragment_version or ""),
-                ]
+            # Epigrafe and ConsolidacaoFragmentoIndexOrdem are not stored. Rows that
+            # differ only in those fields, and rows that are copied verbatim, share
+            # this identity and are emitted once. First occurrence wins; the sort
+            # below is stable.
+            identity = relation_identity(
+                target_canonical_id=target_canonical_id,
+                source_canonical_id=source_id,
+                relation_type=relation_type.value,
+                note=note,
+                affected=str(affected or ""),
+                path=str(path or ""),
+                effective=effective.isoformat() if effective else "",
+                fragment_version=str(fragment_version or ""),
             )
+            if identity in seen:
+                continue
+            seen.add(identity)
             rows.append(
                 Relation(
-                    id=hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16],
+                    id=relation_id(identity),
                     type=relation_type,
                     dre_note=note,
                     source_canonical_id=source_id,
@@ -99,6 +105,55 @@ def relations_from_timeline(
             )
     rows.sort(key=lambda row: (row.target_canonical_id, row.type.value, row.source_canonical_id, row.id))
     return rows
+
+
+def relation_identity(
+    *,
+    target_canonical_id: str,
+    source_canonical_id: str,
+    relation_type: str,
+    note: str,
+    affected: str,
+    path: str,
+    effective: str,
+    fragment_version: str,
+) -> str:
+    return "|".join(
+        [
+            target_canonical_id,
+            source_canonical_id,
+            relation_type,
+            note,
+            affected,
+            path,
+            effective,
+            fragment_version,
+        ]
+    )
+
+
+def relation_id(identity: str) -> str:
+    return hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
+
+
+def retag_relation(row: dict[str, Any], target_canonical_id: str) -> dict[str, Any]:
+    """Point a stored relation at another canonical id and recompute its id."""
+    updated = dict(row)
+    updated["target_canonical_id"] = target_canonical_id
+    effective = updated.get("effective_date") or ""
+    fragment = updated.get("target_fragment_version_id") or ""
+    identity = relation_identity(
+        target_canonical_id=target_canonical_id,
+        source_canonical_id=str(updated.get("source_canonical_id") or ""),
+        relation_type=str(updated.get("type") or ""),
+        note=str(updated.get("dre_note") or ""),
+        affected=str(updated.get("affected_label") or ""),
+        path=str(updated.get("affected_path") or ""),
+        effective=str(effective),
+        fragment_version=str(fragment),
+    )
+    updated["id"] = relation_id(identity)
+    return updated
 
 
 def _relation_type(source_type: str, note: str) -> RelationType:

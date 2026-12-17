@@ -97,6 +97,15 @@ uv run legiaudit crawl-status --data-dir /workspace/auditoria-data
 
 A short smoke test is `uv run legiaudit collect-full --data-dir /tmp/legiaudit-smoke --limit 5`.
 
+After a parser fix, rebuild the normalised files from the stored raw responses and re-check the contracts. Neither command contacts DRE:
+
+```bash
+uv run legiaudit renormalize --data-dir /workspace/auditoria-data
+uv run legiaudit check-contracts --data-dir /workspace/auditoria-data
+```
+
+`check-contracts` without `--data-dir` still checks the committed sample. See [docs/data-sources.md](docs/data-sources.md) for the canonical-id collision rule.
+
 ## Layout
 
 ```
