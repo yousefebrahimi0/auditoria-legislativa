@@ -60,9 +60,14 @@ Only findings with status `published` count toward headline numbers.
 | Named regime or estatutos | `Lei do Orçamento do Estado`, `Lei Geral do Trabalho`, `Regime Geral …`, `regime jurídico …`, `dos Estatutos`, or `do Regulamento referido`. | Checked against one corpus title when the title is unique. A yearly budget law is not unique, so no finding. |
 | Amending formula | `passa a ter a seguinte redação`, `é aditado`, `são revogados`, in the same sentence as the citation. | Separate class `amending_formula`, not an operative reference. |
 | Glued n.º | A later n.º is printed in the previous n.º's text (`pretensão.2 - O interessado`). The frozen release did not split it. | The number is present. Not a missing-n.º finding. |
-| EU treaty or foreign regulation | `TFUE`, `EMIR`, `REACH`, a `Convenção`. | Still emitted against the citing act. False alarm in the Phase 4a.2 sample. |
-| Inserted article heading | `Artigo 447.º-A` at the start of text being inserted. | Still emitted. The heading is not a citation. |
-| Sigla or code before the articles | `São aditados ao EBF os artigos …`, `É aditado ao Código …`. | Still emitted when the name is not immediately after the citation. |
+| EU treaty or foreign regulation | `TFUE`, `EMIR`, `REACH`, a `Convenção`, a `Diretiva`, `Regulamento (UE/CE)`. | Outside instrument. No finding against the citing act. |
+| Inserted article heading | `Artigo N.º` at the start of text being inserted, or text after `com a seguinte redação` / `redacção seguinte`, or a republication annex. | Not checked against the citing act. |
+| Sigla or code before the articles | `São aditados ao EBF os artigos …`, `É aditado ao Código …`, a code or regime named anywhere in the sentence. | Outside instrument. Checked only when the corpus has one act. |
+| Anaphora to another act | `daquela lei`, `daquela lei orgânica`. | Still resolved to the citing act in one row of the later sample. |
+| Bare regulamento | `do regulamento` with no further name. | Kept as this diploma. One false alarm (an EU transport regulation). |
+| Repealing clause with ainda | `São ainda revogados`. The cue looks for `são revogados` and misses `ainda`. | Still emitted. |
+| Suffix series that starts later | The first stored suffix is `C`, `E` or `F`. The fault reports a skip of `A`. | False editorial alarm. |
+| Glued alínea mark | `b De decisões` with no parenthesis. | Read as a missing `b)`. |
 | Subalínea under a) | `a)` followed by `i)` as a subalínea, with no `b)` yet. | One false `alinea-skip:b` in the Phase 4a.2 numbering sample. |
 | Two revoked endpoints | A body stores only two revoked articles far apart. The integers between them are not an internal gap of a live sequence. | Still emitted as `tagging_parser_gap`; false alarm in the precision sample |
 

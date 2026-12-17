@@ -3,7 +3,7 @@
   "release_id": "2026-12-17",
   "release_sha256": "b6d82b4cf31ad4b3a1343c0a051f90df98b0a867fc89cd8b814cdb2bb6644bbe",
   "subset": "all",
-  "findings_sha256": "7a44df9f8974d3a245d70846b363687d46b699d57720000977e0dd319f7cd30c",
-  "findings": 9630,
+  "findings_sha256": "7819d7bdd897c33adf3285b70a0a7429a8a77f5c7af55a5348e26b5fa6cd4564",
+  "findings": 5221,
   "lean_proven": 19
 }

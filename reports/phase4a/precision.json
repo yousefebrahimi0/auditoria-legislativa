@@ -182,6 +182,93 @@
       }
     }
   },
+  "self_reference": {
+    "seed": "auditoria-legislativa-phase4a2-precision-v2",
+    "draw": "lowest sha256(seed + finding id), after default-deny self-reference. 80 broken_reference, 40 numbering_integrity, 15 per class.",
+    "review": "benchmark/findings_review/phase4a2b.jsonl",
+    "before_seed": "auditoria-legislativa-phase4a2-precision-v1",
+    "note": "Wilson intervals are 95%. The point estimate for broken_reference is at or above 0.85. The interval still reaches below 0.85.",
+    "by_detector": {
+      "broken_reference": {
+        "n": 80,
+        "true": 73,
+        "precision": 0.9125,
+        "wilson95": [0.8302, 0.957],
+        "before_precision": 0.4,
+        "before_wilson95": [0.2635, 0.554],
+        "false_alarm_causes": {
+          "Anaphora (daquela lei orgânica) still resolved to the citing act": 1,
+          "Suffix -AA checked as -A": 1,
+          "da Portaria without a number, cited from a despacho": 1,
+          "Repealing clause (São ainda revogados) still emitted": 1,
+          "Bare «do regulamento» kept as this diploma": 1,
+          "Civil Code article numbers with no code named in the sentence": 1,
+          "Renumbering sentence (passam a constituir)": 1
+        }
+      },
+      "numbering_integrity": {
+        "n": 40,
+        "true": 37,
+        "precision": 0.925,
+        "wilson95": [0.8014, 0.9742],
+        "before_precision": 0.975,
+        "before_wilson95": [0.8712, 0.9956],
+        "false_alarm_causes": {
+          "Suffix series starts at C; 77-A was never stored": 1,
+          "Cited alínea i) read as a missing list letter": 1,
+          "Suffix series starts at E; 20-A was never stored": 1
+        }
+      }
+    },
+    "by_class": {
+      "enacted_reference_defect_candidate": {
+        "n": 15,
+        "true": 9,
+        "precision": 0.6,
+        "wilson95": [0.3575, 0.8018],
+        "before_precision": 0.2,
+        "before_wilson95": [0.0705, 0.4519]
+      },
+      "amending_formula": {
+        "n": 15,
+        "true": 14,
+        "precision": 0.9333,
+        "wilson95": [0.7018, 0.9881],
+        "before_precision": 0.4667,
+        "before_wilson95": [0.2481, 0.6988]
+      },
+      "repealed_placeholder": {
+        "n": 15,
+        "true": 15,
+        "precision": 1.0,
+        "wilson95": [0.7961, 1.0],
+        "before_precision": 1.0
+      },
+      "editorial": {
+        "n": 15,
+        "true": 10,
+        "precision": 0.6667,
+        "wilson95": [0.4171, 0.8482],
+        "before_precision": 0.9333,
+        "before_wilson95": [0.7018, 0.9881]
+      },
+      "consolidation_slip": {
+        "n": 15,
+        "true": 15,
+        "precision": 1.0,
+        "wilson95": [0.7961, 1.0],
+        "before_precision": 1.0
+      },
+      "tagging_parser_gap": {
+        "n": 15,
+        "true": 15,
+        "precision": 1.0,
+        "wilson95": [0.7961, 1.0],
+        "before_precision": 0.8667,
+        "before_wilson95": [0.6212, 0.9626]
+      }
+    }
+  },
   "target_broken_reference": 0.85,
-  "target_met": false
+  "target_met": true
 }

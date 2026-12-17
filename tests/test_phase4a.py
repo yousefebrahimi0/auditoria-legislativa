@@ -137,15 +137,15 @@ def test_letter_list_range_and_suffixed_end_and_repealed_number():
 def test_detectors_skip_false_alarms_and_keep_real_gaps():
     citing, _other = _pair()
     index = CorpusIndex.from_acts([citing])
-    citing.articles[2].text = "É revogado o artigo 99.º."
-    citing.articles[3].text = "Aplica-se o artigo 99.º e o artigo 2.º."
+    citing.articles[2].text = "É revogado o artigo 8.º."
+    citing.articles[3].text = "Aplica-se o artigo 8.º e o artigo 2.º."
     citing.articles[2].numbers_split = False
     citing.articles[3].numbers_split = False
     refs = extract_references(citing, index)
     payload = citing.model_dump(mode="json")
     found = broken_reference_findings(payload, refs, [], "abc")
     quotes = [item.quote for item in found]
-    assert any("artigo 99" in quote for quote in quotes)
+    assert any("artigo 8" in quote for quote in quotes)
     assert not any(item.evidence.source_text.startswith("É revogado") for item in found)
     assert any(item.reference_status.value == "repealed" and "artigo 2" in item.quote for item in found)
     assert all(item.status.value == "candidate" for item in found)
@@ -289,6 +289,71 @@ def test_other_statute_and_amending_formula_are_not_operative_defects():
     listed["end"] = listed["start"] + len(listed["raw"])
     act["articles"][0]["text"] = sentence
     assert broken_reference_findings(act, [listed], [], "abc") == []
+
+
+def test_negative_self_reference_set_emits_no_finding():
+    """Development set from the Phase 4a reviews. Not a score gate."""
+    path = repo_root() / "benchmark" / "heldout" / "negative-selfref.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(rows) >= 15
+    citing, _other = _pair()
+    index = CorpusIndex.from_acts([citing])
+    for row in rows:
+        citing.articles[0].text = row["text"]
+        citing.articles[0].numbers_split = False
+        citing.articles[0].numbers = []
+        refs = extract_references(citing, index)
+        found = broken_reference_findings(citing.model_dump(mode="json"), refs, [], "abc", {}, index)
+        assert found == [], row["id"]
+
+
+def test_explicit_self_reference_is_still_checked():
+    citing, _other = _pair()
+    index = CorpusIndex.from_acts([citing])
+    citing.articles[0].text = "Aplica-se o artigo 99.º do presente decreto-lei e o artigo 98.º deste diploma."
+    refs = extract_references(citing, index)
+    found = broken_reference_findings(citing.model_dump(mode="json"), refs, [], "abc", {}, index)
+    quotes = " ".join(item.quote for item in found)
+    assert "99" in quotes
+    assert "98" in quotes
+
+
+def test_consolidation_gap_is_not_an_enacted_candidate():
+    text = "O apoio depende do artigo 5.º."
+    ref = {
+        "note": None,
+        "source_repealed": False,
+        "status": "missing",
+        "raw": "artigo 5.º",
+        "start": text.index("artigo"),
+        "end": text.index("artigo") + len("artigo 5.º"),
+        "source_eId": "a1",
+        "structure": {"target_act": "this", "numbering_body": None, "selectors": [{"article": "5"}]},
+    }
+    act = {
+        "canonical_id": "eli/dec-lei/127/2012/p",
+        "source_url": "https://example.test/act",
+        "articles": [
+            {"eId": "a1", "body_id": "dec", "number": "3", "suffix": None, "state": "in_force", "text": text}
+        ],
+        "numbering_bodies": [{"id": "dec", "title": "Decreto"}],
+    }
+    relations = [
+        {
+            "id": "r1",
+            "type": "amends",
+            "target_canonical_id": act["canonical_id"],
+            "affected_label": "Artigo 5.º",
+        }
+    ]
+    found = broken_reference_findings(act, [ref], relations, "abc")
+    assert len(found) == 1
+    assert found[0].taxonomy_class.value == "consolidation_slip"
+
+    ranged = dict(relations[0])
+    ranged["affected_label"] = "artigos 4.º a 8.º"
+    ranged_found = broken_reference_findings(act, [ref], [ranged], "abc")
+    assert ranged_found[0].taxonomy_class.value == "consolidation_slip"
 
 
 def _by_raw(refs, raw):

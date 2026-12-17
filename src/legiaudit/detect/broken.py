@@ -11,7 +11,7 @@ import re
 
 from legiaudit.citations.abbreviations import AbbreviationIndex
 from legiaudit.detect.common import DISCLAIMER, FALSE_ALARM_NOTES, dedupe_findings, evidence, finding_id
-from legiaudit.detect.foreign import SKIP, amending_sentence, foreign_act
+from legiaudit.detect.foreign import SKIP, amending_sentence, explicit_self_citation, foreign_act
 from legiaudit.detect.numbering_rules import looks_revoked
 from legiaudit.detect.provisions import numbers_present
 from legiaudit.model.types import AuditFinding, FindingStatus, ReferenceStatus, TaxonomyClass
@@ -59,20 +59,33 @@ def broken_reference_findings(
             continue
         selectors = list(structure.get("selectors") or [])
         target_id = _target_id(act, structure)
+        unit = _unit_text(act, ref)
+        start = _field(ref, "start")
+        end = _field(ref, "end")
         decided = foreign_act(
             citing_id=str(act.get("canonical_id") or ""),
             target=target_id,
             span=_raw(ref),
-            prefix=_prefix_text(act, ref),
-            following=_following_text(act, ref),
+            prefix=unit[max(0, int(start or 0) - 400) : int(start or 0)] if start is not None else "",
+            following=unit[int(end) : int(end) + 500] if end is not None else "",
             index=index,
             abbreviations=abbreviations,
             catalogue=catalogue,
+            unit=unit,
+            start=None if start is None else int(start),
+            end=None if end is None else int(end),
+            body_title=_body_title(act, ref),
         )
         if decided == SKIP:
             continue
         if decided:
             target_id = decided
+        elif target_id in {"", "this", str(act.get("canonical_id") or "")} and not explicit_self_citation(
+            _raw(ref), unit[int(end) : int(end) + 220] if end is not None else ""
+        ) and _beyond_act(act, selectors):
+            # The cited number sits past every article this act stores, and the
+            # sentence did not say the citation is of this diploma.
+            continue
         by_key = _index_articles(_articles_of(act, target_id, catalogue))
         if status == "missing":
             found.extend(
@@ -457,15 +470,53 @@ def _relations_for(act, relations, relation_index, target_id: str) -> list[dict]
 
 
 def _relation_names(relations: list[dict], number: str) -> bool:
+    """True when an amendment relation names this article, including inside a range.
+
+    A missing article that those relations still name is a DRE consolidation gap
+    (``consolidation_slip``), not an enacted-reference candidate.
+    """
     if not number.isdigit():
         return False
     pattern = re.compile(rf"(?<!\d){number}(?!\d)")
+    wanted = int(number)
     for row in relations:
         if str(row.get("type") or "") not in {"amends", "rectifies", "amendment_note", "republishes"}:
             continue
-        if pattern.search(str(row.get("affected_label") or "")):
+        label = str(row.get("affected_label") or "")
+        if pattern.search(label):
             return True
+        for start, end in re.findall(r"(\d+)\s*(?:\.º)?\s*(?:a|–|—|-)\s*(\d+)", label):
+            if int(start) <= wanted <= int(end):
+                return True
     return False
+
+
+def _beyond_act(act, selectors) -> bool:
+    """True when every cited article number is well past this act's last article."""
+    stored = [
+        int(article["number"])
+        for article in act.get("articles") or []
+        if str(article.get("number") or "").isdigit()
+    ]
+    cited = [int(item["article"]) for item in selectors if str(item.get("article") or "").isdigit()]
+    if not stored or not cited:
+        return False
+    return min(cited) > max(stored) + 10
+
+
+def _body_title(act, ref) -> str:
+    eid = str(_field(ref, "source_eId") or "")
+    body_id = None
+    for article in act.get("articles") or []:
+        if article.get("eId") == eid or any(item.get("eId") == eid for item in article.get("numbers") or []):
+            body_id = article.get("body_id")
+            break
+    if not body_id:
+        return ""
+    for body in act.get("numbering_bodies") or []:
+        if str(body.get("id") or "") == str(body_id):
+            return str(body.get("title") or "")
+    return ""
 
 
 def _citing_repealed(act, ref) -> bool:
