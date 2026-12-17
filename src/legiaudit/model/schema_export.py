@@ -5,13 +5,14 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from legiaudit.model.types import Act, CorpusManifestRow, Finding, Relation
+from legiaudit.model.types import Act, AuditFinding, CorpusManifestRow, Finding, Relation
 from legiaudit.paths import repo_root
 
 SCHEMAS: dict[str, type] = {
     "act.schema.json": Act,
     "relation.schema.json": Relation,
     "finding.schema.json": Finding,
+    "audit-finding.schema.json": AuditFinding,
     "manifest-row.schema.json": CorpusManifestRow,
 }
 

@@ -16,6 +16,8 @@ from legiaudit.collect.prototype import CORPUS_TAG, collect_prototype, load_prot
 from legiaudit.collect.renormalize import renormalize
 from legiaudit.collect.sample import collect_citation_sample
 from legiaudit.contracts.check import evaluate_stored_acts
+from legiaudit.detect.lean_emit import proof_keys, render_shard, scan_bodies, select_bodies
+from legiaudit.detect.run import detect_with_index
 from legiaudit.lean_gen import write_lean_shard
 from legiaudit.model.schema_export import SCHEMAS, export_schemas, load_schema
 from legiaudit.model.types import Act, Relation
@@ -125,6 +127,24 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Include frozen-benchmark scores in the summary",
     )
+    detect = sub.add_parser(
+        "detect",
+        help="Write candidate findings for broken references and numbering (no network)",
+    )
+    detect.add_argument("release_dir", type=Path)
+    detect.add_argument("--data-dir", type=Path, required=True, help="Full findings go here, outside git")
+    detect.add_argument("--subset", choices=("all", "ci"), default="all")
+    detect.add_argument(
+        "--reports-dir",
+        type=Path,
+        default=None,
+        help="Compact report (counts, examples, manifest). Omit to skip",
+    )
+    detect.add_argument(
+        "--emit-lean",
+        action="store_true",
+        help="Regenerate the small numbering Lean shard from this release and mark those faults proved",
+    )
     verify = sub.add_parser(
         "verify-release",
         help="Check a frozen corpus release directory against its RELEASE.json",
@@ -182,6 +202,8 @@ def main(argv: list[str] | None = None) -> int:
         return _renormalize(args)
     if args.command == "parse-corpus":
         return _parse_corpus(args)
+    if args.command == "detect":
+        return _detect(args)
     if args.command == "verify-release":
         return _verify_release(args.release_dir)
     parser.error(args.command)
@@ -263,6 +285,92 @@ def _parse_corpus(args: argparse.Namespace) -> int:
     }
     print(json.dumps(brief, indent=2, ensure_ascii=False))
     return 1 if result.errors else 0
+
+
+def _committed_numbering_proofs() -> set[str]:
+    """Faults the committed Lean shard already proves. Used when --emit-lean is off."""
+    path = Path(__file__).resolve().parents[2] / "lean" / "numbering-bodies.json"
+    if not path.is_file():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return proof_keys(data.get("bodies") or [])
+
+
+def _detect(args: argparse.Namespace) -> int:
+    proved: set[str] = set() if args.emit_lean else _committed_numbering_proofs()
+    release_sha = None
+    if args.emit_lean:
+        from legiaudit.release import verify_release as _verify
+
+        check = _verify(args.release_dir)
+        if check.errors:
+            for error in check.errors:
+                print(error, file=sys.stderr)
+            return 1
+        sums = (args.release_dir / "SHA256SUMS").read_bytes()
+        release_sha = sha256_bytes(sums)
+        chosen = select_bodies(scan_bodies(args.release_dir))
+        shard = repo_lean_numbering()
+        shard.write_text(render_shard(chosen, release_sha), encoding="utf-8")
+        release_hash = shard.parent.parent / "ReleaseHash.lean"
+        release_hash.write_text(
+            "namespace AuditoriaLegislativa.ReleaseHash\n\n"
+            "/-- sha256 of corpus/releases/2026-12-17/SHA256SUMS. -/\n"
+            f"def frozenReleaseSha256 : String := \"{release_sha}\"\n\n"
+            "end AuditoriaLegislativa.ReleaseHash\n",
+            encoding="utf-8",
+        )
+        (args.data_dir).mkdir(parents=True, exist_ok=True)
+        (args.data_dir / "lean-bodies.json").write_text(
+            json.dumps(chosen, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        proved = proof_keys(chosen)
+        print(json.dumps({"lean_bodies": len(chosen), "lean_faults": len(proved), "release_sha256": release_sha}))
+    try:
+        summary = detect_with_index(args.release_dir, args.data_dir, subset=args.subset, proved=proved)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    public = {key: value for key, value in summary.items() if key != "lean_bodies"}
+    if args.reports_dir is not None:
+        args.reports_dir.mkdir(parents=True, exist_ok=True)
+        (args.reports_dir / "summary.json").write_text(
+            json.dumps(public, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        manifest = {
+            "disclaimer": public["disclaimer"],
+            "release_id": public["release_id"],
+            "release_sha256": public["release_sha256"],
+            "subset": public["subset"],
+            "findings_sha256": public["findings_sha256"],
+            "findings": public["findings"],
+            "lean_proven": public["lean_proven"],
+        }
+        (args.reports_dir / "manifest.json").write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+    brief = {
+        key: public.get(key)
+        for key in (
+            "release_id",
+            "subset",
+            "acts",
+            "findings",
+            "by_detector",
+            "by_status",
+            "lean_proven",
+            "error_count",
+        )
+    }
+    print(json.dumps(brief, indent=2, ensure_ascii=False))
+    return 1 if public["error_count"] else 0
+
+
+def repo_lean_numbering() -> Path:
+    return Path(__file__).resolve().parents[2] / "lean" / "AuditoriaLegislativa" / "Acts" / "Numbering.lean"
 
 
 def _verify_release(release_dir: Path) -> int:

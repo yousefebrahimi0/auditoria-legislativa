@@ -1,0 +1,10 @@
+{
+  "cases": 96,
+  "matched": 93,
+  "precision": 0.9789,
+  "recall": 0.9688,
+  "structure": 0.3871,
+  "status": 0.4194,
+  "parser": "phase3",
+  "note": "Same file scored with the Phase 3 parser. Not a gate."
+}

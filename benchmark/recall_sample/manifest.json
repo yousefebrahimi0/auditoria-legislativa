@@ -1,0 +1,7 @@
+{
+  "seed": "auditoria-legislativa-phase4a-recall-v2",
+  "articles": 300,
+  "citations": 327,
+  "method": "300 articles, the lowest sha256 of the seed, a newline, the canonical id, a newline and the article eId. Spans were marked by a reader pattern over the article text. That pattern is not the citation parser, and the parser was not called. Each span was labelled from its own words: a relative phrase from the phrase, a named code or act from the release titles and act numbers, and an internal article from the article numbers stored on the act. A target that exists keeps status resolved even when the citing unit is repealed. A quoted amending formula is historical. The labels were not edited after scoring.",
+  "disclaimer": "Candidate labels, AI-generated, not lawyer-reviewed."
+}

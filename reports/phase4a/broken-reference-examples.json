@@ -1,0 +1,466 @@
+{
+  "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed.",
+  "note": "Five distinct findings for each of the ten most common broken-reference targets. Counts are distinct ids.",
+  "groups": [
+    {
+      "group_key": "eli/dec-lei/127/2012/p|art:5|suf:",
+      "count": 55,
+      "examples": [
+        {
+          "id": "090e4cd6b5137c597a54",
+          "citing_act": "eli/dec-lei/10/2023/p",
+          "quote": "artigo 5.º do Decreto-Lei n.º 127/2012, de 21 de junho",
+          "window": "mente, até ao décimo dia útil, à validação dos fundos disponíveis, previstos no artigo 5.º do Decreto-Lei n.º 127/2012, de 21 de junho, na sua redação atual, reportados pelas",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-207177851"
+        },
+        {
+          "id": "9830e78038f6040c1391",
+          "citing_act": "eli/dec-lei/10/2023/p",
+          "quote": "alíneas a) e b) do n.º 1 do artigo 5.º do Decreto-Lei n.º 127/2012, de 21 de junho",
+          "window": "do artigo 3.º da Lei n.º 8/2012, de 21 de fevereiro, na sua redação atual, e as alíneas a) e b) do n.º 1 do artigo 5.º do Decreto-Lei n.º 127/2012, de 21 de junho, na sua redação atual, são objeto de fi",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-207177851"
+        },
+        {
+          "id": "bac136ed96150d518cad",
+          "citing_act": "eli/dec-lei/10/2023/p",
+          "quote": "alínea d) do n.º 1 do artigo 5.º do Decreto-Lei n.º 127/2012, de 21 de junho",
+          "window": "do artigo 3.º da Lei n.º 8/2012, de 21 de fevereiro, na sua redação atual, e da alínea d) do n.º 1 do artigo 5.º do Decreto-Lei n.º 127/2012, de 21 de junho, na sua redação atual, é corrigida do d",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-207177851"
+        },
+        {
+          "id": "cee29b23529ae9d5997f",
+          "citing_act": "eli/dec-lei/10/2023/p",
+          "quote": "alíneas a) e b) do n.º 1 do artigo 5.º do Decreto-Lei n.º 127/2012, de 21 de junho",
+          "window": "do artigo 3.º da Lei n.º 8/2012, de 21 de fevereiro, na sua redação atual, e as alíneas a) e b) do n.º 1 do artigo 5.º do Decreto-Lei n.º 127/2012, de 21 de junho, na sua redação atual.",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-207177851"
+        },
+        {
+          "id": "99e01793ebfd9c545229",
+          "citing_act": "eli/dec-lei/10/2023/p",
+          "quote": "alínea f) do n.º 1 do artigo 5.º do Decreto-Lei n.º 127/2012, de 21 de junho",
+          "window": "do artigo 3.º da Lei n.º 8/2012, de 21 de fevereiro, na sua redação atual, e na alínea f) do n.º 1 do artigo 5.º do Decreto-Lei n.º 127/2012, de 21 de junho, na sua redação atual, deduzido do valo",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-207177851"
+        }
+      ]
+    },
+    {
+      "group_key": "eli/lei/12-a/2008/p|eid:anx_2__art_6",
+      "count": 41,
+      "examples": [
+        {
+          "id": "cd705bea0768040e61ea",
+          "citing_act": "eli/dec-lei/209/2009/p",
+          "quote": "n.º 2 do artigo 6.º da Lei n.º 12-A/2008, de 27 de Fevereiro",
+          "window": "No caso previsto no n.º 2 do artigo 6.º da Lei n.º 12-A/2008, de 27 de Fevereiro, o recrutamento nas condições aí previs",
+          "taxonomy_class": "repealed_placeholder",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2009-75415953"
+        },
+        {
+          "id": "b77dca996b8e4d44d3b0",
+          "citing_act": "eli/dec-lei/209/2009/p",
+          "quote": "n.º 2 do artigo 6.º da Lei n.º 12-A/2008, de 27 de Fevereiro",
+          "window": "Deliberado pelo órgão executivo respectivo, nos termos do n.º 2 do artigo 6.º da Lei n.º 12-A/2008, de 27 de Fevereiro, e para efeitos da alínea a) do n.º 2 d",
+          "taxonomy_class": "repealed_placeholder",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2009-75415953"
+        },
+        {
+          "id": "73acf3f7dda296a6321c",
+          "citing_act": "eli/dec-lei/209/2009/p",
+          "quote": "artigo 6.º da Lei n.º 12-A/2008, de 27 de Fevereiro",
+          "window": "sal referido no número anterior observa as injunções decorrentes do disposto no artigo 6.º da Lei n.º 12-A/2008, de 27 de Fevereiro, e do artigo 4.º do presente decreto-le",
+          "taxonomy_class": "repealed_placeholder",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2009-75415953"
+        },
+        {
+          "id": "b358337e08a1130fc736",
+          "citing_act": "eli/dec-lei/72-a/2010/p",
+          "quote": "n.os 6 e 7 do artigo 6.º da Lei n.º 12-A/2008, de 27 de Fevereiro",
+          "window": " tempo determinado ou determinável, encontra-se sujeita ao parecer previsto nos n.os 6 e 7 do artigo 6.º da Lei n.º 12-A/2008, de 27 de Fevereiro.",
+          "taxonomy_class": "repealed_placeholder",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2010-34538475"
+        },
+        {
+          "id": "7e4ecab1e9471059c2b1",
+          "citing_act": "eli/lei/12-a/2010/p",
+          "quote": "n.os 1 a 5 do artigo 6.º da Lei n.º 12-A/2008, de 27 de Fevereiro",
+          "window": "sibilidade de ocupação dos postos de trabalho em causa nos termos previstos nos n.os 1 a 5 do artigo 6.º da Lei n.º 12-A/2008, de 27 de Fevereiro, ou por recurso a pessoal colocado em s",
+          "taxonomy_class": "repealed_placeholder",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2010-34467275"
+        }
+      ]
+    },
+    {
+      "group_key": "eli/dec-lei/555/1999/p|eid:anx_2__art_14|n.º 2",
+      "count": 41,
+      "examples": [
+        {
+          "id": "fad628e91f3bc8725b07",
+          "citing_act": "eli/dec-lei/555/1999/p",
+          "quote": "n.º 2 do artigo 14.º",
+          "window": "ias no caso das demais operações urbanísticas, caso seja formulado ao abrigo do n.º 2 do artigo 14.º, contados a partir do termo do prazo do",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1999-34567875"
+        },
+        {
+          "id": "35e013e0deba39edb23b",
+          "citing_act": "eli/dec-lei/555/1999/p",
+          "quote": "n.º 2 do artigo 14.º",
+          "window": "ias no caso das demais operações urbanísticas, caso seja formulado ao abrigo do n.º 2 do artigo 14.º, contados a partir do termo do prazo do",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1999-34567875"
+        },
+        {
+          "id": "8cab947634c5e009b161",
+          "citing_act": "eli/dec-lei/555/1999/p",
+          "quote": "n.º 2 do artigo 14.º",
+          "window": "anísticas sujeitas a comunicação prévia.2 - Quando seja proferida nos termos do n.º 2 do artigo 14.º e contenha todos os elementos referidos",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1999-34567875"
+        },
+        {
+          "id": "3ee5a0d9990ab4574d88",
+          "citing_act": "eli/dec-lei/555/1999/p",
+          "quote": "n.º 2 do artigo 14.º",
+          "window": "anísticas sujeitas a comunicação prévia.2 - Quando seja proferida nos termos do n.º 2 do artigo 14.º e contenha todos os elementos referidos",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1999-34567875"
+        },
+        {
+          "id": "af8ac77980710f889681",
+          "citing_act": "eli/dec-lei/555/1999/p",
+          "quote": "n.º 2 do artigo 14.º",
+          "window": "anísticas sujeitas a comunicação prévia.2 - Quando seja proferida nos termos do n.º 2 do artigo 14.º e contenha todos os elementos referidos",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1999-34567875"
+        }
+      ]
+    },
+    {
+      "group_key": "eli/dec-lei/20-a/2023/p|art:20|suf:",
+      "count": 40,
+      "examples": [
+        {
+          "id": "e1638d270368c2dd6f5a",
+          "citing_act": "eli/dec-lei/165/2026/p",
+          "quote": "artigos 12.º, 14.º, 20.º, 21.º e 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "Os artigos 12.º, 14.º, 20.º, 21.º e 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março, passam a ter a seguinte redação: «Arti",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2026-1157853675"
+        },
+        {
+          "id": "867cc34930b6cd2ee8db",
+          "citing_act": "eli/port/103-a/2023/p",
+          "quote": "n.º 5 do artigo 20.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "Sem prejuízo do estabelecido no n.º 5 do artigo 20.º do Decreto-Lei n.º 20-A/2023, de 22 de março, bem como de outras despesas definidas ",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2023-215139683"
+        },
+        {
+          "id": "50a64440bfb8f24e47f3",
+          "citing_act": "eli/port/103-a/2023/p",
+          "quote": "n.º 5 do artigo 20.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "Além do estabelecido no n.º 5 do artigo 20.º do Decreto-Lei n.º 20-A/2023, de 22 de março, bem como de outras despesas definidas ",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2023-215139683"
+        },
+        {
+          "id": "c81c33792e4c3f3f569a",
+          "citing_act": "eli/port/125/2024/p",
+          "quote": "artigo 20.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "Para além das despesas não elegíveis previstas no artigo 20.º do Decreto-Lei n.º 20-A/2023, de 22 de março, e no artigo 9.º, não são elegíveis as ",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2024-867971273"
+        },
+        {
+          "id": "f1cfa966305c39029ef7",
+          "citing_act": "eli/port/125/2024/p",
+          "quote": "artigo 20.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "Sem prejuízo do estabelecido no artigo 20.º do Decreto-Lei n.º 20-A/2023, de 22 de março, bem como de outras despesas definidas ",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2024-867971273"
+        }
+      ]
+    },
+    {
+      "group_key": "eli/dec-lei/20-a/2023/p|art:12|suf:",
+      "count": 38,
+      "examples": [
+        {
+          "id": "83434d55c139125336f5",
+          "citing_act": "eli/dec-lei/165/2026/p",
+          "quote": "artigos 12.º, 14.º, 20.º, 21.º e 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "Os artigos 12.º, 14.º, 20.º, 21.º e 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março, passam a ter a seguinte redação: «Arti",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2026-1157853675"
+        },
+        {
+          "id": "8e4385eb6d4edcbc236d",
+          "citing_act": "eli/port/103-a/2023/p",
+          "quote": "artigo 12.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "das no âmbito de avisos para apresentação de candidaturas, conforme previsto no artigo 12.º do Decreto-Lei n.º 20-A/2023, de 22 de março.",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2023-215139683"
+        },
+        {
+          "id": "e9f39a457b6061d86fc0",
+          "citing_act": "eli/port/103-a/2023/p",
+          "quote": "artigo 12.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "Os avisos para apresentação de candidaturas podem, nos termos previstos no artigo 12.º do Decreto-Lei n.º 20-A/2023, de 22 de março, conjugar diferentes tipologias de inte",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2023-215139683"
+        },
+        {
+          "id": "e2f20471978ea59e8efc",
+          "citing_act": "eli/port/103-a/2023/p",
+          "quote": "alínea b) do n.º 8 do artigo 12.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "apresentação de candidaturas, em casos devidamente fundamentados, nos termos da alínea b) do n.º 8 do artigo 12.º do Decreto-Lei n.º 20-A/2023, de 22 de março, designadamente decorrentes de situaçõe",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2023-215139683"
+        },
+        {
+          "id": "f16def6260a38c643114",
+          "citing_act": "eli/port/103-a/2023/p",
+          "quote": "artigo 12.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "das no âmbito de avisos para apresentação de candidaturas, conforme previsto no artigo 12.º do Decreto-Lei n.º 20-A/2023, de 22 de março.",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2023-215139683"
+        }
+      ]
+    },
+    {
+      "group_key": "eli/dec-lei/20-a/2023/p|art:14|suf:",
+      "count": 31,
+      "examples": [
+        {
+          "id": "123998c6b2ad887adf26",
+          "citing_act": "eli/dec-lei/165/2026/p",
+          "quote": "artigos 12.º, 14.º, 20.º, 21.º e 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "Os artigos 12.º, 14.º, 20.º, 21.º e 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março, passam a ter a seguinte redação: «Arti",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2026-1157853675"
+        },
+        {
+          "id": "b884e367df7bef08d4a6",
+          "citing_act": "eli/dec-lei/20-a/2023/p",
+          "quote": "artigos 14.º, 15.º e 16.º",
+          "window": "artigos 14.º, 15.º e 16.º",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-224730168"
+        },
+        {
+          "id": "764d7f51f2ff804fe4d1",
+          "citing_act": "eli/dec-lei/20-a/2023/p",
+          "quote": "artigos 14.º, 15.º e 16.º",
+          "window": "artigos 14.º, 15.º e 16.º",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-224730168"
+        },
+        {
+          "id": "a75982d2d9537d98b86b",
+          "citing_act": "eli/dec-lei/20-a/2023/p",
+          "quote": "artigos 14.º, 15.º e 16.º",
+          "window": "artigos 14.º, 15.º e 16.º",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-224730168"
+        },
+        {
+          "id": "911dccbfd1cc9c8c1dd1",
+          "citing_act": "eli/dec-lei/20-a/2023/p",
+          "quote": "artigos 14.º, 15.º e 16.º",
+          "window": "s de elegibilidade, obrigações e impedimentos dos beneficiários, constantes dos artigos 14.º, 15.º e 16.º",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-224730168"
+        }
+      ]
+    },
+    {
+      "group_key": "eli/lei/62/2007/p|art:109|suf:",
+      "count": 28,
+      "examples": [
+        {
+          "id": "838253af10e07e6aa8b9",
+          "citing_act": "eli/dec-lei/10/2023/p",
+          "quote": "n.º 7 do artigo 109.º da Lei n.º 62/2007, de 10 de setembro",
+          "window": "o para efeitos do imposto municipal sobre imóveis, com dispensa da aplicação do n.º 7 do artigo 109.º da Lei n.º 62/2007, de 10 de setembro, na sua redação atual, e do n.º 1 do ar",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-207177851"
+        },
+        {
+          "id": "de2a9fc4a4807363634c",
+          "citing_act": "eli/dec-lei/10/2023/p",
+          "quote": "alínea c) do n.º 9 do artigo 109.º da Lei n.º 62/2007, de 10 de setembro",
+          "window": "s instituições do ensino superior, para despesas de investimento, nos termos da alínea c) do n.º 9 do artigo 109.º da Lei n.º 62/2007, de 10 de setembro, na sua redação atual, e de acordo com ",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-207177851"
+        },
+        {
+          "id": "5683c306b0a0750fc3de",
+          "citing_act": "eli/dec-lei/141/2015/p",
+          "quote": "alínea b) do n.º 3 do artigo 109.º da Lei n.º 62/2007, de 10 de setembro",
+          "window": " quaisquer ónus e encargos, nos termos do presente decreto-lei e do disposto na alínea b) do n.º 3 do artigo 109.º da Lei n.º 62/2007, de 10 de setembro.",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-69921280"
+        },
+        {
+          "id": "ccf27ffc881a81b8242b",
+          "citing_act": "eli/dec-lei/17/2024/p",
+          "quote": "n.º 7 do artigo 109.º da Lei n.º 62/2007, de 10 de setembro",
+          "window": "o para efeitos do imposto municipal sobre imóveis, com dispensa da aplicação do n.º 7 do artigo 109.º da Lei n.º 62/2007, de 10 de setembro, na sua redação atual, e do n.º 1 do ar",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2024-839477460"
+        },
+        {
+          "id": "98b6d7567bfbb08b6062",
+          "citing_act": "eli/dec-lei/17/2024/p",
+          "quote": "alínea c) do n.º 9 do artigo 109.º da Lei n.º 62/2007, de 10 de setembro",
+          "window": "s instituições do ensino superior, para despesas de investimento, nos termos da alínea c) do n.º 9 do artigo 109.º da Lei n.º 62/2007, de 10 de setembro, na sua redação atual, e de acordo com ",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2024-839477460"
+        }
+      ]
+    },
+    {
+      "group_key": "eli/dec-lei/18/2008/p|eid:anx_5__art_474|n.º 3",
+      "count": 27,
+      "examples": [
+        {
+          "id": "b3fce4303e240251e09d",
+          "citing_act": "eli/dec-lei/10/2024/p",
+          "quote": "alínea a) do n.º 3 do artigo 474.º do Código dos Contratos Públicos",
+          "window": "Os projetos que ultrapassem o montante previsto na alínea a) do n.º 3 do artigo 474.º do Código dos Contratos Públicos, aprovado em anexo ao Decreto-Lei n.º 1",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2024-836267768"
+        },
+        {
+          "id": "46506afd376c8fb183d8",
+          "citing_act": "eli/dec-lei/18/2008/p",
+          "quote": "alínea a) do n.º 3 do artigo 474.º",
+          "window": "tadas de obras públicas cujo valor estimado seja inferior ao limiar referido na alínea a) do n.º 3 do artigo 474.º;c) Na formação de contratos de locação ",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34455475"
+        },
+        {
+          "id": "5043008a69af66e47b93",
+          "citing_act": "eli/dec-lei/18/2008/p",
+          "quote": "alínea b) do n.º 3 do artigo 474.º",
+          "window": "e aquisição de serviços cujo valor estimado seja inferior ao limiar referido na alínea b) do n.º 3 do artigo 474.º2 - A fase de negociação das propostas p",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34455475"
+        },
+        {
+          "id": "aee4b3feec9e6732fa4c",
+          "citing_act": "eli/dec-lei/18/2008/p",
+          "quote": "alínea a) do n.º 3 do artigo 474.º",
+          "window": "ropeia, quando o valor estimado do contrato seja inferior ao limiar referido na alínea a) do n.º 3 do artigo 474.º;c) Consulta prévia, quando o valor esti",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34455475"
+        },
+        {
+          "id": "aebf5cbecb942d01db73",
+          "citing_act": "eli/dec-lei/18/2008/p",
+          "quote": "n.º 3 do artigo 474.º",
+          "window": "timado do contrato seja inferior aos limiares referidos nas alíneas b) ou c) do n.º 3 do artigo 474.º, consoante o caso;c) Consulta prévia, q",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34455475"
+        }
+      ]
+    },
+    {
+      "group_key": "eli/lei/23/2007/p|art:122|suf:",
+      "count": 26,
+      "examples": [
+        {
+          "id": "48aa917d26e88a05baca",
+          "citing_act": "eli/decregul/84/2007/p",
+          "quote": "artigo 122.º da Lei n.º 23/2007, de 4 de julho",
+          "window": "o de concessão de autorização de residência com dispensa de visto nos termos do artigo 122.º da Lei n.º 23/2007, de 4 de julho, na sua redação atual, é acompanhado do",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2007-116373592"
+        },
+        {
+          "id": "7807fba706560232a82b",
+          "citing_act": "eli/decregul/84/2007/p",
+          "quote": "alíneas b), c), d) e j) do n.º 1 do artigo 122.º da Lei n.º 23/2007, de 4 de julho",
+          "window": "ais do país de origem, salvo quando os pedidos sejam apresentados ao abrigo das alíneas b), c), d) e j) do n.º…",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2007-116373592"
+        },
+        {
+          "id": "61dad63f6c5bb62f5ba4",
+          "citing_act": "eli/decregul/84/2007/p",
+          "quote": "alínea h) do n.º 1 do artigo 122.º da Lei n.º 23/2007, de 4 de julho",
+          "window": "O pedido de autorização de residência nos termos da alínea h) do n.º 1 do artigo 122.º da Lei n.º 23/2007, de 4 de julho, na sua redação atual, é ainda acompanh",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2007-116373592"
+        },
+        {
+          "id": "cdefc5ad499ecab61559",
+          "citing_act": "eli/decregul/84/2007/p",
+          "quote": "alínea i) do n.º 1 do artigo 122.º da Lei n.º 23/2007, de 4 de julho",
+          "window": "O pedido de autorização de residência nos termos da alínea i) do n.º 1 do artigo 122.º da Lei n.º 23/2007, de 4 de julho, na sua redação atual, é ainda acompanh",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2007-116373592"
+        },
+        {
+          "id": "d82a71234549ab51b8cc",
+          "citing_act": "eli/decregul/84/2007/p",
+          "quote": "alínea j) do n.º 1 do artigo 122.º da Lei n.º 23/2007, de 4 de julho",
+          "window": "O pedido de autorização de residência nos termos da alínea j) do n.º 1 do artigo 122.º da Lei n.º 23/2007, de 4 de julho, na sua redação atual, é ainda acompanh",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2007-116373592"
+        }
+      ]
+    },
+    {
+      "group_key": "eli/dec-lei/20-a/2023/p|art:28|suf:",
+      "count": 25,
+      "examples": [
+        {
+          "id": "9babd12179c41cedc71b",
+          "citing_act": "eli/dec-lei/165/2026/p",
+          "quote": "artigos 12.º, 14.º, 20.º, 21.º e 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "Os artigos 12.º, 14.º, 20.º, 21.º e 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março, passam a ter a seguinte redação: «Arti",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2026-1157853675"
+        },
+        {
+          "id": "a8c4f73195a40df1616d",
+          "citing_act": "eli/dec-lei/20-a/2023/p",
+          "quote": "artigo 28.º",
+          "window": "uados até ao limite do montante aprovado, no respeito pelas normas previstas no artigo 28.º, depois de confirmada a execução da ope",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-224730168"
+        },
+        {
+          "id": "af3c39b7df92e81386cd",
+          "citing_act": "eli/dec-lei/20-a/2023/p",
+          "quote": "n.º 19 do artigo 28.º",
+          "window": "O disposto no artigo 8.º, no n.º 19 do artigo 28.º, no n.º 4 do artigo 29.º e nos n.os 14 ",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2023-224730168"
+        },
+        {
+          "id": "1d47878d75d9ce34f697",
+          "citing_act": "eli/port/103-a/2023/p",
+          "quote": "artigo 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "Os pagamentos a efetuar aos beneficiários observam o regime previsto no artigo 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março, e o disposto em regulamento administra",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2023-215139683"
+        },
+        {
+          "id": "a675b13a41b6500ddade",
+          "citing_act": "eli/port/103-a/2023/p",
+          "quote": "artigo 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março",
+          "window": "Os pagamentos a efetuar aos beneficiários observam o regime previsto no artigo 28.º do Decreto-Lei n.º 20-A/2023, de 22 de março, e o disposto em regulamento administra",
+          "taxonomy_class": "confirmed_enacted_defect",
+          "dre_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2023-215139683"
+        }
+      ]
+    }
+  ]
+}

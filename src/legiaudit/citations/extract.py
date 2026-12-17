@@ -12,6 +12,7 @@ import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 
+from legiaudit.citations.bodies import choose_numbering_body
 from legiaudit.model.types import (
     Act,
     CitationSelector,
@@ -144,38 +145,41 @@ def _scan_unit(act, index, source_eid, text, article, source_number) -> list[Ref
     if not text:
         return []
     raw_matches = [match for match in _CITATION.finditer(text) if not _false_positive(text, match.start(), match.end())]
+    extended = [(match.start(), _extend_title(text, match.start(), match.end(), index)) for match in raw_matches]
     chosen = []
     cursor = -1
-    for match in sorted(raw_matches, key=lambda item: (item.start(), -(item.end() - item.start()))):
-        if match.start() < cursor:
+    for start, end in sorted(extended, key=lambda item: (item[0], -(item[1] - item[0]))):
+        if start < cursor:
             continue
-        chosen.append(match)
-        cursor = match.end()
+        chosen.append((start, end))
+        cursor = end
     quoted_prefix = _amending_quote_prefix(text)
     historical = _historical_unit(text)
     refs = []
-    for match in chosen:
+    for start, end in chosen:
         structure, status, target_id, target_eid, note = _resolve(
             act,
             index,
             article,
             source_number,
-            text[match.start() : match.end()],
-            quoted=quoted_prefix(match.start(), match.end()),
+            text[start:end],
+            quoted=quoted_prefix(start, end),
             historical=historical,
+            following=text[end : end + 180],
         )
         refs.append(
             Reference(
-                id=f"{source_eid}:{match.start()}",
+                id=f"{source_eid}:{start}",
                 source_eId=source_eid,
-                raw=text[match.start() : match.end()],
-                start=match.start(),
-                end=match.end(),
+                raw=text[start:end],
+                start=start,
+                end=end,
                 status=status,
                 target_canonical_id=target_id,
                 target_eId=target_eid,
                 structure=structure,
                 note=note,
+                source_repealed=_citing_unit_repealed(article, source_number),
             )
         )
     return refs
@@ -197,9 +201,13 @@ def _false_positive(text: str, start: int, end: int) -> bool:
     return False
 
 
-def _resolve(act, index, article, source_number, span, *, quoted, historical):
+def _resolve(act, index, article, source_number, span, *, quoted, historical, following=""):
     relative = _relative_kind(span)
-    target_label, default_body, selectors = _split_target(span, index, act.canonical_id)
+    target_label, default_body, selectors = _split_target(span, index, act.canonical_id, following)
+    if target_label == "this" and relative is None:
+        continued = _continuation_act(following, index, act.canonical_id)
+        if continued is not None:
+            target_label, default_body = continued
     if relative in {"previous_number", "next_number", "previous_numbers"}:
         selectors = _alinea_selectors(span)
     elif relative == "this_act":
@@ -214,7 +222,15 @@ def _resolve(act, index, article, source_number, span, *, quoted, historical):
         selectors, default_body, target_label = _neighbour_article(act, index, article, relative)
 
     status, body, target_eid = _status_for(
-        act, index, article, source_number, target_label, default_body, selectors, relative
+        act,
+        index,
+        article,
+        source_number,
+        target_label,
+        default_body,
+        selectors,
+        relative,
+        following=following,
     )
     note = None
     if quoted and not str(target_label).startswith("eu:"):
@@ -258,7 +274,7 @@ def _relative_kind(span: str) -> str | None:
     return None
 
 
-def _split_target(span: str, index: CorpusIndex, citing_id: str):
+def _split_target(span: str, index: CorpusIndex, citing_id: str, following: str = ""):
     eu = _EU_DIR.search(span) or _EU_REG.search(span)
     act_match = _ACT_ONE.search(span)
     code = _CODE_ONE.search(span)
@@ -279,7 +295,10 @@ def _split_target(span: str, index: CorpusIndex, citing_id: str):
         label, body = _act_label(act_match.group("word"), act_match.group("num"), index, citing_id)
         return label, body, selectors
     if code and target is code:
-        label, body = _code_label(code.group(0), index, citing_id)
+        # The span may continue past the short title pattern (``Código de Processo
+        # nos Tribunais Administrativos``). Resolve the whole tail.
+        name = span[code.start() :].strip(" ,.;:")
+        label, body = _code_label(name, index, citing_id, following)
         return label, body, selectors
     return "this", None, selectors
 
@@ -324,10 +343,18 @@ def _selectors_from(fragment: str) -> list[CitationSelector]:
     letter_range = re.search(r"([a-z])\)\s+a\s+([a-z])\)", fragment, re.IGNORECASE)
     if not article_tokens and not numbers and not letters:
         return []
-    if article_range and len(article_tokens) == 2:
-        start_n, start_s = _article_token(article_tokens[0])
-        end_n, _end_s = _article_token(article_tokens[1])
-        base = [CitationSelector(article=start_n, suffix=start_s, article_end=end_n)]
+    if article_range:
+        # ``18.º a 25.º, 36.º e 37.º`` is the range plus the articles named after it.
+        start_n, start_s = _article_token(article_range.group(1))
+        end_n, end_s = _article_token(article_range.group(2))
+        base = [CitationSelector(article=start_n, suffix=start_s, article_end=_end_label(end_n, end_s))]
+        consumed = {article_range.group(1), article_range.group(2)}
+        for token in article_tokens:
+            if token in consumed:
+                consumed.remove(token)
+                continue
+            number, suffix = _article_token(token)
+            base.append(CitationSelector(article=number, suffix=suffix))
     else:
         base = []
         for token in article_tokens:
@@ -336,7 +363,17 @@ def _selectors_from(fragment: str) -> list[CitationSelector]:
     if not base:
         base = [_empty()]
     base = _attach_numbers(base, numbers, number_range)
+    groups = _letter_groups(fragment)
+    if groups:
+        return _attach_letter_groups(base, groups)
     return _attach_letters(base, letters, letter_range)
+
+
+def _end_label(number: str, suffix: str | None) -> str:
+    """Range end. A suffixed article is stored as ``33-A``, which is what ``33.º-A`` means."""
+    if suffix:
+        return f"{number}-{suffix}"
+    return number
 
 
 def _article_token(token: str) -> tuple[str, str | None]:
@@ -365,19 +402,32 @@ def _attach_numbers(selectors, numbers, number_range):
 
 
 def _attach_letters(selectors, letters, letter_range):
+    """Attach alíneas. ``a) a d), h) e i)`` keeps the range and the extra letters.
+
+    ``letter_range`` is retained so callers that already computed it stay valid.
+    The groups are read from the letters and from a range marker when the letters
+    alone would drop the tail of a mixed list.
+    """
+    del letter_range
     if not letters:
         return selectors
-    target = selectors[-1]
-    if letter_range:
-        target.alinea = letter_range.group(1).lower()
-        target.alinea_end = letter_range.group(2).lower()
+    # Re-parse is done by the caller via ``letters`` only when there is no mixed
+    # list. Mixed lists are passed through ``_letter_groups`` by replacing letters.
+    return _attach_letter_groups(selectors, [(letter.lower(), None) for letter in letters])
+
+
+def _attach_letter_groups(selectors, groups: list[tuple[str, str | None]]):
+    if not groups:
         return selectors
-    if len(letters) == 1:
-        target.alinea = letters[0].lower()
+    target = selectors[-1]
+    if len(groups) == 1:
+        letter, end = groups[0]
+        target.alinea = letter
+        target.alinea_end = end
         return selectors
     expanded = []
-    for letter in letters:
-        expanded.append(target.model_copy(update={"alinea": letter.lower(), "alinea_end": None}))
+    for letter, end in groups:
+        expanded.append(target.model_copy(update={"alinea": letter, "alinea_end": end}))
     return [*selectors[:-1], *expanded]
 
 
@@ -397,19 +447,36 @@ def _act_label(word: str, raw_number: str, index: CorpusIndex, citing_id: str):
     return _external_id(slug, token, year, tail, region), None
 
 
-def _code_label(name: str, index: CorpusIndex, citing_id: str):
+def _code_label(name: str, index: CorpusIndex, citing_id: str, following: str = ""):
     key = _title_key(name)
-    found = index.titles.get(key, [])
+    found = list(index.titles.get(key, []))
+    if not found:
+        found = _unique_title_prefix(key, index)
     if len(found) == 1:
         canonical, body = found[0]
         label = "this" if canonical == citing_id else canonical
         return label, body
     if len(found) > 1:
+        picked = _approved_by_following(found, following, index, citing_id)
+        if picked is not None:
+            canonical, body = picked
+            label = "this" if canonical == citing_id else canonical
+            return label, body
         return "ambiguous", None
     return f"named:{name.strip()}", None
 
 
-def _status_for(act, index, article, source_number, target_label, default_body, selectors, relative):
+def _status_for(
+    act,
+    index,
+    article,
+    source_number,
+    target_label,
+    default_body,
+    selectors,
+    relative,
+    following="",
+):
     if str(target_label).startswith("eu:"):
         return ReferenceStatus.eu, None, None
     if relative in {"previous_number", "next_number", "previous_numbers"}:
@@ -434,25 +501,28 @@ def _status_for(act, index, article, source_number, target_label, default_body, 
     pointed = [selector for selector in selectors if selector.article]
     if not pointed:
         return ReferenceStatus.resolved, default_body, None
-    bodies: list[str] = []
-    first_hit: _Hit | None = None
-    ambiguous = False
-    missing = False
+    grouped: list[list[_Hit]] = []
     for selector in pointed:
-        hits = index.provisions.get((canonical, selector.article, selector.suffix), [])
+        grouped.append(list(index.provisions.get((canonical, selector.article, selector.suffix), [])))
+    present = [hits for hits in grouped if hits]
+    body_sets = [{hit.body_id for hit in hits} for hits in present]
+    needs_choice = bool(body_sets) and (
+        any(len(item) > 1 for item in body_sets) or len(set.union(*body_sets)) > 1
+    )
+    if needs_choice:
+        chosen = choose_numbering_body(act, article.body_id, body_sets, following)
+        if chosen is None:
+            return ReferenceStatus.ambiguous, None, None
+        grouped = [[hit for hit in hits if hit.body_id == chosen] for hits in grouped]
+    first_hit: _Hit | None = None
+    saw_gap = False
+    for hits in grouped:
         if not hits:
-            missing = True
+            saw_gap = True
             continue
-        distinct = {hit.body_id for hit in hits}
-        if len(distinct) > 1:
-            ambiguous = True
-            continue
-        bodies.append(hits[0].body_id)
         if first_hit is None:
             first_hit = hits[0]
-    if ambiguous or len(set(bodies)) > 1:
-        return ReferenceStatus.ambiguous, None, None
-    if missing or first_hit is None:
+    if saw_gap or first_hit is None:
         if target.articles:
             return ReferenceStatus.missing, None, None
         return ReferenceStatus.unverifiable_structure, None, None
@@ -467,9 +537,12 @@ def _number_neighbour_status(article, source_number, relative) -> ReferenceStatu
     if source_number not in numbers:
         return ReferenceStatus.ambiguous
     index = numbers.index(source_number)
-    if relative == "next_number":
-        return ReferenceStatus.missing if index == len(numbers) - 1 else ReferenceStatus.resolved
-    return ReferenceStatus.missing if index == 0 else ReferenceStatus.resolved
+    at_edge = index == len(numbers) - 1 if relative == "next_number" else index == 0
+    if at_edge:
+        return ReferenceStatus.missing
+    # Status describes the target. A neighbour that exists stays resolved even
+    # when the citing article is repealed. ``source_repealed`` records that.
+    return ReferenceStatus.resolved
 
 
 def _neighbour_article(act, index, article, relative):
@@ -537,11 +610,16 @@ def _historical_unit(text: str) -> str | None:
 
 def _alinea_selectors(span: str) -> list[CitationSelector]:
     """Keep alíneas on a relative n.º ('alínea b) do número anterior')."""
-    letter_range = re.search(r"([a-z])\)\s+a\s+([a-z])\)", span, re.IGNORECASE)
-    letters = re.findall(r"([a-z])\)", span, re.IGNORECASE)
-    if not letters:
+    groups = _letter_groups(span)
+    if not groups:
         return [_empty()]
-    return _attach_letters([_empty()], letters, letter_range)
+    return _attach_letter_groups([_empty()], groups)
+
+
+def _letter_groups(fragment: str) -> list[tuple[str, str | None]]:
+    """``a) a d), h) e i)`` is the range a–d plus h and i. ``a) e b)`` is a list."""
+    found = re.findall(r"([a-z])\)(?:\s+a\s+([a-z])\))?", fragment, flags=re.IGNORECASE)
+    return [(start.lower(), end.lower() if end else None) for start, end in found]
 
 
 def _default_body(act: Act) -> str | None:
@@ -623,6 +701,144 @@ def _external_id(slug: str, token: str, year: str, tail: str | None, region: str
     if tail and tail.isdigit():
         return f"external:{slug}/{token}/{year}/{tail}/{region}"
     return f"external:{slug}/{token}/{year}/{region}"
+
+
+# Longer particles first. ``no`` would otherwise swallow the start of ``nos``.
+_TITLE_TOKEN = re.compile(
+    r"\s+(?:dos|das|nos|nas|do|da|de|no|na|em|para|ou|e|"
+    r"[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç-]*)",
+)
+
+
+def _extend_title(text: str, start: int, end: int, index: CorpusIndex) -> int:
+    """Grow a code or statute title while the extra words still match a corpus title.
+
+    ``Código de Processo`` is not a title. ``Código de Processo nos Tribunais
+    Administrativos`` is. The match stops before a word that no stored title continues.
+    """
+    code = _CODE_ONE.search(text[start:end])
+    if code is None or start + code.end() != end:
+        return end
+    abs_start = start + code.start()
+    if not _title_is_prefix(_title_key(text[abs_start:end]), index):
+        return end
+    pos = end
+    best = end
+    while True:
+        token = _TITLE_TOKEN.match(text, pos)
+        if token is None:
+            break
+        key = _title_key(text[abs_start : token.end()])
+        if not _title_is_prefix(key, index):
+            break
+        pos = token.end()
+        best = pos
+    return best
+
+
+def _title_is_prefix(key: str, index: CorpusIndex) -> bool:
+    for existing in index.titles:
+        if existing == key or existing.startswith(key + " "):
+            return True
+    return False
+
+
+def _unique_title_prefix(key: str, index: CorpusIndex) -> list[tuple[str, str | None]]:
+    found: dict[str, tuple[str, str | None]] = {}
+    for existing, pairs in index.titles.items():
+        if existing != key and not existing.startswith(key + " "):
+            continue
+        for pair in pairs:
+            found[pair[0]] = pair
+    if len(found) == 1:
+        return [next(iter(found.values()))]
+    return []
+
+
+def _approved_by_following(found, following: str, index: CorpusIndex, citing_id: str):
+    """``Código do Trabalho, aprovado pela Lei n.º 7/2009`` names which of the hits."""
+    match = re.match(
+        r"\s*,?\s*aprovad[oa]s?\s+(?:pelo|pela|pelos|pelas|em\s+anexo\s+(?:à|ao|aos|às))\s+",
+        following or "",
+        flags=re.IGNORECASE,
+    )
+    if match is None:
+        return None
+    act_match = _ACT_ONE.match(following, match.end())
+    if act_match is None or act_match.start() != match.end():
+        return None
+    label, _body = _act_label(act_match.group("word"), act_match.group("num"), index, citing_id)
+    canonical = citing_id if label == "this" else label
+    for pair in found:
+        if pair[0] == canonical:
+            return pair
+    return None
+
+
+def _after_de(following: str) -> str | None:
+    """Text after ``do`` / ``da`` when it is not ``presente``, ``anexo`` or another artigo."""
+    match = re.match(r"(?:\s+e\s+seguintes?)?\s+d[oa]s?\s+", following or "", flags=re.IGNORECASE)
+    if match is None:
+        return None
+    rest = following[match.end() :]
+    head = fold(rest[:48])
+    if head.startswith(("presente ", "anexo", "artigo", "numero", "n.", "regime ")):
+        return None
+    return rest
+
+
+_BARE_CODE = re.compile(
+    r"((?:C[oó]digo|Estatuto)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç-]*"
+    r"(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç-]*){0,4})"
+)
+
+
+def _names_another_act(following: str) -> bool:
+    """True when the next clause names an act or a code and must not fall back to the citing act."""
+    rest = _after_de(following)
+    if rest is None:
+        return False
+    act_match = _ACT_ONE.match(rest)
+    if act_match is not None and act_match.start() == 0:
+        return True
+    return _BARE_CODE.match(rest) is not None or (
+        _CODE_ONE.match(rest) is not None and _CODE_ONE.match(rest).start() == 0
+    )
+
+
+def _continuation_act(following: str, index: CorpusIndex, citing_id: str):
+    """``artigo 11.º e seguintes do Decreto-Lei n.º 64/2007`` keeps the short span.
+
+    The benchmark span often stops at the artigo. The act named immediately after
+    ``do`` / ``da`` (optionally after ``e seguintes``) is still the target.
+    ``Código Civil`` has no ``do``. A name that is not a unique corpus title stays
+    ambiguous instead of being read as an article of the citing act.
+    """
+    rest = _after_de(following)
+    if rest is None:
+        return None
+    act_match = _ACT_ONE.match(rest)
+    if act_match is not None and act_match.start() == 0:
+        return _act_label(act_match.group("word"), act_match.group("num"), index, citing_id)
+    # A following code name is not attached here. Resolving it would change the
+    # citation status. The detector refuses a finding against the citing act.
+    return None
+
+
+def _citing_unit_repealed(article, source_number) -> bool:
+    """The citing article or n.º is revoked. This does not change the target status."""
+    state = article.state.value if hasattr(article.state, "value") else str(article.state)
+    if state in {"repealed", "suspended"}:
+        return True
+    if source_number and article.numbers_split:
+        for item in article.numbers:
+            if str(item.number) == str(source_number) and _REVOKED_LINE.fullmatch((item.text or "").strip()):
+                return True
+    blob = " ".join(part for part in (getattr(article, "epigrafe", None) or "", article.text or "") if part).strip()
+    return _REVOKED_LINE.fullmatch(blob) is not None
+
+
+_REVOKED_LINE = re.compile(r"\(?\s*revogad[oa]s?\.?\s*\)?", re.IGNORECASE)
 
 
 def _act_number_keys(act: Act) -> set[str]:

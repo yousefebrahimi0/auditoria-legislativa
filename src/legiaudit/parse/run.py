@@ -338,7 +338,14 @@ def _view(act: dict, *, keep_text: bool):
         title=str(act.get("title") or ""),
         approved_title=act.get("approved_title"),
         designacao=act.get("designacao"),
-        numbering_bodies=[SimpleNamespace(id=str(body.get("id") or "")) for body in act.get("numbering_bodies") or []],
+        numbering_bodies=[
+            SimpleNamespace(
+                id=str(body.get("id") or ""),
+                kind=str(body.get("kind") or ""),
+                title=str(body.get("title") or ""),
+            )
+            for body in act.get("numbering_bodies") or []
+        ],
         articles=articles,
     )
 

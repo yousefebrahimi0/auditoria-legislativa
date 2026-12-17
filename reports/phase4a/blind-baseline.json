@@ -1,0 +1,13 @@
+{
+  "cases": 61,
+  "positives": 61,
+  "matched": 61,
+  "false_positives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "structure": 0.9016,
+  "status": 0.8033,
+  "miss_count": 12,
+  "note": "Drawn after the parser stopped changing. Seed auditoria-legislativa-phase4a-blind-v2. Fourteen from each ambiguous cause except relative_cross, of which only five ambiguous citations remain. Labels were read from the sentence. Not used to change the parser.",
+  "disclaimer": "Candidate labels, AI-generated, not lawyer-reviewed."
+}
