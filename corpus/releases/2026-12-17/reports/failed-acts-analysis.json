@@ -1,0 +1,1269 @@
+{
+ "generated": "2026-12-17 (WET)",
+ "scope": "49 URLs in reports/failed-acts.txt, all failing with \"DreError: Diploma response did not include DiplomaLegis.Id\"",
+ "method": [
+  "Re-probed the DRE diploma data action for all 49 (1 request each, 1.5 s spacing): all 49 return the same empty stub with IsPublished=false, DiplomaLegis.Id=0 and empty titles.",
+  "Web search for each exact URL (quoted and unquoted). Only 2 URLs are titled by a result that is the exact URL. Search-engine summaries that named an act without linking the exact URL were treated as unreliable and not used.",
+  "Wayback CDX for all 49: captures only for lei/2015-75107102 and decreto-lei/1990-74711513, both JavaScript shells.",
+  "Matched each failed consolidated id against ModificanteFragId in the 6,099 stored DRE amendment timelines of collected acts. This identified 37.",
+  "Checked pt_lean and portugalean clones: pt_lean lists the same 49 as failed (\"No diploma id\"); its diploma files are git-LFS pointers; portugalean has none of the ids."
+ ],
+ "counts": {
+  "unpublished_stub_unidentifiable": 12,
+  "covered_elsewhere": 37
+ },
+ "classification_note": "covered_elsewhere means the failed URL is the consolidated-page id of an amending, rectifying, revoking or TC act whose changes are recorded in the stored relations of one or more collected consolidated acts. No failed URL is a duplicate sitemap entry of a collected URL. duplicate_sitemap_entry count is 0 among the 49. not_covered_but_identifiable count is 0.",
+ "acts": [
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1077885175",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2026-1077885175",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1083306075",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2026-1083306075",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Portaria",
+    "number": "154-A/2026/1",
+    "title": "Portaria n.º 154-A/2026/1 - 1.ª Série",
+    "publication_date": "2026-04-08",
+    "summary": "Procede à terceira alteração ao Regulamento do Sistema de Incentivos «Instrumento Financeiro para a Inovação e Competitividade», aprovado através da Portaria n.º 286/2025/1, de 14 de agosto.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/portaria/154-a-2026-1082907023"
+   },
+   "identification_evidence": "DRE consolidated-act id 1083306075 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/port/286/2025/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/resolucao-conselho-ministros/2026-1074142675",
+   "sitemap_act_type": "resolucao-conselho-ministros",
+   "sitemap_key": "2026-1074142675",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Resolução do Conselho de Ministros",
+    "number": "55/2026",
+    "title": "Resolução do Conselho de Ministros n.º 55/2026 - 1.ª Série",
+    "publication_date": "2026-03-18",
+    "summary": "Revogação do Plano de Ordenamento da Albufeira de São Domingos (POASD).",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/55-2026-1073606541"
+   },
+   "identification_evidence": "DRE consolidated-act id 1074142675 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/resolconsmin/39/2009/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2026-1101074175",
+   "sitemap_act_type": "decreto-legislativo-regional",
+   "sitemap_key": "2026-1101074175",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto Legislativo Regional",
+    "number": "8/2026/M",
+    "title": "Decreto Legislativo Regional n.º 8/2026/M - 1.ª Série",
+    "publication_date": "2026-04-29",
+    "summary": "Procede à quarta alteração ao regime jurídico dos concursos para seleção, recrutamento e mobilidade do pessoal docente da educação, dos ensinos básico e secundário e do pessoal docente especializado em educação e ensino especial da Região Autónoma da Madeira, regulado pelo Decreto Legislativo Regional n.º 28/2016/M, de 15 de julho.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/8-2026-1095309156"
+   },
+   "identification_evidence": "DRE consolidated-act id 1101074175 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/declegreg/28/2016/m"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1967-1106855675",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "1967-1106855675",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto-Lei",
+    "number": "47642",
+    "title": "Decreto-Lei n.º 47642 - 1.ª Série",
+    "publication_date": "1967-04-15",
+    "summary": "Insere disposições destinadas a adaptar o imposto mineiro e de águas minerais, regulado pelo Decreto n.º 18713, à nova orgânica fiscal e a actualizar o imposto fixo, que se mantém - Dá nova redacção a várias disposições dos Decretos-Leis n.os 45103, 45104 e 38756 e Decreto n.º 18713 e revoga os artigos 101.º a 112.º do Decreto n.º 18713 e os artigos 4.º e 5.º do Decreto-Lei n.º 31884",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47642-1967-509833"
+   },
+   "identification_evidence": "DRE consolidated-act id 1106855675 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/45103/1963/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/acordao-tribunal-constitucional/2026-1074141775",
+   "sitemap_act_type": "acordao-tribunal-constitucional",
+   "sitemap_key": "2026-1074141775",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto/1964-1104109975",
+   "sitemap_act_type": "decreto",
+   "sitemap_key": "1964-1104109975",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto",
+    "number": "45864",
+    "title": "Decreto n.º 45864 - 1.ª Série",
+    "publication_date": "1964-08-12",
+    "summary": "Dá nova redacção aos artigos 22.º e 27.º do Decreto n.º 44220, que aprova as normas para a instrução e polícia de cemitérios",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto/45864-1964-579932"
+   },
+   "identification_evidence": "DRE consolidated-act id 1104109975 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec/44220/1962/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2026-1086376375",
+   "sitemap_act_type": "lei",
+   "sitemap_key": "2026-1086376375",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Lei",
+    "number": "12-A/2026",
+    "title": "Lei n.º 12-A/2026 - 1.ª Série",
+    "publication_date": "2026-04-15",
+    "summary": "Assegura a execução, na ordem jurídica interna, do Regulamento dos Serviços Digitais, altera o Decreto-Lei n.º 7/2004, de 7 de janeiro, e a Lei da Organização do Sistema Judiciário e revoga o Decreto-Lei n.º 20-B/2024, de 16 de fevereiro.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/lei/12-a-2026-1086140524"
+   },
+   "identification_evidence": "DRE consolidated-act id 1086376375 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/7/2004/p",
+    "eli/lei/62/2013/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2015-75107102",
+   "sitemap_act_type": "lei",
+   "sitemap_key": "2015-75107102",
+   "sitemap_lastmod": "2026-04-09",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "1 capture (2025-01-08); JavaScript shell only",
+   "search_exact_url_titles": [
+    "Estatuto da Ordem dos Psicólogos Portugueses | DR"
+   ],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Lei",
+    "number": "138/2015",
+    "title": "Lei n.º 138/2015 - 1.ª Série",
+    "publication_date": "2015-09-07",
+    "summary": "Segunda alteração ao Estatuto da Ordem dos Psicólogos Portugueses, aprovado pela Lei n.º 57/2008, de 4 de setembro, conformando-o com a Lei n.º 2/2013, de 10 de janeiro, que estabelece o regime jurídico de criação, organização e funcionamento das associações públicas profissionais",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/lei/138-2015-70196965"
+   },
+   "identification_evidence": "DRE consolidated-act id 75107102 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/lei/57/2008/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text. Search engines title this exact URL \"Estatuto da Ordem dos Psicólogos Portugueses | DR\", which matches the covering act eli/lei/57/2008/p (Lei n.º 57/2008, \"Cria a Ordem dos Psicólogos Portugueses e aprova o seu Estatuto\")."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2004-1076917175",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2004-1076917175",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Portaria",
+    "number": "508/2004",
+    "title": "Portaria n.º 508/2004 - 1.ª Série",
+    "publication_date": "2004-05-14",
+    "summary": "Altera o Regulamento de Aplicação da Acção n.º 5, «Gestão de Recursos Hídricos e Emparcelamento», da Medida Agricultura e Desenvolvimento Rural (AGRIS), aprovado pela Portaria n.º 1109-F/2000, de 27 de Novembro",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/portaria/508-2004-269017"
+   },
+   "identification_evidence": "DRE consolidated-act id 1076917175 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/port/1109-f/2000/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1963-1066014775",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "1963-1066014775",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto-Lei",
+    "number": "45400",
+    "title": "Decreto-Lei n.º 45400 - 1.ª Série",
+    "publication_date": "1963-11-30",
+    "summary": "Introduz alterações em várias disposições dos Códigos do Imposto Profissional, do Imposto de Capitais, da Contribuição Predial e do Imposto sobre a Indústria Agrícola e da Contribuição Industrial, aprovados, respectivamente, pelos Decretos-Leis n.os 44305, 44561, 45104 e 45103, e adita dois parágrafos ao Código de Processo das Contribuições e Impostos",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/45400-1963-432797"
+   },
+   "identification_evidence": "DRE consolidated-act id 1066014775 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/45103/1963/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/declaracao-rectificacao/2008-1127903075",
+   "sitemap_act_type": "declaracao-rectificacao",
+   "sitemap_key": "2008-1127903075",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Declaração de Rectificação",
+    "number": "29/2008",
+    "title": "Declaração de Rectificação n.º 29/2008 - 1.ª Série",
+    "publication_date": "2008-05-20",
+    "summary": "Rectifica a Resolução da Assembleia da República n.º 16/2008, orçamento suplementar da Assembleia da República para 2008, publicada no Diário da República, 1.ª série, n.º 79, de 22 de Abril de 2008",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/29-2008-249247"
+   },
+   "identification_evidence": "DRE consolidated-act id 1127903075 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/resolassrep/16/2008/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1963-1068978075",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "1963-1068978075",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2026-1085023375",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "2026-1085023375",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1990-74711513",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "1990-74711513",
+   "sitemap_lastmod": "2024-06-25",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "2 captures (2024-05-14, 2024-05-15); both are the JavaScript shell with no title or text",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/despacho/2026-1101071175",
+   "sitemap_act_type": "despacho",
+   "sitemap_key": "2026-1101071175",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Despacho",
+    "number": "5392/2026",
+    "title": "Despacho n.º 5392/2026 - 2.ª Série",
+    "publication_date": "2026-04-24",
+    "summary": "Procede à alteração dos limites dos valores de subscrição dos certificados da «série F» por conta aforro.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/despacho/5392-2026-1090467338"
+   },
+   "identification_evidence": "DRE consolidated-act id 1101071175 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/port/149-a/2023/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2025-1086844075",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2025-1086844075",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/declaracao-retificacao/2026-1115183575",
+   "sitemap_act_type": "declaracao-retificacao",
+   "sitemap_key": "2026-1115183575",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Declaração de Retificação",
+    "number": "15/2026/1",
+    "title": "Declaração de Retificação n.º 15/2026/1 - 1.ª Série",
+    "publication_date": "2026-05-07",
+    "summary": "Retifica a Portaria n.º 112/2026/1, de 12 de março, que procede à sexta alteração da Portaria n.º 54-Q/2023, de 27 de fevereiro, que estabelece a nomenclatura das ocupações culturais, os elementos lineares e de paisagem a integrar na área útil da subparcela agrícola, as regras de elegibilidade da superfície agrícola, os requisitos legais de gestão e as normas mínimas para as boas condições agrícolas e ambientais das terras.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/15-2026-1112989386"
+   },
+   "identification_evidence": "DRE consolidated-act id 1115183575 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/port/112/2026/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1124909175",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2026-1124909175",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Portaria",
+    "number": "228/2026/1",
+    "title": "Portaria n.º 228/2026/1 - 1.ª Série",
+    "publication_date": "2026-05-20",
+    "summary": "Quinta alteração à Portaria n.º 54-F/2023, de 27 de fevereiro, alterada pelas Portarias n.os 228/2023, de 21 de julho, 291/2023, de 28 de setembro, 6/2025/1, de 3 de janeiro, e 288/2025/1, de 19 de agosto, que estabelece as regras nacionais complementares do domínio «B.1 — Programa nacional para apoio ao setor da fruta e dos produtos hortícolas», do eixo «B — Abordagem setorial integrada», do Plano Estratégico da Política Agrícola Comum para Portugal (PEPAC Portugal).",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/portaria/228-2026-1124493238"
+   },
+   "identification_evidence": "DRE consolidated-act id 1124909175 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/port/54-f/2023/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/acordao-tribunal-constitucional/2026-1082591775",
+   "sitemap_act_type": "acordao-tribunal-constitucional",
+   "sitemap_key": "2026-1082591775",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Acórdão do Tribunal Constitucional",
+    "number": "275/2026",
+    "title": "Acórdão do Tribunal Constitucional n.º 275/2026 - 1.ª Série",
+    "publication_date": "2026-04-06",
+    "summary": "Declara a inconstitucionalidade, com força obrigatória geral, da norma constante dos artigos 8.º, 8.º-A e 8.º-B e anexo da Lei n.º 34/2004, de 29 de julho, e 12.º e anexo IV da Portaria n.º 1085-A/2004, de 31 de agosto, interpretados no sentido segundo o qual «a insuficiência económica demonstrada pelo requerente do benefício do apoio judiciário não lhe permite obter o benefício da dispensa de pagamento da taxa de justiça e demais encargos com o processo, mas apenas o respetivo pagamento faseado, quando o rendimento mensal disponível é substancialmente equivalente ao valor da taxa de justiça inicial a suportar no processo e o valor da prestação mensal a suportar na modalidade de pagamento faseado tem como consequência uma diminuição do rendimento mensal líquido do beneficiário para um valor inferior ao da remuneração mínima mensal garantida».",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/acordao-tribunal-constitucional/275-2026-1081202647"
+   },
+   "identification_evidence": "DRE consolidated-act id 1082591775 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/lei/34/2004/p",
+    "eli/port/1085-a/2004/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2026-1103937775",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "2026-1103937775",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto-Lei",
+    "number": "94/2026",
+    "title": "Decreto-Lei n.º 94/2026 - 1.ª Série",
+    "publication_date": "2026-04-30",
+    "summary": "Altera o Decreto-Lei n.º 62/2020, de 28 de agosto, que estabelece a organização e o funcionamento do Sistema Nacional de Gás e o respetivo regime jurídico e procede à transposição parcial da Diretiva (UE) 2024/1788 e da Diretiva (UE) 2023/1791, relativas a regras comuns para os mercados internos do gás renovável, do gás natural, do hidrogénio e para eficiência energética.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/94-2026-1102472596"
+   },
+   "identification_evidence": "DRE consolidated-act id 1103937775 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/62/2020/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/declaracao-retificacao/2026-1076559275",
+   "sitemap_act_type": "declaracao-retificacao",
+   "sitemap_key": "2026-1076559275",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Declaração de Retificação",
+    "number": "12-A/2026/1",
+    "title": "Declaração de Retificação n.º 12-A/2026/1 - 1.ª Série",
+    "publication_date": "2026-03-23",
+    "summary": "Retifica o Decreto-Lei n.º 12/2026, de 22 de janeiro, que criou o Sistema Nacional de Acesso a Consulta e Cirurgia.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/12-a-2026-1075294853"
+   },
+   "identification_evidence": "DRE consolidated-act id 1076559275 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/12/2026/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1101069775",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2026-1101069775",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Portaria",
+    "number": "204/2026/1",
+    "title": "Portaria n.º 204/2026/1 - 1.ª Série",
+    "publication_date": "2026-04-29",
+    "summary": "Procede à primeira alteração à Portaria n.º 150/2023, de 5 de junho, alterando o valor do apoio financeiro a conceder a alunos das escolas particulares de educação especial.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/portaria/204-2026-1095309154"
+   },
+   "identification_evidence": "DRE consolidated-act id 1101069775 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/port/150/2023/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/declaracao-retificacao/2026-1103925575",
+   "sitemap_act_type": "declaracao-retificacao",
+   "sitemap_key": "2026-1103925575",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Declaração de Retificação",
+    "number": "14-A/2026/1",
+    "title": "Declaração de Retificação n.º 14-A/2026/1 - 1.ª Série",
+    "publication_date": "2026-04-29",
+    "summary": "Retifica a Resolução do Conselho de Ministros n.º 75-A/2026, de 27 de abril, publicada no Diário da República, 1.ª série, n.º 81, suplemento, de 27 de abril de 2026, que aprova a Estratégia Nacional para a Segurança e Saúde no Trabalho 2026-2027.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/14-a-2026-1102472589"
+   },
+   "identification_evidence": "DRE consolidated-act id 1103925575 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/resolconsmin/75-a/2026/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2026-1128249875",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "2026-1128249875",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto-Lei",
+    "number": "110/2026",
+    "title": "Decreto-Lei n.º 110/2026 - 1.ª Série",
+    "publication_date": "2026-05-29",
+    "summary": "Altera a Lei n.º 32/2013, de 10 de maio, que estabelece o regime a que deve obedecer a implementação e utilização de sistemas de transportes inteligentes, transpondo a Diretiva (UE) n.º 2023/2661 e a Lei n.º 34/2015, de 27 de abril, que aprova o Estatuto das Estradas da Rede Rodoviária Nacional.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/110-2026-1128002423"
+   },
+   "identification_evidence": "DRE consolidated-act id 1128249875 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/lei/32/2013/p",
+    "eli/lei/34/2015/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto/1954-1076922075",
+   "sitemap_act_type": "decreto",
+   "sitemap_key": "1954-1076922075",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1076927275",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2026-1076927275",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1962-1085021675",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "1962-1085021675",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1129228775",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2026-1129228775",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Portaria",
+    "number": "246-A/2026/1",
+    "title": "Portaria n.º 246-A/2026/1 - 1.ª Série",
+    "publication_date": "2026-06-01",
+    "summary": "Décima primeira alteração da Portaria n.º 54-A/2023, décima primeira alteração da Portaria n.º 54-C/2023, de 27 de fevereiro, e quarta alteração da Portaria n.º 360/2024/1, de 30 de dezembro, do Plano Estratégico da Política Agrícola Comum para Portugal (PEPAC Portugal).",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/portaria/246-a-2026-1128770882"
+   },
+   "identification_evidence": "DRE consolidated-act id 1129228775 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/port/360/2024/p",
+    "eli/port/54-a/2023/p",
+    "eli/port/54-c/2023/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/despacho/2020-853137765",
+   "sitemap_act_type": "despacho",
+   "sitemap_key": "2020-853137765",
+   "sitemap_lastmod": "2026-07-09",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2024-901216551",
+   "sitemap_act_type": "decreto-legislativo-regional",
+   "sitemap_key": "2024-901216551",
+   "sitemap_lastmod": "2025-10-09",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [
+    "Segunda alteração ao Decreto Legislativo Regional que estrutura o Parque Marinho dos Açores"
+   ],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto Legislativo Regional",
+    "number": "14/2024/A",
+    "title": "Decreto Legislativo Regional n.º 14/2024/A - 1.ª Série",
+    "publication_date": "2024-12-24",
+    "summary": "Segunda alteração ao Decreto Legislativo Regional n.º 28/2011/A, de 11 de novembro, alterado e republicado pelo Decreto Legislativo Regional n.º 13/2016/A, de 19 de julho, que estrutura o Parque Marinho dos Açores.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/14-2024-901147128"
+   },
+   "identification_evidence": "DRE consolidated-act id 901216551 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/declegreg/28/2011/a",
+    "eli/declegreg/47/2008/a"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text. Search engines title this exact URL \"Segunda alteração ao Decreto Legislativo Regional que estrutura o Parque Marinho dos Açores\", matching the timeline summary of DLR n.º 14/2024/A."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1964-1090536075",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "1964-1090536075",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/resolucao-conselho-ministros/2026-1082898775",
+   "sitemap_act_type": "resolucao-conselho-ministros",
+   "sitemap_key": "2026-1082898775",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Resolução do Conselho de Ministros",
+    "number": "68/2026",
+    "title": "Resolução do Conselho de Ministros n.º 68/2026 - 1.ª Série",
+    "publication_date": "2026-04-07",
+    "summary": "Autoriza a reprogramação dos encargos plurianuais autorizados pela Resolução do Conselho de Ministros n.º 169/2019, de 30 de setembro, que aprova um compromisso financeiro plurianual no valor total de € 50 000 000, equivalente a 50 % do capital inicial do Fundo de Fundos para a Internacionalização.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/68-2026-1082345418"
+   },
+   "identification_evidence": "DRE consolidated-act id 1082898775 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/resolconsmin/169/2019/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2026-1129521675",
+   "sitemap_act_type": "lei",
+   "sitemap_key": "2026-1129521675",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Lei",
+    "number": "26/2026",
+    "title": "Lei n.º 26/2026 - 1.ª Série",
+    "publication_date": "2026-06-03",
+    "summary": "Transpõe as Diretivas (UE) 2023/2226 e 2025/872, relativas à cooperação administrativa no domínio da fiscalidade, e altera, entre outros diplomas, o Código do Imposto sobre o Rendimento das Pessoas Singulares, o Regime Geral das Infrações Tributárias, o Decreto-Lei n.º 61/2013, de 10 de maio, e o Regime do Imposto Mínimo Global.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/lei/26-2026-1129390702"
+   },
+   "identification_evidence": "DRE consolidated-act id 1129521675 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/413/1998/p",
+    "eli/dec-lei/61/2013/p",
+    "eli/lei/15/2001/p",
+    "eli/lei/26/2020/p",
+    "eli/lei/41/2024/p",
+    "eli/lei/82-b/2014/p",
+    "eli/lei/82-e/2014/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2026-1127058775",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "2026-1127058775",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto-Lei",
+    "number": "105/2026",
+    "title": "Decreto-Lei n.º 105/2026 - 1.ª Série",
+    "publication_date": "2026-05-26",
+    "summary": "Estabelece as normas de execução do Orçamento do Estado para 2026.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/105-2026-1126594009"
+   },
+   "identification_evidence": "DRE consolidated-act id 1127058775 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/104/2025/p",
+    "eli/dec-lei/117-a/2012/p",
+    "eli/dec-lei/132/2025/p",
+    "eli/dec-lei/134/2023/p",
+    "eli/dec-lei/14/2011/p",
+    "eli/dec-lei/189/2003/p",
+    "eli/dec-lei/197/1999/p",
+    "eli/dec-lei/43-b/2024/p",
+    "eli/dec-lei/466/1999/p",
+    "eli/dec-lei/53-b/2021/p",
+    "eli/dec-lei/60/2024/p",
+    "eli/dec-lei/86-a/2016/p",
+    "eli/decregul/35/2012/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/1978-1071376475",
+   "sitemap_act_type": "lei",
+   "sitemap_key": "1978-1071376475",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Lei",
+    "number": "61/78",
+    "title": "Lei n.º 61/78 - 1.ª Série",
+    "publication_date": "1978-07-28",
+    "summary": "Ratifica, com emendas, o Decreto-Lei n.º 427-B/77, de 14 de Outubro, que cria o ensino superior curto",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/lei/61-1978-297029"
+   },
+   "identification_evidence": "DRE consolidated-act id 1071376475 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/427-b/1977/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2026-1127697175",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "2026-1127697175",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto-Lei",
+    "number": "107/2026",
+    "title": "Decreto-Lei n.º 107/2026 - 1.ª Série",
+    "publication_date": "2026-05-28",
+    "summary": "Altera o Decreto-Lei n.º 87-A/2022, de 29 de dezembro, no sentido de estabelecer a anualidade das auditorias da Inspeção-Geral de Finanças ao apoio do Estado à utilização de autoestradas e pontes concessionadas.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/107-2026-1127477503"
+   },
+   "identification_evidence": "DRE consolidated-act id 1127697175 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/87-a/2022/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2026-1103941775",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "2026-1103941775",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto-Lei",
+    "number": "95/2026",
+    "title": "Decreto-Lei n.º 95/2026 - 1.ª Série",
+    "publication_date": "2026-04-30",
+    "summary": "Altera as orgânicas da Casa Pia de Lisboa, I. P., e da Comissão para a Igualdade no Trabalho e no Emprego.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/95-2026-1102472597"
+   },
+   "identification_evidence": "DRE consolidated-act id 1103941775 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/77/2012/p",
+    "eli/dec-lei/78/2026/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1086146875",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2026-1086146875",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Portaria",
+    "number": "158-A/2026/1",
+    "title": "Portaria n.º 158-A/2026/1 - 1.ª Série",
+    "publication_date": "2026-04-14",
+    "summary": "Procede à terceira alteração à Portaria n.º 138-C/2021, de 30 de junho, que define o modelo e os elementos complementares a que devem obedecer as candidaturas para financiar o Programa de Apoio ao Acesso à Habitação e a Bolsa Nacional de Alojamento Urgente e Temporário.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/portaria/158-a-2026-1085062657"
+   },
+   "identification_evidence": "DRE consolidated-act id 1086146875 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/port/138-c/2021/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/declaracao-rectificacao/2007-1065575975",
+   "sitemap_act_type": "declaracao-rectificacao",
+   "sitemap_key": "2007-1065575975",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Declaração de Rectificação",
+    "number": "63-A/2007",
+    "title": "Declaração de Rectificação n.º 63-A/2007 - 1.ª Série",
+    "publication_date": "2007-07-03",
+    "summary": "De ter sido rectificado o Decreto-Lei n.º 170-A/2007, do Ministério das Obras Públicas, Transportes e Comunicações, que transpõe para a ordem jurídica interna as Directivas n.os 2004/11/CE, da Comissão, de 9 de Dezembro, e 2004/112/CE, da Comissão, de 13 de Dezembro, aprovando o Regulamento Nacional do Transporte de Mercadorias Perigosas por Estrada (RPE) e outras regras respeitantes ao transporte rodoviário de mercadorias perigosas, publicado no Diário da República, 1.ª série, n.º 86, de 4 de Maio de 2007",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/63-a-2007-307431"
+   },
+   "identification_evidence": "DRE consolidated-act id 1065575975 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/170-a/2007/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1080919975",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2026-1080919975",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Portaria",
+    "number": "137/2026/1",
+    "title": "Portaria n.º 137/2026/1 - 1.ª Série",
+    "publication_date": "2026-04-01",
+    "summary": "Procede à primeira alteração à Portaria n.º 153/2017, de 4 de maio, que define os Tempos Máximos de Resposta Garantidos (TMRG) no Serviço Nacional de Saúde para todo o tipo de prestações de saúde sem caráter de urgência e aprova e publica a Carta de Direitos de Acesso aos Cuidados de Saúde pelos Utentes do SNS.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/portaria/137-2026-1080481237"
+   },
+   "identification_evidence": "DRE consolidated-act id 1080919975 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/port/153/2017/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2026-1073676275",
+   "sitemap_act_type": "decreto-lei",
+   "sitemap_key": "2026-1073676275",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto-Lei",
+    "number": "79/2026",
+    "title": "Decreto-Lei n.º 79/2026 - 1.ª Série",
+    "publication_date": "2026-03-17",
+    "summary": "Regulamenta a Lei n.º 75/2021, de 18 de novembro, que reforça o acesso ao crédito e contrato de seguros por pessoas que tenham superado ou mitigado situações de risco agravado de saúde ou de deficiência, proibindo práticas discriminatórias e consagrando o direito ao esquecimento.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/79-2026-1073088591"
+   },
+   "identification_evidence": "DRE consolidated-act id 1073676275 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/72/2008/p",
+    "eli/lei/75/2021/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/declaracao-rectificacao/2004-1123289075",
+   "sitemap_act_type": "declaracao-rectificacao",
+   "sitemap_key": "2004-1123289075",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Declaração de Rectificação",
+    "number": "66/2004",
+    "title": "Declaração de Rectificação n.º 66/2004 - 1.ª Série",
+    "publication_date": "2004-08-04",
+    "summary": "De ter sido rectificada a Portaria n.º 815/2004, do Ministério da Ciência e do Ensino Superior, que fixa os pares estabelecimento/curso e as vagas para os concursos institucionais para ingresso nos cursos ministrados em estabelecimentos de ensino superior particular e cooperativo no ano lectivo de 2004-2005, publicada no Diário da República, 1.ª série, n.º 165, de 15 de Julho de 2004",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/66-2004-515193"
+   },
+   "identification_evidence": "DRE consolidated-act id 1123289075 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/port/815/2004/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1067115295",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2026-1067115295",
+   "sitemap_lastmod": "2026-04-07",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "unpublished_stub_unidentifiable",
+   "identified": null,
+   "covering_canonical_ids": [],
+   "identification_evidence": "Not found as ModificanteFragId in any stored timeline; no search result titles the exact URL; no Wayback capture (Wayback capture exists but is only the JavaScript shell). Identity unknown."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2026-1128751375",
+   "sitemap_act_type": "portaria",
+   "sitemap_key": "2026-1128751375",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Portaria",
+    "number": "245/2026/1",
+    "title": "Portaria n.º 245/2026/1 - 1.ª Série",
+    "publication_date": "2026-06-01",
+    "summary": "Procede à terceira alteração ao Regulamento Específico das Medidas de Apoio do Programa Mar 2030, aprovado como anexo à Portaria n.º 186/2023, de 3 de julho, posteriormente alterado pela Portaria n.º 328-A/2023, de 30 de outubro, e pela Portaria n.º 307/2024/1, de 28 de novembro.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/portaria/245-2026-1128264732"
+   },
+   "identification_evidence": "DRE consolidated-act id 1128751375 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/port/186/2023/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-legislativo-regional/2026-1070812575",
+   "sitemap_act_type": "decreto-legislativo-regional",
+   "sitemap_key": "2026-1070812575",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto Legislativo Regional",
+    "number": "7/2026/A",
+    "title": "Decreto Legislativo Regional n.º 7/2026/A - 1.ª Série",
+    "publication_date": "2026-03-11",
+    "summary": "Regime geral de prevenção e gestão de resíduos na Região Autónoma dos Açores.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/7-2026-1070724089"
+   },
+   "identification_evidence": "DRE consolidated-act id 1070812575 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/declegreg/24/2012/a",
+    "eli/declegreg/29/2011/a",
+    "eli/declegreg/32/2012/a"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto/1971-1106839875",
+   "sitemap_act_type": "decreto",
+   "sitemap_key": "1971-1106839875",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Decreto",
+    "number": "463/71",
+    "title": "Decreto n.º 463/71 - 1.ª Série",
+    "publication_date": "1971-11-02",
+    "summary": "Dá nova redacção ao artigo 4.º do Decreto n.º 44220, que aprova as normas para a construção e polícia de cemitérios",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/decreto/463-1971-633695"
+   },
+   "identification_evidence": "DRE consolidated-act id 1106839875 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec/44220/1962/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2026-1076943575",
+   "sitemap_act_type": "lei",
+   "sitemap_key": "2026-1076943575",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "no captures",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Lei",
+    "number": "11-A/2026",
+    "title": "Lei n.º 11-A/2026 - 1.ª Série",
+    "publication_date": "2026-03-24",
+    "summary": "Altera o Regime Jurídico do Transporte Coletivo de Crianças e Jovens, aprovado pela Lei n.º 13/2006, de 17 de abril.",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/lei/11-a-2026-1076861622"
+   },
+   "identification_evidence": "DRE consolidated-act id 1076943575 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/lei/13/2006/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  },
+  {
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/rectificacao/1972-1088706975",
+   "sitemap_act_type": "rectificacao",
+   "sitemap_key": "1972-1088706975",
+   "sitemap_lastmod": "2026-06-03",
+   "dre_diploma_response": {
+    "IsPublished": false,
+    "DiplomaLegis.Id": "0",
+    "identical_empty_stub": true
+   },
+   "wayback": "captures: ERROR",
+   "search_exact_url_titles": [],
+   "classification": "covered_elsewhere",
+   "identified": {
+    "type": "Rectificação",
+    "number": "",
+    "title": "Rectificação - 1.ª Série",
+    "publication_date": "1972-05-03",
+    "summary": "Ao Decreto-Lei n.º 126/72, que regula a execução da Convenção sobre Igualdade de Direitos e Deveres entre Brasileiros e Portugueses, assinada em Brasília em 7 de Setembro de 1971",
+    "dre_detail_url": "https://diariodarepublica.pt/dr/detalhe/rectificacao/1972-680262"
+   },
+   "identification_evidence": "DRE consolidated-act id 1088706975 appears as ModificanteFragId in the stored amendment timeline(s) of the covering act(s); the timeline entry gives the title, number, summary and detail link.",
+   "covering_canonical_ids": [
+    "eli/dec-lei/126/1972/p"
+   ],
+   "coverage_note": "The changes made by this act are recorded in the stored relations of the covering act(s), whose consolidated text is the current version. The unpublished page itself cannot be compared text-for-text."
+  }
+ ],
+ "duplicate_collected_act": {
+  "canonical_id": "eli/decregul/31/1983/p",
+  "urls": [
+   "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/1983-202345754",
+   "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/1983-202402835"
+  ],
+  "finding": "Two different sitemap URLs normalise to the same canonical_id. Both were collected (progress marks both done), but the second write (1983-202402835, 23:24:55 UTC = 23:24 WET) overwrote the first (1983-202345754, 23:24:52 UTC). The stored normalised file and the intermediate record belong to 1983-202402835. This is why 6,099 done records give 6,098 normalised act files.",
+  "texts_differ": true,
+  "details": "Different DRE DiplomaLegis ids (312835 vs 297783). Lost version 202345754: 57 fragments, includes Artigo 12.º as its own fragment, no Anexo I-V. Kept version 202402835: 69 fragments, Artigo 12.º text is inside the Capítulo IV division, plus Anexo I (código deontológico), Anexo II-1..5, III-1..5, IV placeholders \"(ver documento original)\" and Anexo V. Artigo 30.º differs (lost version has an extra n.º 4). Same amendment timeline (Lei 14/2015, DL 229/2006). Raw responses of the lost version are still stored locally and unreferenced by the normalised files.",
+  "status": "open: decide which version to keep or keep both under distinct ids; the pipeline should detect canonical_id collisions instead of overwriting."
+ },
+ "open_items": [
+  "Identity of the 12 unpublished stubs is unknown.",
+  "Common Crawl index lookups were incomplete (index server mostly timing out) and were stopped while wrapping up; not used as evidence.",
+  "Whether each unpublished consolidated page would have shown the amending act or the amended act cannot be checked because DRE returns no content."
+ ]
+}
