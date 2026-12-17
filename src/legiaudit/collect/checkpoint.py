@@ -76,6 +76,39 @@ class FetchCheckpoint:
         entry = self.entries.get(page_url)
         if not isinstance(entry, dict) or entry.get("version_token") != version_token:
             return None
+        return self._bundle(page_url, entry, storage, tipo, key, year, frag_id, version_token)
+
+    def load_stored_act(self, page_url: str, storage: Storage) -> dict[str, Any] | None:
+        """Load a stored diploma, tree and timeline without comparing the live DRE token.
+
+        Renormalise uses this so a later DRE redeploy does not block a rebuild
+        from bytes already on disk. No network.
+        """
+        from legiaudit.sources.dre.client import DreError, parse_consolidated_url
+
+        try:
+            tipo, key, year, frag_id = parse_consolidated_url(page_url)
+        except DreError:
+            return None
+        entry = self.entries.get(page_url)
+        if not isinstance(entry, dict):
+            return None
+        token = entry.get("version_token")
+        if not isinstance(token, str):
+            return None
+        return self._bundle(page_url, entry, storage, tipo, key, year, frag_id, token)
+
+    def _bundle(
+        self,
+        page_url: str,
+        entry: dict[str, Any],
+        storage: Storage,
+        tipo: str,
+        key: str,
+        year: int,
+        frag_id: str,
+        version_token: str,
+    ) -> dict[str, Any] | None:
         roles = entry.get("roles")
         endpoints = entry.get("endpoints")
         if not isinstance(roles, dict) or not isinstance(endpoints, dict):

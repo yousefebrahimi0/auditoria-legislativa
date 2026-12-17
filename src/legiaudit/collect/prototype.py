@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
@@ -12,6 +13,7 @@ import yaml
 from legiaudit import PARSER_VERSION
 from legiaudit.collect.checkpoint import FetchCheckpoint, checkpoint_path
 from legiaudit.model.types import Act, CorpusManifestRow, Provenance, RawArtifact, Relation
+from legiaudit.normalize.collisions import guard_normalized_write
 from legiaudit.normalize.dre_tree import build_act
 from legiaudit.normalize.identity import (
     canonical_identity,
@@ -211,6 +213,7 @@ def _one_act(
     checkpoint: FetchCheckpoint,
     corpus_tag: str = CORPUS_TAG,
     normalized_dir: Path | None = None,
+    resolve_canonical_id: Callable[[dict[str, Any]], str] | None = None,
 ) -> tuple[Act, list[Relation], list[CorpusManifestRow], dict[str, Any]]:
     page_url = str(spec_act["url"])
     bundle = load_or_fetch(dre, storage, page_url, checkpoint)
@@ -291,6 +294,8 @@ def _one_act(
     )
     eli_url = eli_url_from_diploma(bundle["diploma"])
     number = number_from_diploma(bundle["diploma"])
+    detail = bundle["diploma"].get("ConsolidadaConteudoDetalhe") or {}
+    legis = detail.get("DiplomaLegis") or {}
     canonical_id, eli, eli_type, region = canonical_identity(
         type_slug=bundle["tipo"],
         number=number,
@@ -299,6 +304,17 @@ def _one_act(
         eli_url=eli_url,
         is_regional=is_regional_diploma(bundle["diploma"]),
     )
+    if resolve_canonical_id is not None:
+        canonical_id = resolve_canonical_id(
+            {
+                "base_id": canonical_id,
+                "source_url": page_url,
+                "diploma_legis_id": str(legis.get("Id") or ""),
+                "frag_id": str(bundle["frag_id"]),
+                "consolidation_date": (bundle.get("tree") or {}).get("DataUltimaConsolidada"),
+                "publication_date": legis.get("DataPublicacao"),
+            }
+        )
     if region not in {"p", "a", "m"}:
         raise RuntimeError(f"Bad region {region} for {page_url}")
     act = build_act(
@@ -319,6 +335,7 @@ def _one_act(
         repo_path = f"acts/{stem}.json.zst"
         out = normalized_dir / repo_path
     out.parent.mkdir(parents=True, exist_ok=True)
+    guard_normalized_write(out, page_url)
     compressed, raw, digest = compress_json(act.model_dump(mode="json"))
     out.write_bytes(compressed)
     for row in rows:

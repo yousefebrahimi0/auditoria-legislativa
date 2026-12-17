@@ -61,3 +61,14 @@ These are part of the data model. The parser stores a status on each extracted s
 | external_named | The target is named by a title that is not in the corpus. | No |
 | not_ingested | The target is a numbered act that is not in the corpus. | No; counted in the coverage report |
 | unverifiable_structure | The target article could not be split reliably, or it falls in a gap of DRE's data. | No; tagging / parser gap |
+
+## Normaliser notes (not published findings)
+
+These notes record parser fixes. They do not change a published number. No finding has been published.
+
+- Repeated DRE timeline rows, including rows that differ only in `Epigrafe` or `ConsolidacaoFragmentoIndexOrdem`, are emitted once. The stored fields decide the identity.
+- An empty division name uses one fallback for the stored label and the eId slug (`outro`), so the id is `…__outro_outro` and a repeat is `…__outro_outro__2`.
+- Tags are stripped before HTML entities are unescaped, so table cells such as `&lt; 2 MW` and `NH3/NH4+` stay in the text.
+- An in-force article with empty text and an epigraph of `(Revogado.)` (also `(Revogado)`, `Revogado.` and case or spacing variants) is stored as repealed, with a note that the status was inferred from the epigraph.
+- Two diplomas that share an ELI keep the bare canonical id on the latest consolidation. The other is stored as `{base}~dr{DiplomaLegisId}` and listed in `<data-dir>/reports/canonical-collisions.json`. The contract check rejects a shared canonical id.
+- Each DRE request has a wall-clock deadline and a capped retry. A hang is stored as a failed act.

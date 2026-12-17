@@ -8,16 +8,18 @@ as failures.
 
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from jsonschema import Draft202012Validator
 
 from legiaudit.model.schema_export import load_schema
 from legiaudit.model.types import Act, Article, Division, NumberingBodyKind, ProvisionState, Relation
-from legiaudit.normalize.dre_tree import _slug
+from legiaudit.normalize.dre_tree import division_eid_base
 from legiaudit.normalize.numbering import explain_numbering
 
 MAX_FAIL_FRACTION = 0.05
@@ -277,8 +279,8 @@ def _article_base(article: Article) -> str:
 
 
 def _division_base(division: Division) -> str:
-    slug = _slug(division.label) or "node"
-    return f"{division.body_id}__{division.kind}_{slug}"
+    _stored, base = division_eid_base(division.body_id, division.kind, division.label)
+    return base
 
 
 def _numbering(act: Act, result: ActCheck) -> None:
@@ -509,3 +511,99 @@ def _kept_text(node: Article | Division) -> str:
 
 def _squash(value: str) -> str:
     return _WS.sub(" ", value).strip()
+
+
+def duplicate_canonical_id_failures(rows: list[dict[str, str]]) -> list[Failure]:
+    """Fail when two stored acts use one canonical_id.
+
+    ``rows`` items have ``canonical_id``, ``source_url`` and ``path``.
+    """
+    grouped: dict[str, list[dict[str, str]]] = {}
+    for row in rows:
+        grouped.setdefault(row["canonical_id"], []).append(row)
+    failures: list[Failure] = []
+    for canonical_id in sorted(grouped):
+        group = grouped[canonical_id]
+        if len(group) < 2:
+            continue
+        sources = ", ".join(sorted({row["source_url"] or row["path"] for row in group}))
+        failures.append(
+            Failure(
+                "duplicate_canonical_id",
+                "Two stored acts share a canonical_id",
+                f"{canonical_id} ({sources})",
+            )
+        )
+    return failures
+
+
+def stored_canonical_id_rows(normalized_dir: Path) -> list[dict[str, str]]:
+    from legiaudit.storage.compress import decompress_json
+
+    acts = normalized_dir / "acts"
+    if not acts.is_dir():
+        return []
+    rows: list[dict[str, str]] = []
+    for path in sorted(acts.glob("*.json.zst")):
+        try:
+            payload = decompress_json(path.read_bytes())
+        except (OSError, ValueError, json.JSONDecodeError):
+            rows.append({"canonical_id": "", "source_url": "", "path": str(path)})
+            continue
+        if not isinstance(payload, dict):
+            rows.append({"canonical_id": "", "source_url": "", "path": str(path)})
+            continue
+        rows.append(
+            {
+                "canonical_id": str(payload.get("canonical_id") or ""),
+                "source_url": str(payload.get("source_url") or ""),
+                "path": str(path),
+            }
+        )
+    return rows
+
+
+def stored_canonical_id_failures(normalized_dir: Path) -> list[Failure]:
+    return duplicate_canonical_id_failures(stored_canonical_id_rows(normalized_dir))
+
+
+def evaluate_stored_acts(normalized_dir: Path) -> dict[str, Any]:
+    """Re-check every act under ``normalized_dir``. No network and no sample-size gate."""
+    from collections import defaultdict
+
+    from legiaudit.storage.compress import decompress_bytes, decompress_json
+
+    relations_by_target: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    relations_dir = normalized_dir / "relations"
+    if relations_dir.is_dir():
+        for path in sorted(relations_dir.glob("*.jsonl.zst")):
+            try:
+                blob = decompress_bytes(path.read_bytes())
+            except (OSError, ValueError):
+                continue
+            for line in blob.splitlines():
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                if isinstance(row, dict):
+                    relations_by_target[str(row.get("target_canonical_id") or "")].append(row)
+    checks: list[ActCheck] = []
+    acts_dir = normalized_dir / "acts"
+    paths = sorted(acts_dir.glob("*.json.zst")) if acts_dir.is_dir() else []
+    for path in paths:
+        payload = decompress_json(path.read_bytes())
+        if not isinstance(payload, dict):
+            payload = {}
+        canonical_id = str(payload.get("canonical_id") or "")
+        checks.append(check_payload(payload, relations_by_target.get(canonical_id, [])))
+    dupes = stored_canonical_id_failures(normalized_dir)
+    failed = sum(1 for item in checks if not item.passed)
+    total = len(checks)
+    return {
+        "acts": total,
+        "failed": failed,
+        "fail_fraction": (failed / total) if total else 0.0,
+        "duplicate_canonical_ids": len(dupes),
+        "duplicate_examples": [item.example for item in dupes[:5]],
+        "passes": failed == 0 and not dupes and total > 0,
+    }

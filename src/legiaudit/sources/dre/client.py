@@ -20,7 +20,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 import httpx
-from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
+from tenacity import Retrying, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from legiaudit import PARSER_VERSION
 from legiaudit.sources.guard import assert_may_store
@@ -32,6 +32,14 @@ ORIGIN = "https://diariodarepublica.pt"
 MODULE_VERSION_URL = ORIGIN + "/dr/moduleservices/moduleversioninfo"
 MODULE_INFO_URL = ORIGIN + "/dr/moduleservices/moduleinfo"
 MIN_INTERVAL_SECONDS = 1.0
+CONNECT_TIMEOUT_SECONDS = 30.0
+READ_TIMEOUT_SECONDS = 60.0
+WRITE_TIMEOUT_SECONDS = 30.0
+POOL_TIMEOUT_SECONDS = 30.0
+OVERALL_DEADLINE_SECONDS = 120.0
+MAX_REQUEST_ATTEMPTS = 4
+RETRY_BACKOFF_MIN_SECONDS = 1.0
+RETRY_BACKOFF_MAX_SECONDS = 20.0
 
 DATA_ACTIONS = (
     "DataActionGetDiplomaFragByIdAndApplicationSetting",
@@ -80,13 +88,29 @@ class _HostPacer:
 
 
 class DreClient:
-    def __init__(self, *, interval: float = MIN_INTERVAL_SECONDS) -> None:
+    def __init__(
+        self,
+        *,
+        interval: float = MIN_INTERVAL_SECONDS,
+        transport: httpx.BaseTransport | None = None,
+        overall_deadline: float = OVERALL_DEADLINE_SECONDS,
+        max_attempts: int = MAX_REQUEST_ATTEMPTS,
+        retry_min: float = RETRY_BACKOFF_MIN_SECONDS,
+        retry_max: float = RETRY_BACKOFF_MAX_SECONDS,
+    ) -> None:
         self._pacer = _HostPacer(interval)
-        self._http = httpx.Client(
-            headers={"User-Agent": USER_AGENT},
-            timeout=httpx.Timeout(120.0, connect=30.0),
-            follow_redirects=True,
+        self._transport = transport
+        self._overall_deadline = overall_deadline
+        self._max_attempts = max_attempts
+        self._retry_min = retry_min
+        self._retry_max = retry_max
+        self._timeout = httpx.Timeout(
+            connect=CONNECT_TIMEOUT_SECONDS,
+            read=READ_TIMEOUT_SECONDS,
+            write=WRITE_TIMEOUT_SECONDS,
+            pool=POOL_TIMEOUT_SECONDS,
         )
+        self._http = self._new_http()
         self.version_token: str | None = None
         self.csrf_token: str = FALLBACK_CSRF
         self.actions: dict[str, ScreenAction] = {}
@@ -104,6 +128,24 @@ class DreClient:
 
     def close(self) -> None:
         self._http.close()
+
+    def _new_http(self) -> httpx.Client:
+        kwargs: dict[str, Any] = {
+            "headers": {"User-Agent": USER_AGENT},
+            "timeout": self._timeout,
+            "follow_redirects": True,
+        }
+        if self._transport is not None:
+            kwargs["transport"] = self._transport
+        return httpx.Client(**kwargs)
+
+    def _reset_http(self) -> None:
+        """Close a client that may be stuck so the next attempt opens a new one."""
+        try:
+            self._http.close()
+        except Exception:
+            pass
+        self._http = self._new_http()
 
     def __enter__(self) -> DreClient:
         return self
@@ -253,17 +295,50 @@ class DreClient:
                 if name in DATA_ACTIONS:
                     self.actions[name] = ScreenAction(name, service_path, api_version)
 
-    @retry(
-        retry=retry_if_exception_type((httpx.TransportError, DreRetry)),
-        wait=wait_exponential(multiplier=1, min=1, max=20),
-        stop=stop_after_attempt(4),
-        reraise=True,
-    )
     def _request(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
+        """One DRE call with bounded retries and a wall-clock cap on each attempt.
+
+        httpx's per-phase timeout does not stop a connection that trickles or a
+        transport that never completes. Each attempt runs on a daemon thread and
+        is abandoned when ``overall_deadline`` elapses. The failure is a
+        ``DreError``, which the crawl records instead of polling forever.
+        """
+        retryer = Retrying(
+            retry=retry_if_exception_type((httpx.TransportError, DreRetry)),
+            wait=wait_exponential(multiplier=1, min=self._retry_min, max=self._retry_max),
+            stop=stop_after_attempt(self._max_attempts),
+            reraise=True,
+        )
+        try:
+            return retryer(self._request_once, method, url, **kwargs)
+        except (httpx.TransportError, DreRetry) as exc:
+            raise DreError(
+                f"{method} {url} failed after {self._max_attempts} attempts: {exc}"
+            ) from exc
+
+    def _request_once(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
         assert_may_store("dre", url)
         self._pacer.wait(url)
         self.requests_made += 1
-        response = self._http.request(method, url, **kwargs)
+        box: dict[str, Any] = {}
+
+        def invoke() -> None:
+            try:
+                box["response"] = self._http.request(method, url, timeout=self._timeout, **kwargs)
+            except BaseException as exc:
+                box["error"] = exc
+
+        worker = threading.Thread(target=invoke, name="dre-request", daemon=True)
+        worker.start()
+        worker.join(self._overall_deadline)
+        if worker.is_alive():
+            self._reset_http()
+            raise httpx.TimeoutException(
+                f"{method} {url} exceeded the {self._overall_deadline:g}s overall deadline"
+            )
+        if "error" in box:
+            raise box["error"]
+        response = box["response"]
         if response.status_code == 429 or response.status_code >= 500:
             raise DreRetry(f"{method} {url} -> {response.status_code}", status=response.status_code)
         if response.status_code >= 400:

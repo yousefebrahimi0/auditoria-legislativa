@@ -32,8 +32,16 @@ from legiaudit.collect.discover import (
     load_sitemap_urls,
 )
 from legiaudit.collect.prototype import _one_act
-from legiaudit.contracts.check import ActCheck, ContractGateStop, Failure, check_payload, enforce_error_rate
+from legiaudit.contracts.check import (
+    ActCheck,
+    ContractGateStop,
+    Failure,
+    check_payload,
+    enforce_error_rate,
+    stored_canonical_id_failures,
+)
 from legiaudit.model.types import Relation
+from legiaudit.normalize.collisions import collisions_path, commit_canonical_claim
 from legiaudit.normalize.identity import file_stem
 from legiaudit.paths import repo_root
 from legiaudit.sources.dre.client import DreClient, DreError
@@ -156,7 +164,7 @@ def collect_full(
             run["hard_stop"] = True
             _persist_run(root, run, base_elapsed, base_requests, run_started, dre)
             _write_normalized_manifest(root)
-            report = write_coverage(root, retry_failed=retry_failed)
+            report = write_coverage(root, retry_failed=retry_failed, normalized_dir=normalized)
             report["hard_stop"] = True
             return report
 
@@ -243,7 +251,7 @@ def collect_full(
         run["hard_stop"] = hard_stop or bool(run.get("hard_stop"))
         _persist_run(root, run, base_elapsed, base_requests, run_started, dre)
         _write_normalized_manifest(root)
-        report = write_coverage(root, retry_failed=retry_failed)
+        report = write_coverage(root, retry_failed=retry_failed, normalized_dir=normalized)
         report["hard_stop"] = bool(run.get("hard_stop"))
         report["interrupted"] = interrupted
         _log(
@@ -272,7 +280,12 @@ def crawl_status(data_dir: Path | None = None, *, retry_failed: bool = False) ->
     return write_coverage(root, retry_failed=retry_failed)
 
 
-def write_coverage(root: Path, *, retry_failed: bool = False) -> dict[str, Any]:
+def write_coverage(
+    root: Path,
+    *,
+    retry_failed: bool = False,
+    normalized_dir: Path | None = None,
+) -> dict[str, Any]:
     entries = _scoped_entries(root)
     run = _load_run(root) or {}
     counts = _counts(entries)
@@ -307,6 +320,10 @@ def write_coverage(root: Path, *, retry_failed: bool = False) -> dict[str, Any]:
         "generated_at": _now(),
         "retry_failed": retry_failed,
     }
+    norm = normalized_dir or (root / "normalized")
+    collision_file = collisions_path(root)
+    report["duplicate_canonical_ids"] = len(stored_canonical_id_failures(norm)) if norm.is_dir() else 0
+    report["canonical_collisions"] = str(collision_file) if collision_file.is_file() else None
     reports = root / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     json_path = reports / "coverage.json"
@@ -349,6 +366,14 @@ def open_crawl_storage(data_dir: Path) -> Storage:
 
 
 def _process_act(job: ActJob, ctx: CrawlContext) -> ActResult:
+    def resolve(claim: dict[str, Any]) -> str:
+        return commit_canonical_claim(
+            ctx.data_dir,
+            ctx.normalized_dir,
+            claim,
+            update_progress=lambda url, fields: _sync_assigned_progress(ctx.data_dir, url, fields),
+        )
+
     act, relations, rows, _summary = _one_act(
         ctx.client,
         ctx.storage,
@@ -360,6 +385,7 @@ def _process_act(job: ActJob, ctx: CrawlContext) -> ActResult:
         checkpoint=ctx.checkpoint,
         corpus_tag=ctx.corpus_tag,
         normalized_dir=ctx.normalized_dir,
+        resolve_canonical_id=resolve,
     )
     rel_sha, rel_bytes, rel_path = _write_relations(ctx.normalized_dir, act.canonical_id, relations)
     normalized = next(row for row in rows if row.role == "normalized")
@@ -541,6 +567,24 @@ def _progress_path(root: Path, url: str) -> Path:
 
 def _write_entry(root: Path, entry: dict[str, Any]) -> None:
     _write_json(_progress_path(root, str(entry["url"])), entry)
+
+
+def _sync_assigned_progress(root: Path, url: str, fields: dict[str, Any]) -> None:
+    """Update a done act after its canonical id was disambiguated."""
+    path = _progress_path(root, url)
+    if not path.is_file():
+        return
+    try:
+        entry = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return
+    if not isinstance(entry, dict):
+        return
+    entry.update(fields)
+    entry["updated_at"] = _now()
+    _write_entry(root, entry)
+    if entry.get("canonical_id"):
+        _write_intermediate(root, entry)
 
 
 def _read_entries(root: Path) -> dict[str, dict[str, Any]]:
