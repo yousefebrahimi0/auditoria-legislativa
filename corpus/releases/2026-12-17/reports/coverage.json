@@ -1,0 +1,291 @@
+{
+  "by_region": {
+    "a": {
+      "decreto-legislativo-regional": {
+        "done": 160,
+        "failed": 0,
+        "pending": 0
+      },
+      "decreto-regulamentar-regional": {
+        "done": 90,
+        "failed": 0,
+        "pending": 0
+      },
+      "resolucao-assembleia-legislativa-regiao-autonoma-acores": {
+        "done": 12,
+        "failed": 0,
+        "pending": 0
+      },
+      "resolucao-assembleia-legislativa-regional": {
+        "done": 3,
+        "failed": 0,
+        "pending": 0
+      }
+    },
+    "m": {
+      "decreto-legislativo-regional": {
+        "done": 152,
+        "failed": 0,
+        "pending": 0
+      },
+      "decreto-regional": {
+        "done": 4,
+        "failed": 0,
+        "pending": 0
+      },
+      "decreto-regulamentar-regional": {
+        "done": 70,
+        "failed": 0,
+        "pending": 0
+      },
+      "resolucao-assembleia-legislativa-regiao-autonoma-madeira": {
+        "done": 7,
+        "failed": 0,
+        "pending": 0
+      },
+      "resolucao-assembleia-legislativa-regional": {
+        "done": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      "resolucao-assembleia-regional": {
+        "done": 1,
+        "failed": 0,
+        "pending": 0
+      }
+    },
+    "p": {
+      "acordao-supremo-tribunal-justica": {
+        "done": 8,
+        "failed": 0,
+        "pending": 0
+      },
+      "acordao-tribunal-constitucional": {
+        "done": 4,
+        "failed": 2,
+        "pending": 0
+      },
+      "acordao-tribunal-contas": {
+        "done": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      "acordo-colectivo-trabalho": {
+        "done": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      "alvara-extrato": {
+        "done": 7,
+        "failed": 0,
+        "pending": 0
+      },
+      "aviso": {
+        "done": 114,
+        "failed": 0,
+        "pending": 0
+      },
+      "aviso-banco-portugal": {
+        "done": 4,
+        "failed": 0,
+        "pending": 0
+      },
+      "aviso-extrato": {
+        "done": 30,
+        "failed": 0,
+        "pending": 0
+      },
+      "declaracao": {
+        "done": 16,
+        "failed": 0,
+        "pending": 0
+      },
+      "declaracao-extrato": {
+        "done": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      "declaracao-rectificacao": {
+        "done": 5,
+        "failed": 3,
+        "pending": 0
+      },
+      "declaracao-retificacao": {
+        "done": 12,
+        "failed": 3,
+        "pending": 0
+      },
+      "decreto": {
+        "done": 41,
+        "failed": 3,
+        "pending": 0
+      },
+      "decreto-aprovacao-constituicao": {
+        "done": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      "decreto-governo": {
+        "done": 3,
+        "failed": 0,
+        "pending": 0
+      },
+      "decreto-lei": {
+        "done": 2202,
+        "failed": 13,
+        "pending": 0
+      },
+      "decreto-presidente-republica": {
+        "done": 47,
+        "failed": 0,
+        "pending": 0
+      },
+      "decreto-regulamentar": {
+        "done": 95,
+        "failed": 0,
+        "pending": 0
+      },
+      "decreto-representante-republica-para-regiao-autonoma-madeira": {
+        "done": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      "deliberacao": {
+        "done": 6,
+        "failed": 0,
+        "pending": 0
+      },
+      "deliberacao-extrato": {
+        "done": 2,
+        "failed": 0,
+        "pending": 0
+      },
+      "despacho": {
+        "done": 133,
+        "failed": 2,
+        "pending": 0
+      },
+      "despacho-extrato": {
+        "done": 52,
+        "failed": 0,
+        "pending": 0
+      },
+      "despacho-normativo": {
+        "done": 30,
+        "failed": 0,
+        "pending": 0
+      },
+      "diretiva": {
+        "done": 8,
+        "failed": 0,
+        "pending": 0
+      },
+      "edital": {
+        "done": 16,
+        "failed": 0,
+        "pending": 0
+      },
+      "lei": {
+        "done": 620,
+        "failed": 5,
+        "pending": 0
+      },
+      "lei-organica": {
+        "done": 16,
+        "failed": 0,
+        "pending": 0
+      },
+      "louvor": {
+        "done": 7,
+        "failed": 0,
+        "pending": 0
+      },
+      "louvor-extracto": {
+        "done": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      "mapa-oficial": {
+        "done": 11,
+        "failed": 0,
+        "pending": 0
+      },
+      "portaria": {
+        "done": 1675,
+        "failed": 12,
+        "pending": 0
+      },
+      "rectificacao": {
+        "done": 0,
+        "failed": 1,
+        "pending": 0
+      },
+      "regimento": {
+        "done": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      "regimento-assembleia-republica": {
+        "done": 3,
+        "failed": 0,
+        "pending": 0
+      },
+      "regulamento": {
+        "done": 15,
+        "failed": 0,
+        "pending": 0
+      },
+      "regulamento-cmvm": {
+        "done": 13,
+        "failed": 0,
+        "pending": 0
+      },
+      "regulamento-extrato": {
+        "done": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      "resolucao": {
+        "done": 2,
+        "failed": 0,
+        "pending": 0
+      },
+      "resolucao-assembleia-republica": {
+        "done": 37,
+        "failed": 0,
+        "pending": 0
+      },
+      "resolucao-conselho-ministros": {
+        "done": 357,
+        "failed": 2,
+        "pending": 0
+      }
+    },
+    "unresolved": {
+      "decreto-legislativo-regional": {
+        "done": 0,
+        "failed": 3,
+        "pending": 0
+      }
+    }
+  },
+  "canonical_collisions": "/workspace/auditoria-data/reports/canonical-collisions.json",
+  "contract_failed": 0,
+  "corpus_tag": "full-corpus",
+  "data_dir": "/workspace/auditoria-data",
+  "discovered": 6148,
+  "discovery_sha256": "ae7e3a20d7b569b60484cafb8c94072013c84688e75ea33b5c12930cbbee38f6",
+  "done": 6099,
+  "duplicate_canonical_ids": 0,
+  "elapsed_seconds": 19774.286085168016,
+  "eta_seconds": 0.0,
+  "failed": 49,
+  "generated_at": "2026-12-17T07:54:13.399413+00:00",
+  "hard_stop": false,
+  "interrupted": false,
+  "normalized_manifest": "/workspace/auditoria-data/reports/normalized-manifest.jsonl",
+  "normalized_manifest_sha256": "105c6ff1daee22bca14713fc4b0fd14cb1587ec476105fdadf886a4626ef7441",
+  "pending": 0,
+  "requests_made": 18440,
+  "retry_failed": false
+}

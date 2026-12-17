@@ -1,0 +1,27 @@
+{
+  "collisions": [
+    {
+      "base_id": "eli/decregul/31/1983/p",
+      "kept_by": "latest consolidation_date, then publication_date, then diploma legis id",
+      "others": [
+        {
+          "canonical_id": "eli/decregul/31/1983/p~dr297783",
+          "consolidation_date": "2015-02-16",
+          "diploma_legis_id": "297783",
+          "frag_id": "202402835",
+          "publication_date": "1983-04-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/1983-202402835"
+        }
+      ],
+      "primary": {
+        "canonical_id": "eli/decregul/31/1983/p",
+        "consolidation_date": "2015-02-16",
+        "diploma_legis_id": "312835",
+        "frag_id": "202345754",
+        "publication_date": "1983-04-18",
+        "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/1983-202345754"
+      }
+    }
+  ],
+  "scheme": "The bare canonical id is kept by the primary/latest consolidation: greatest DataUltimaConsolidada, then greatest publication date, then greatest DiplomaLegis id. Other diplomas that normalise to the same id are stored as {base}~dr{DiplomaLegisId}, or {base}~frag{frag_id} when the diploma id is missing. A different source URL never overwrites a stored act."
+}

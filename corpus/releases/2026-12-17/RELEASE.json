@@ -1,0 +1,145 @@
+{
+  "release_id": "2026-12-17",
+  "release_date": "2026-12-17",
+  "title": "First frozen corpus release: current consolidated Portuguese legislation from DRE, including Açores and Madeira regional acts",
+  "code_commit": "ab5c100b58fcbc921d602dddfb6e80faabe3cde9",
+  "source": "Diário da República Eletrónico (DRE), INCM",
+  "layout": {
+    "shards": "Each shard is a deterministic tar archive compressed with xz (LZMA2). Members are stored as normalized/acts/<file>.json.zst or normalized/relations/<file>.jsonl.zst, sorted by name, mtime 0, uid/gid 0, mode 0644. Extracting all shards into one directory rebuilds normalized/.",
+    "files": "Every member is the zstandard-compressed normalised file exactly as produced by the normaliser.",
+    "normalized_manifest": "reports/normalized-manifest.jsonl.xz. One JSON object per line: relpath, role, canonical_id, bytes, sha256. bytes and sha256 describe the DECOMPRESSED JSON content of the .zst file, not the .zst bytes."
+  },
+  "shards": [
+    {
+      "path": "shards/acts-nacional-dec-lei.tar.xz",
+      "bytes": 34285760,
+      "sha256": "a8a26965ee0380fa781bc85380931c0aeafbdf51a61152f91b4b9afeea19878f",
+      "contents": "acts/ files for national decreto-lei (filename prefix eli_dec-lei_)",
+      "file_count": 2187,
+      "uncompressed_bytes": 33994438,
+      "content_bytes": 195431256
+    },
+    {
+      "path": "shards/acts-nacional-other.tar.xz",
+      "bytes": 36268936,
+      "sha256": "9de441d3ed55341af671f467097b454a51cb625e0389c39b04b58a3dbc2280b0",
+      "contents": "acts/ files for all other national acts (not ending _a or _m, not eli_dec-lei_)",
+      "file_count": 3417,
+      "uncompressed_bytes": 35978681,
+      "content_bytes": 194976666
+    },
+    {
+      "path": "shards/acts-regional.tar.xz",
+      "bytes": 6687160,
+      "sha256": "e9342004f6ca489da4a549d4bb7b6eccc8983fe1d81b0b6ce30e95972cdc6b05",
+      "contents": "acts/ files for Açores (_a) and Madeira (_m) regional acts",
+      "file_count": 495,
+      "uncompressed_bytes": 6612998,
+      "content_bytes": 36025520
+    },
+    {
+      "path": "shards/relations.tar.xz",
+      "bytes": 5556456,
+      "sha256": "266e09545e75d2a757ed384dbe8adcf468924b19a496effe372394a9b31234ef",
+      "contents": "all relations/ files",
+      "file_count": 6099,
+      "uncompressed_bytes": 6311067,
+      "content_bytes": 109068361
+    }
+  ],
+  "totals": {
+    "shard_files": 12198,
+    "act_files": 6099,
+    "relation_files": 6099,
+    "shard_bytes": 82798312
+  },
+  "normalized_manifest": {
+    "path": "reports/normalized-manifest.jsonl.xz",
+    "sha256_uncompressed": "105c6ff1daee22bca14713fc4b0fd14cb1587ec476105fdadf886a4626ef7441",
+    "rows": 12198
+  },
+  "discovery_manifest": {
+    "path": "discovery/manifest.json.xz",
+    "bytes": 54384,
+    "sha256": "aff6609489aebb52a0c744cb31e2612080f1871d85510938713ec008c0108592",
+    "decompresses_to": "manifest.json",
+    "decompressed_bytes": 2351851,
+    "decompressed_sha256": "160e354c5894f623e0ddcb2e20fd534b07245fbb7f97a7a98391e68f6d77d8c2",
+    "discovery_id": "ae7e3a20d7b569b60484cafb8c94072013c84688e75ea33b5c12930cbbee38f6"
+  },
+  "reports": [
+    {
+      "path": "reports/canonical-claims.json.xz",
+      "bytes": 144944,
+      "sha256": "bcd0e7c8b84317baa09b26faaa886c67b5f0eafe9a1aa9bde188ac0ccb8c4699",
+      "decompresses_to": "canonical-claims.json",
+      "decompressed_bytes": 2703483,
+      "decompressed_sha256": "e9f32e437586a7bd9ca904bd0b60f3cb9d8c6e7da2f9d7a1a58e6ec4af016454"
+    },
+    {
+      "path": "reports/canonical-collisions.json",
+      "bytes": 1283,
+      "sha256": "c546b9556d1c66a0a51b38d46a04c46e17e75070746a398038e508b097736461"
+    },
+    {
+      "path": "reports/contract-failures-analysis.md",
+      "bytes": 9419,
+      "sha256": "15eb31233d8c1933e50eade0b16c7d00f6800d6fc73fbca61881e913465f8b76"
+    },
+    {
+      "path": "reports/coverage-addendum.md",
+      "bytes": 11385,
+      "sha256": "54d3c95cf44022c160e3b7b096233511ff9cf0ddff1745deba96ab2f02ea23f1"
+    },
+    {
+      "path": "reports/coverage.json",
+      "bytes": 6276,
+      "sha256": "afea04e0902c589a5d933c4283bcec64f3f924430c9197d105a111c09cd2c658"
+    },
+    {
+      "path": "reports/coverage.md",
+      "bytes": 2639,
+      "sha256": "1fed49353cf0e1094dc92e8e983e7b89f562cd9e8f02cb8bff5ba8e35a392c80"
+    },
+    {
+      "path": "reports/failed-acts-analysis.json",
+      "bytes": 70167,
+      "sha256": "0b51a4cd0836c3924f82cad5a6bd63ecc1707369426acad2500901007464352b"
+    },
+    {
+      "path": "reports/failed-acts-analysis.md",
+      "bytes": 10304,
+      "sha256": "40b3cd29dc04cc1fb46cb668654f9e5898da948852c46458f5426dd654d03779"
+    },
+    {
+      "path": "reports/failed-acts.txt",
+      "bytes": 4162,
+      "sha256": "29ba70a81768dc448d56295cba71f72a7cd038c3fa6be0792f24a529d31490d4"
+    },
+    {
+      "path": "reports/normalized-manifest.jsonl.xz",
+      "bytes": 525744,
+      "sha256": "2b1fa84aad7626bb521cbc8e4e898d585a151352c18a8e5454cecffe349f9bba",
+      "decompresses_to": "normalized-manifest.jsonl",
+      "decompressed_bytes": 2474912,
+      "decompressed_sha256": "105c6ff1daee22bca14713fc4b0fd14cb1587ec476105fdadf886a4626ef7441"
+    }
+  ],
+  "counts": {
+    "discovered": 6148,
+    "normalised_acts": 6099,
+    "failed": 49,
+    "failed_covered_elsewhere": 37,
+    "failed_unpublished_unidentifiable_stubs": 12,
+    "contract_failures": 0,
+    "canonical_collisions": 1,
+    "canonical_collision_detail": "DR 31/83 (Decreto Regulamentar n.º 31/83): two DRE diplomas share one ELI. Both kept, as eli/decregul/31/1983/p (bare id, DiplomaLegis 312835) and eli/decregul/31/1983/p~dr297783 (DiplomaLegis 297783)."
+  },
+  "license": {
+    "data": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Source: Auditoria Legislativa by Yousef Ebrahimi, https://github.com/yousefebrahimi0/auditoria-legislativa (CC BY 4.0)",
+    "note": "See LICENSE-DATA. Official legislative texts are not copyrighted in Portugal (Código do Direito de Autor e dos Direitos Conexos, art. 8.º)."
+  },
+  "verification": "See README.md in this directory. SHA256SUMS lists the sha256 of every other file in this release directory (README.md and RELEASE.json included)."
+}
