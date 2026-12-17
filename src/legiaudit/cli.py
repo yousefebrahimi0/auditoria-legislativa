@@ -1,4 +1,4 @@
-"""Command line: collect, extract citations, fetch-raw, validate, export-schemas."""
+"""Command line: collect, extract citations, fetch-raw, validate, export-schemas, verify-release."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from legiaudit.lean_gen import write_lean_shard
 from legiaudit.model.schema_export import SCHEMAS, export_schemas, load_schema
 from legiaudit.model.types import Act, Relation
 from legiaudit.paths import data_dir
+from legiaudit.release import verify_release
 from legiaudit.sources.guard import COMPARE_ONLY_HOSTS
 from legiaudit.storage.client import meta_key_for, open_storage
 from legiaudit.storage.compress import decompress_bytes, decompress_json, sha256_bytes
@@ -98,6 +99,15 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Where normalised JSON is written (default <data-dir>/normalized)",
     )
+    verify = sub.add_parser(
+        "verify-release",
+        help="Check a frozen corpus release directory against its RELEASE.json",
+    )
+    verify.add_argument(
+        "release_dir",
+        type=Path,
+        help="Directory that contains RELEASE.json, SHA256SUMS and shards/",
+    )
     args = parser.parse_args(argv)
     if args.command == "collect-prototype":
         return _collect()
@@ -144,6 +154,8 @@ def main(argv: list[str] | None = None) -> int:
         return _crawl_status(args)
     if args.command == "renormalize":
         return _renormalize(args)
+    if args.command == "verify-release":
+        return _verify_release(args.release_dir)
     parser.error(args.command)
     return 2
 
@@ -178,6 +190,16 @@ def _renormalize(args: argparse.Namespace) -> int:
     print(json.dumps(report, indent=2))
     if report["failed"] or report["duplicate_canonical_ids"]:
         return 1
+    return 0
+
+
+def _verify_release(release_dir: Path) -> int:
+    check = verify_release(release_dir)
+    if check.errors:
+        for error in check.errors:
+            print(error, file=sys.stderr)
+        return 1
+    print(json.dumps({"ok": True, "release": str(release_dir), "acts": check.acts, "files": check.files}))
     return 0
 
 
