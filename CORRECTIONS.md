@@ -44,6 +44,21 @@ Only findings with status `published` count toward headline numbers.
 | Non-provision number | The number is not a provision (a registry entry, a road, an address, a journal issue). | False positive |
 | Regional or series mismatch | The `/A`, `/M` or `/1` suffix was ignored or mixed up when matching the act. | Tooling bug, not a legal defect |
 | Regional application | A regional act applies a national act and cites its articles without naming it. | False positive if the target resolves in the national act |
+| Body starts later | A numbering body, partial annex or excerpt whose first article is not artigo 1.º. | Not a gap and not a finding |
+| Normaliser body split | The missing number is stored in another numbering body of the same act. | Tooling, not a defect in that body |
+| Omission marked in the text | The body text says the missing number was revoked, omitted or suppressed. | Not a gap |
+| Unattached other act | The sentence names another act or code and the resolver does not attach it. | `ambiguous`; no finding against the citing act |
+| Source repealed | The citing article or n.º is revoked. The target status stays `resolved` when the named number exists. `source_repealed` is true. | No finding from that citing unit |
+| Roman subalínea | A line `i)`, `ii)`, `iii)` (and the rest of that roman series) is a subalínea of the current alínea. `i)` is the alínea only when the list has already reached `i`. | Not an alínea gap |
+| Unused alínea letters | Portuguese lists skip `k`, `w` and `y`. `j)` followed by `l)` is a complete list. | Not an alínea gap |
+| List restarts | A quoted `Artigo N.º`, a new `N -`, or a later list that starts again at `a)` is a new list. | Not an alínea gap |
+| Ellipsis or glued letter | The previous alínea is only `[...]`, or the missing letter is already on that line after a semicolon (`fármacos;e)`). | Not an alínea gap |
+| Multi-letter suffix | `138.º-AA`, `138.º-BE` and the same series are continued insertions, not a broken suffix. | Not a malformed suffix |
+| Abbreviated statute | The words after the citation are an abbreviation of another statute (`EBF`, `LPCJP`, `CCP`, `ETAF`) rather than `Código` or `Lei n.º`. | Still emitted; false alarm in the Phase 4a precision sample |
+| Other act named earlier | The articles are added to a decree named before the citation (`aditado ao Decreto n.º …`). | Still emitted; false alarm in the Phase 4a precision sample |
+| Other act after a list | A list of articles ends with `todos da Lei n.º …`, or the act is named after the next citation in the same sentence. | Still emitted; false alarm in the Phase 4a precision sample |
+| Named regime or estatutos | `Lei do Orçamento do Estado`, `Lei Geral do Trabalho`, `Regime Geral …`, `regime jurídico …`, `dos Estatutos`, or `do Regulamento referido`. | Still emitted; false alarm in the Phase 4a precision sample |
+| Two revoked endpoints | A body stores only two revoked articles far apart. The integers between them are not an internal gap of a live sequence. | Still emitted as `tagging_parser_gap`; false alarm in the precision sample |
 
 ## Reference statuses (v4)
 

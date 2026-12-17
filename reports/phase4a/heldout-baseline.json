@@ -99,5 +99,5 @@
       "status_accuracy": 1.0
     }
   },
-  "note": "Score of the Phase 4a parser on benchmark/heldout/phase4a.jsonl. Candidate labels, AI-generated, not lawyer-reviewed."
+  "note": "Development-set score on benchmark/heldout/dev.jsonl (formerly phase4a.jsonl). Not a CI gate. The gate is reports/phase4a/blind-baseline.json. Candidate labels, AI-generated, not lawyer-reviewed."
 }

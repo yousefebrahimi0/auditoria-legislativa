@@ -721,6 +721,11 @@
           "title": "Source Eid",
           "type": "string"
         },
+        "source_repealed": {
+          "default": false,
+          "title": "Source Repealed",
+          "type": "boolean"
+        },
         "start": {
           "anyOf": [
             {

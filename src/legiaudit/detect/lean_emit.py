@@ -24,10 +24,23 @@ def scan_bodies(release_dir: Path) -> list[dict]:
     found: list[dict] = []
     for _name, payload in iter_members(release_dir, "acts/"):
         act = json.loads(payload)
-        for body_id, rows in numbering_rows(act).items():
+        grouped = numbering_rows(act)
+        numbers_by_body = {key: {int(row["number"]) for row in value} for key, value in grouped.items()}
+        for body_id, rows in grouped.items():
             if not rows or len(rows) > _MAX_ARTICLES:
                 continue
-            faults = article_faults(rows)
+            structural = [
+                {"number": row["number"], "suffix": row["suffix"], "revoked": row["revoked"]} for row in rows
+            ]
+            elsewhere: set[int] = set()
+            for other_id, numbers in numbers_by_body.items():
+                if other_id != body_id:
+                    elsewhere |= numbers
+            faults = article_faults(rows, occupied_elsewhere=elsewhere)
+            # Lean sees only number, suffix and revoked. Skip a body whose text or
+            # another body removes a gap, so the proved list is the kernel list.
+            if faults != article_faults(structural):
+                continue
             found.append(
                 {
                     "canonical_id": str(act.get("canonical_id")),

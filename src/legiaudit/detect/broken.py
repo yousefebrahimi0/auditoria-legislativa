@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import re
 
+from legiaudit.citations.bodies import following_is_anaphora
+from legiaudit.citations.extract import _names_another_act
 from legiaudit.detect.common import DISCLAIMER, FALSE_ALARM_NOTES, evidence, finding_id
 from legiaudit.detect.numbering_rules import looks_revoked
 from legiaudit.model.types import AuditFinding, FindingStatus, ReferenceStatus, TaxonomyClass
@@ -42,6 +44,10 @@ def broken_reference_findings(
     for ref in refs:
         note = getattr(ref, "note", None) or (ref.get("note") if isinstance(ref, dict) else None)
         if note in FALSE_ALARM_NOTES:
+            continue
+        if _citing_repealed(act, ref):
+            continue
+        if _unattached_other_act(act, ref):
             continue
         status = _status(ref)
         if status in _SKIP_STATUS or status is None:
@@ -378,3 +384,43 @@ def _field(ref, name):
     if isinstance(ref, dict):
         return ref.get(name)
     return getattr(ref, name, None)
+
+
+def _unattached_other_act(act, ref) -> bool:
+    """The next clause names another act or code and the resolver left this act.
+
+    Checking the citing act would report that article as missing here.
+    """
+    structure = _structure(ref) or {}
+    target = str(structure.get("target_act") or "")
+    if target not in {"", "this", str(act.get("canonical_id") or "")}:
+        return False
+    following = _following_text(act, ref)
+    return following_is_anaphora(following) or _names_another_act(following)
+
+
+def _following_text(act, ref) -> str:
+    end = _field(ref, "end")
+    eid = str(_field(ref, "source_eId") or "")
+    if end is None or not eid:
+        return ""
+    for article in act.get("articles") or []:
+        texts = [(article.get("eId"), article.get("text") or "")]
+        texts += [(item.get("eId"), item.get("text") or "") for item in article.get("numbers") or []]
+        for unit_eid, text in texts:
+            if unit_eid == eid:
+                return text[int(end) : int(end) + 180]
+    return ""
+
+
+def _citing_repealed(act, ref) -> bool:
+    """A repealed citing unit does not produce a broken-reference candidate."""
+    if _field(ref, "source_repealed"):
+        return True
+    eid = str(_field(ref, "source_eId") or "")
+    if not eid:
+        return False
+    for article in act.get("articles") or []:
+        if article.get("eId") == eid or any(item.get("eId") == eid for item in article.get("numbers") or []):
+            return str(article.get("state") or "") in {"repealed", "suspended"}
+    return False

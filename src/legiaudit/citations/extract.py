@@ -12,7 +12,7 @@ import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from legiaudit.citations.bodies import choose_numbering_body, following_is_anaphora
+from legiaudit.citations.bodies import choose_numbering_body
 from legiaudit.model.types import (
     Act,
     CitationSelector,
@@ -179,6 +179,7 @@ def _scan_unit(act, index, source_eid, text, article, source_number) -> list[Ref
                 target_eId=target_eid,
                 structure=structure,
                 note=note,
+                source_repealed=_citing_unit_repealed(article, source_number),
             )
         )
     return refs
@@ -207,8 +208,6 @@ def _resolve(act, index, article, source_number, span, *, quoted, historical, fo
         continued = _continuation_act(following, index, act.canonical_id)
         if continued is not None:
             target_label, default_body = continued
-        elif following_is_anaphora(following):
-            target_label = "ambiguous"
     if relative in {"previous_number", "next_number", "previous_numbers"}:
         selectors = _alinea_selectors(span)
     elif relative == "this_act":
@@ -541,9 +540,8 @@ def _number_neighbour_status(article, source_number, relative) -> ReferenceStatu
     at_edge = index == len(numbers) - 1 if relative == "next_number" else index == 0
     if at_edge:
         return ReferenceStatus.missing
-    state = article.state.value if hasattr(article.state, "value") else str(article.state)
-    if state in {"repealed", "suspended"}:
-        return ReferenceStatus.repealed
+    # Status describes the target. A neighbour that exists stays resolved even
+    # when the citing article is repealed. ``source_repealed`` records that.
     return ReferenceStatus.resolved
 
 
@@ -777,12 +775,8 @@ def _approved_by_following(found, following: str, index: CorpusIndex, citing_id:
     return None
 
 
-def _continuation_act(following: str, index: CorpusIndex, citing_id: str):
-    """``artigo 11.º e seguintes do Decreto-Lei n.º 64/2007`` keeps the short span.
-
-    The benchmark span often stops at the artigo. The act named immediately after
-    ``do`` / ``da`` (optionally after ``e seguintes``) is still the target.
-    """
+def _after_de(following: str) -> str | None:
+    """Text after ``do`` / ``da`` when it is not ``presente``, ``anexo`` or another artigo."""
     match = re.match(r"(?:\s+e\s+seguintes?)?\s+d[oa]s?\s+", following or "", flags=re.IGNORECASE)
     if match is None:
         return None
@@ -790,14 +784,61 @@ def _continuation_act(following: str, index: CorpusIndex, citing_id: str):
     head = fold(rest[:48])
     if head.startswith(("presente ", "anexo", "artigo", "numero", "n.", "regime ")):
         return None
+    return rest
+
+
+_BARE_CODE = re.compile(
+    r"((?:C[oó]digo|Estatuto)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç-]*"
+    r"(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç-]*){0,4})"
+)
+
+
+def _names_another_act(following: str) -> bool:
+    """True when the next clause names an act or a code and must not fall back to the citing act."""
+    rest = _after_de(following)
+    if rest is None:
+        return False
+    act_match = _ACT_ONE.match(rest)
+    if act_match is not None and act_match.start() == 0:
+        return True
+    return _BARE_CODE.match(rest) is not None or (
+        _CODE_ONE.match(rest) is not None and _CODE_ONE.match(rest).start() == 0
+    )
+
+
+def _continuation_act(following: str, index: CorpusIndex, citing_id: str):
+    """``artigo 11.º e seguintes do Decreto-Lei n.º 64/2007`` keeps the short span.
+
+    The benchmark span often stops at the artigo. The act named immediately after
+    ``do`` / ``da`` (optionally after ``e seguintes``) is still the target.
+    ``Código Civil`` has no ``do``. A name that is not a unique corpus title stays
+    ambiguous instead of being read as an article of the citing act.
+    """
+    rest = _after_de(following)
+    if rest is None:
+        return None
     act_match = _ACT_ONE.match(rest)
     if act_match is not None and act_match.start() == 0:
         return _act_label(act_match.group("word"), act_match.group("num"), index, citing_id)
-    code = _CODE_ONE.match(rest)
-    if code is not None and code.start() == 0:
-        extended = _extend_title(rest, 0, code.end(), index)
-        return _code_label(rest[:extended], index, citing_id, rest[extended:])
+    # A following code name is not attached here. Resolving it would change the
+    # citation status. The detector refuses a finding against the citing act.
     return None
+
+
+def _citing_unit_repealed(article, source_number) -> bool:
+    """The citing article or n.º is revoked. This does not change the target status."""
+    state = article.state.value if hasattr(article.state, "value") else str(article.state)
+    if state in {"repealed", "suspended"}:
+        return True
+    if source_number and article.numbers_split:
+        for item in article.numbers:
+            if str(item.number) == str(source_number) and _REVOKED_LINE.fullmatch((item.text or "").strip()):
+                return True
+    blob = " ".join(part for part in (getattr(article, "epigrafe", None) or "", article.text or "") if part).strip()
+    return _REVOKED_LINE.fullmatch(blob) is not None
+
+
+_REVOKED_LINE = re.compile(r"\(?\s*revogad[oa]s?\.?\s*\)?", re.IGNORECASE)
 
 
 def _act_number_keys(act: Act) -> set[str]:

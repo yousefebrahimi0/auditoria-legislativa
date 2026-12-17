@@ -6,7 +6,8 @@ namespace AuditoriaLegislativa.Numbering
 Article-number faults inside one numbering body.
 
 A revoked article is still a row, so it occupies its number. A gap is a missing
-integer between 1 and the highest stored number, not a ``(Revogado.)`` line.
+integer strictly between the lowest and highest stored numbers, not a hole
+before the first article and not a ``(Revogado.)`` line.
 The suffix ``-A`` does not open a numeric gap. A suffix is one letter A–Z.
 Document order must follow ``(number, suffix)``, and the bare article comes
 before ``-A``. This is the same function as ``article_faults`` in
@@ -43,15 +44,23 @@ def maxN : List Row → Nat
   | [] => 0
   | r :: rs => max r.n (maxN rs)
 
+/-- Lowest stored number. `0` means the list is empty. -/
+def minN : List Row → Nat
+  | [] => 0
+  | r :: rs =>
+      match minN rs with
+      | 0 => r.n
+      | m => min r.n m
+
 def hasN (rows : List Row) (k : Nat) : Bool :=
   rows.any fun r => r.n == k
 
-/-- Missing numbers from 1 up to `k`, highest first. `sortStrings` puts them in order. -/
-def gapFaults (rows : List Row) : Nat → List String
+/-- Missing numbers strictly above `lo` and up to `hi`, highest first. -/
+def gapFaults (rows : List Row) (lo : Nat) : Nat → List String
   | 0 => []
   | n + 1 =>
-      let rest := gapFaults rows n
-      if hasN rows (n + 1) then rest else s!"gap:{n + 1}" :: rest
+      let rest := gapFaults rows lo n
+      if n + 1 ≤ lo || hasN rows (n + 1) then rest else s!"gap:{n + 1}" :: rest
 
 def countKey (rows : List Row) (n : Nat) (suf : String) : Nat :=
   rows.foldl (fun acc r => if r.n == n && r.suf == suf then acc + 1 else acc) 0
@@ -103,7 +112,8 @@ def eraseDupSorted : List String → List String
 
 def faultsOf (rows : List Row) : List String :=
   let hi := maxN rows
-  let raw := orderFaults rows none ++ malformed rows ++ gapFaults rows hi ++ dupFaults rows ++ skipFaults rows hi
+  let lo := minN rows
+  let raw := orderFaults rows none ++ malformed rows ++ gapFaults rows lo hi ++ dupFaults rows ++ skipFaults rows hi
   eraseDupSorted (sortStrings raw)
 
 end AuditoriaLegislativa.Numbering

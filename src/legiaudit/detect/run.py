@@ -101,7 +101,9 @@ def detect_with_index(
                 rows = broken_reference_findings(
                     act, refs, kept_relations.get(canonical, []), release_sha, catalogue
                 )
-                rows.extend(numbering_findings(act, release_sha, proved))
+                rows.extend(
+                    numbering_findings(act, release_sha, proved, kept_relations.get(canonical, []))
+                )
             except (TypeError, ValueError, KeyError) as exc:
                 errors.append(f"{canonical}: {exc}")
                 continue

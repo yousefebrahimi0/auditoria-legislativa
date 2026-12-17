@@ -1,8 +1,8 @@
-"""Score benchmark/heldout/phase4a.jsonl.
+"""Score a Phase 4a citation file.
 
-Labels were read from the act text for the Phase 4a numbering-body rules.
---before loads the Phase 3 parser from a path. --check fails when a score
-falls below the recorded baseline.
+``benchmark/heldout/dev.jsonl`` was used while the rules were written.
+``benchmark/heldout/phase4a-blind.jsonl`` was drawn after the code was frozen.
+--check fails when a score falls below the recorded baseline.
 """
 
 from __future__ import annotations
@@ -24,12 +24,22 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score the Phase 4a held-out set")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--baseline", type=Path, default=None)
-    parser.add_argument("--cases", type=Path, default=repo_root() / "benchmark" / "heldout" / "phase4a.jsonl")
+    parser.add_argument(
+        "--cases",
+        type=Path,
+        default=repo_root() / "benchmark" / "heldout" / "phase4a-blind.jsonl",
+    )
     parser.add_argument("--release", type=Path, default=repo_root() / "corpus" / "releases" / "2026-12-17")
-    parser.add_argument("--before-parser", type=Path, default=None, help="Phase 3 extract.py to score as the before column")
+    parser.add_argument(
+        "--before-parser",
+        type=Path,
+        default=None,
+        help="Phase 3 extract.py to score as the before column",
+    )
     args = parser.parse_args(argv)
     rows = [json.loads(line) for line in args.cases.read_text(encoding="utf-8").splitlines() if line.strip()]
     report = score_cases(rows, args.release, args.before_parser)
+    report["set"] = str(args.cases)
     drops: list[str] = []
     if args.baseline is not None:
         baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
@@ -72,7 +82,6 @@ def score_cases(rows: list[dict], release: Path, before_parser: Path | None) -> 
             )
     scorer = _scorer()
     report = scorer.score_predictions(rows, grouped)
-    report["set"] = str(Path(rows and "benchmark/heldout/phase4a.jsonl"))
     report["parser"] = "phase3" if before_parser else "phase4a"
     misses = []
     # Recompute misses for the report, capped.

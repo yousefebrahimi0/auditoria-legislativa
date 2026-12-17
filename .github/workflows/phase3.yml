@@ -18,7 +18,7 @@ jobs:
       - name: Held-out and benchmark floor
         run: uv run pytest tests/test_phase3_parse.py tests/test_heldout.py tests/test_citations.py
       - name: Benchmark does not drop below the recorded baseline
-        run: uv run python scripts/score_citations.py --check --baseline reports/phase3/benchmark-baseline.json
+        run: uv run python scripts/score_citations.py --check --baseline reports/phase4a/benchmark-floor.json
       - name: Blind held-out does not drop below its recorded score
         run: uv run python scripts/score_heldout.py --check --baseline reports/phase3/blind-baseline.json
       - name: Parse the deterministic CI subset

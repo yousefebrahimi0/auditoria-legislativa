@@ -17,12 +17,12 @@ jobs:
         run: uv sync --locked
       - name: Tests
         run: uv run pytest tests/test_phase4a.py tests/test_citations.py tests/test_heldout.py tests/test_phase3_parse.py
-      - name: Frozen benchmark does not drop
-        run: uv run python scripts/score_citations.py --check --baseline reports/phase3/benchmark-baseline.json
+      - name: Frozen benchmark does not drop below the Phase 3 after scores
+        run: uv run python scripts/score_citations.py --check --baseline reports/phase4a/benchmark-floor.json
       - name: Blind set does not drop
         run: uv run python scripts/score_heldout.py --check --baseline reports/phase3/blind-baseline.json
-      - name: Phase 4a held-out does not drop
-        run: uv run python scripts/score_phase4a.py --check --baseline reports/phase4a/heldout-baseline.json
+      - name: Phase 4a blind set does not drop
+        run: uv run python scripts/score_phase4a.py --check --baseline reports/phase4a/blind-baseline.json --cases benchmark/heldout/phase4a-blind.jsonl
       - name: Recall sample does not drop
         run: uv run python scripts/score_recall.py --check --baseline reports/phase4a/recall-baseline.json
       - name: Detectors on the deterministic subset

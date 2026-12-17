@@ -1,0 +1,76 @@
+{
+  "disclaimer": "Candidate review, AI-generated, not lawyer-reviewed.",
+  "seed": "auditoria-legislativa-phase4a-precision-v1",
+  "draw": "lowest sha256(seed + finding id), after the detector code stopped changing",
+  "by_detector": {
+    "broken_reference": {
+      "n": 40,
+      "true": 25,
+      "precision": 0.625,
+      "false_alarm_causes": {
+        "Other act after a list (todos da Lei n.º)": 1,
+        "Abbreviated statute (EBF)": 1,
+        "Abbreviated statute (LPCJP)": 1,
+        "Other act after a coordinated citation (Lei n.º 147/99)": 1,
+        "Other act named earlier (aditamento ao Decreto n.º 44623) and quoted new wording": 1,
+        "Named regime or estatutos (Lei do Orçamento do Estado)": 2,
+        "Other act named earlier (aditamento ao Decreto-Lei n.º 287/2003)": 1,
+        "Abbreviated statute (CCP)": 1,
+        "Named regime or estatutos (Lei Geral do Trabalho em Funções Públicas)": 1,
+        "Abbreviated statute (ETAF)": 1,
+        "Named regime or estatutos (Regime Geral das Instituições de Crédito e Sociedades Financeiras)": 1,
+        "Named regime or estatutos (Regulamento referido na alínea anterior)": 1,
+        "Named regime or estatutos (regime jurídico)": 1,
+        "Named regime or estatutos (dos Estatutos)": 1
+      }
+    },
+    "numbering_integrity": {
+      "n": 40,
+      "true": 40,
+      "precision": 1.0,
+      "false_alarm_causes": {}
+    }
+  },
+  "by_class": {
+    "confirmed_enacted_defect": {
+      "n": 15,
+      "true": 8,
+      "precision": 0.5333,
+      "false_alarm_causes": {
+        "Other act after a list (todos da Lei n.º)": 1,
+        "Abbreviated statute (EBF)": 1,
+        "Abbreviated statute (LPCJP)": 1,
+        "Other act after a coordinated citation (Lei n.º 147/99)": 1,
+        "Other act named earlier (aditamento ao Decreto n.º 44623) and quoted new wording": 1,
+        "Named regime or estatutos (Lei do Orçamento do Estado)": 1,
+        "Other act named earlier (aditamento ao Decreto-Lei n.º 287/2003)": 1
+      }
+    },
+    "repealed_placeholder": {
+      "n": 15,
+      "true": 15,
+      "precision": 1.0,
+      "false_alarm_causes": {}
+    },
+    "editorial": {
+      "n": 15,
+      "true": 15,
+      "precision": 1.0,
+      "false_alarm_causes": {}
+    },
+    "consolidation_slip": {
+      "n": 15,
+      "true": 15,
+      "precision": 1.0,
+      "false_alarm_causes": {}
+    },
+    "tagging_parser_gap": {
+      "n": 15,
+      "true": 14,
+      "precision": 0.9333,
+      "false_alarm_causes": {
+        "Two revoked endpoints": 1
+      }
+    }
+  }
+}

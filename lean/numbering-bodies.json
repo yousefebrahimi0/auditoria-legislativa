@@ -2,65 +2,194 @@
   "release_sha256": "b6d82b4cf31ad4b3a1343c0a051f90df98b0a867fc89cd8b814cdb2bb6644bbe",
   "bodies": [
     {
-      "canonical_id": "eli/avbdp/11/2005/p",
+      "canonical_id": "eli/dec-lei/1/2007/p",
+      "body_id": "dec",
+      "rows": [
+        {
+          "n": 1,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 1,
+          "suf": "A",
+          "rev": false
+        },
+        {
+          "n": 5,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 9,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 10,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 11,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 12,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 13,
+          "suf": "",
+          "rev": false
+        }
+      ],
+      "faults": [
+        "gap:2",
+        "gap:3",
+        "gap:4",
+        "gap:6",
+        "gap:7",
+        "gap:8"
+      ]
+    },
+    {
+      "canonical_id": "eli/dec-lei/160/1980/p",
+      "body_id": "anx",
+      "rows": [
+        {
+          "n": 1,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 3,
+          "suf": "A",
+          "rev": false
+        }
+      ],
+      "faults": [
+        "gap:2"
+      ]
+    },
+    {
+      "canonical_id": "eli/dec-lei/265/1999/p",
+      "body_id": "anx_2",
+      "rows": [
+        {
+          "n": 6,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 8,
+          "suf": "",
+          "rev": false
+        }
+      ],
+      "faults": [
+        "gap:7"
+      ]
+    },
+    {
+      "canonical_id": "eli/dec-lei/51/2024/p",
+      "body_id": "dec",
+      "rows": [
+        {
+          "n": 3,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 4,
+          "suf": "A",
+          "rev": false
+        },
+        {
+          "n": 8,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 11,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 12,
+          "suf": "",
+          "rev": false
+        }
+      ],
+      "faults": [
+        "gap:10",
+        "gap:5",
+        "gap:6",
+        "gap:7",
+        "gap:9"
+      ]
+    },
+    {
+      "canonical_id": "eli/declegreg/22/2018/m",
       "body_id": "anx_2",
       "rows": [
         {
           "n": 4,
           "suf": "",
-          "rev": true
+          "rev": false
         },
         {
           "n": 5,
           "suf": "",
-          "rev": true
-        },
-        {
-          "n": 6,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 7,
-          "suf": "",
-          "rev": true
+          "rev": false
         },
         {
           "n": 8,
           "suf": "",
-          "rev": true
+          "rev": false
         },
         {
           "n": 9,
           "suf": "",
-          "rev": true
-        },
-        {
-          "n": 10,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 11,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 12,
-          "suf": "",
-          "rev": true
+          "rev": false
         }
       ],
       "faults": [
-        "gap:1",
-        "gap:2",
-        "gap:3"
+        "gap:6",
+        "gap:7"
       ]
     },
     {
-      "canonical_id": "eli/dec-lei/158/2006/p",
-      "body_id": "anx_3",
+      "canonical_id": "eli/lei/46/2020/p",
+      "body_id": "anx",
       "rows": [
+        {
+          "n": 1,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 2,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 3,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 4,
+          "suf": "",
+          "rev": false
+        },
+        {
+          "n": 5,
+          "suf": "",
+          "rev": false
+        },
         {
           "n": 6,
           "suf": "",
@@ -69,11 +198,6 @@
         {
           "n": 7,
           "suf": "",
-          "rev": false
-        },
-        {
-          "n": 7,
-          "suf": "A",
           "rev": false
         },
         {
@@ -122,99 +246,15 @@
           "rev": false
         },
         {
-          "n": 17,
-          "suf": "",
+          "n": 16,
+          "suf": "A",
           "rev": false
         },
         {
           "n": 18,
           "suf": "",
           "rev": false
-        }
-      ],
-      "faults": [
-        "gap:1",
-        "gap:2",
-        "gap:3",
-        "gap:4",
-        "gap:5"
-      ]
-    },
-    {
-      "canonical_id": "eli/dec-lei/262/2012/p",
-      "body_id": "anx_5",
-      "rows": [
-        {
-          "n": 34,
-          "suf": "",
-          "rev": false
         },
-        {
-          "n": 35,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 36,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 37,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 38,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 39,
-          "suf": "",
-          "rev": false
-        }
-      ],
-      "faults": [
-        "gap:1",
-        "gap:10",
-        "gap:11",
-        "gap:12",
-        "gap:13",
-        "gap:14",
-        "gap:15",
-        "gap:16",
-        "gap:17",
-        "gap:18",
-        "gap:19",
-        "gap:2",
-        "gap:20",
-        "gap:21",
-        "gap:22",
-        "gap:23",
-        "gap:24",
-        "gap:25",
-        "gap:26",
-        "gap:27",
-        "gap:28",
-        "gap:29",
-        "gap:3",
-        "gap:30",
-        "gap:31",
-        "gap:32",
-        "gap:33",
-        "gap:4",
-        "gap:5",
-        "gap:6",
-        "gap:7",
-        "gap:8",
-        "gap:9"
-      ]
-    },
-    {
-      "canonical_id": "eli/dec-lei/448/1979/p",
-      "body_id": "anx_3",
-      "rows": [
         {
           "n": 19,
           "suf": "",
@@ -228,335 +268,44 @@
         {
           "n": 21,
           "suf": "",
-          "rev": true
+          "rev": false
         },
         {
           "n": 22,
           "suf": "",
           "rev": false
-        },
-        {
-          "n": 23,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 24,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 25,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 26,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 27,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 28,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 29,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 30,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 31,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 32,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 32,
-          "suf": "A",
-          "rev": false
-        },
-        {
-          "n": 33,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 33,
-          "suf": "A",
-          "rev": false
-        },
-        {
-          "n": 34,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 35,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 36,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 36,
-          "suf": "A",
-          "rev": false
-        },
-        {
-          "n": 36,
-          "suf": "B",
-          "rev": false
         }
       ],
       "faults": [
-        "gap:1",
-        "gap:10",
-        "gap:11",
-        "gap:12",
-        "gap:13",
-        "gap:14",
-        "gap:15",
-        "gap:16",
-        "gap:17",
-        "gap:18",
-        "gap:2",
-        "gap:3",
-        "gap:4",
-        "gap:5",
-        "gap:6",
-        "gap:7",
-        "gap:8",
-        "gap:9"
+        "gap:17"
       ]
     },
     {
-      "canonical_id": "eli/declegreg/1-a/2020/m",
-      "body_id": "anx_2",
-      "rows": [
-        {
-          "n": 4,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 5,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 6,
-          "suf": "",
-          "rev": false
-        }
-      ],
-      "faults": [
-        "gap:1",
-        "gap:2",
-        "gap:3"
-      ]
-    },
-    {
-      "canonical_id": "eli/decregulreg/14/2015/m",
-      "body_id": "anx_2",
-      "rows": [
-        {
-          "n": 5,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 6,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 7,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 8,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 9,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 10,
-          "suf": "",
-          "rev": true
-        }
-      ],
-      "faults": [
-        "gap:1",
-        "gap:2",
-        "gap:3",
-        "gap:4"
-      ]
-    },
-    {
-      "canonical_id": "eli/lei/4/2001/p",
+      "canonical_id": "eli/port/172-a/2015/p",
       "body_id": "anx_3",
       "rows": [
         {
-          "n": 34,
+          "n": 8,
           "suf": "",
-          "rev": true
+          "rev": false
         },
         {
-          "n": 35,
+          "n": 11,
           "suf": "",
-          "rev": true
-        },
-        {
-          "n": 36,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 37,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 38,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 39,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 40,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 41,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 42,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 43,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 44,
-          "suf": "",
-          "rev": true
-        },
-        {
-          "n": 44,
-          "suf": "A",
-          "rev": true
-        },
-        {
-          "n": 44,
-          "suf": "B",
-          "rev": true
-        },
-        {
-          "n": 44,
-          "suf": "C",
-          "rev": true
-        },
-        {
-          "n": 44,
-          "suf": "D",
-          "rev": true
-        },
-        {
-          "n": 44,
-          "suf": "E",
-          "rev": true
-        },
-        {
-          "n": 44,
-          "suf": "F",
-          "rev": true
-        },
-        {
-          "n": 44,
-          "suf": "G",
-          "rev": true
-        },
-        {
-          "n": 44,
-          "suf": "H",
-          "rev": true
+          "rev": false
         }
       ],
       "faults": [
-        "gap:1",
         "gap:10",
-        "gap:11",
-        "gap:12",
-        "gap:13",
-        "gap:14",
-        "gap:15",
-        "gap:16",
-        "gap:17",
-        "gap:18",
-        "gap:19",
-        "gap:2",
-        "gap:20",
-        "gap:21",
-        "gap:22",
-        "gap:23",
-        "gap:24",
-        "gap:25",
-        "gap:26",
-        "gap:27",
-        "gap:28",
-        "gap:29",
-        "gap:3",
-        "gap:30",
-        "gap:31",
-        "gap:32",
-        "gap:33",
-        "gap:4",
-        "gap:5",
-        "gap:6",
-        "gap:7",
-        "gap:8",
         "gap:9"
       ]
     },
     {
-      "canonical_id": "eli/port/180/2022/p",
-      "body_id": "anx_5",
+      "canonical_id": "eli/port/441/2009/p",
+      "body_id": "anx_3",
       "rows": [
         {
-          "n": 16,
+          "n": 15,
           "suf": "",
           "rev": false
         },
@@ -564,44 +313,10 @@
           "n": 17,
           "suf": "",
           "rev": false
-        },
-        {
-          "n": 18,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 19,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 20,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 21,
-          "suf": "",
-          "rev": false
         }
       ],
       "faults": [
-        "gap:1",
-        "gap:10",
-        "gap:11",
-        "gap:12",
-        "gap:13",
-        "gap:14",
-        "gap:15",
-        "gap:2",
-        "gap:3",
-        "gap:4",
-        "gap:5",
-        "gap:6",
-        "gap:7",
-        "gap:8",
-        "gap:9"
+        "gap:16"
       ]
     },
     {
@@ -664,70 +379,90 @@
       "faults": []
     },
     {
-      "canonical_id": "eli/avbdp/6/2003/p",
-      "body_id": "dec",
+      "canonical_id": "eli/avbdp/11/2005/p",
+      "body_id": "anx_2",
       "rows": [
-        {
-          "n": 1,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 2,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 3,
-          "suf": "",
-          "rev": false
-        },
-        {
-          "n": 3,
-          "suf": "A",
-          "rev": false
-        },
         {
           "n": 4,
           "suf": "",
-          "rev": false
+          "rev": true
         },
         {
           "n": 5,
           "suf": "",
-          "rev": false
+          "rev": true
         },
         {
           "n": 6,
           "suf": "",
-          "rev": false
+          "rev": true
+        },
+        {
+          "n": 7,
+          "suf": "",
+          "rev": true
+        },
+        {
+          "n": 8,
+          "suf": "",
+          "rev": true
+        },
+        {
+          "n": 9,
+          "suf": "",
+          "rev": true
+        },
+        {
+          "n": 10,
+          "suf": "",
+          "rev": true
+        },
+        {
+          "n": 11,
+          "suf": "",
+          "rev": true
+        },
+        {
+          "n": 12,
+          "suf": "",
+          "rev": true
         }
       ],
       "faults": []
     },
     {
-      "canonical_id": "eli/dec-lei/1-a/2026/p",
-      "body_id": "dec",
+      "canonical_id": "eli/avbdp/11/2005/p",
+      "body_id": "anx_3",
       "rows": [
         {
-          "n": 1,
+          "n": 13,
           "suf": "",
-          "rev": false
+          "rev": true
         },
         {
-          "n": 2,
+          "n": 14,
           "suf": "",
-          "rev": false
+          "rev": true
         },
         {
-          "n": 2,
-          "suf": "A",
-          "rev": false
+          "n": 15,
+          "suf": "",
+          "rev": true
         },
         {
-          "n": 3,
+          "n": 16,
           "suf": "",
-          "rev": false
+          "rev": true
+        },
+        {
+          "n": 17,
+          "suf": "",
+          "rev": true
+        },
+        {
+          "n": 18,
+          "suf": "",
+          "rev": true
         }
       ],
       "faults": []

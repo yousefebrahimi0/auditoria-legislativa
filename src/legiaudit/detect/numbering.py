@@ -7,9 +7,13 @@ not emitted. Unsplit n.º text is not treated as a n.º sequence. Findings stay
 
 from __future__ import annotations
 
+import re
+
 from legiaudit.detect.common import DISCLAIMER, evidence, finding_id
 from legiaudit.detect.numbering_rules import alinea_faults, article_faults, looks_revoked, number_faults
 from legiaudit.model.types import AuditFinding, FindingStatus, TaxonomyClass
+
+_AMEND = {"amends", "rectifies", "amendment_note", "republishes"}
 
 _ARTICLE_KINDS = {"gap", "duplicate", "order", "suffix-malformed", "suffix-skip"}
 
@@ -27,6 +31,7 @@ def numbering_rows(act: dict) -> dict[str, list[dict]]:
                 "eId": article.get("eId"),
                 "number": number,
                 "suffix": str(article.get("suffix") or ""),
+                "text": article.get("text") or "",
                 "revoked": looks_revoked(
                     article.get("text") or "",
                     article.get("epigrafe"),
@@ -37,14 +42,38 @@ def numbering_rows(act: dict) -> dict[str, list[dict]]:
     return grouped
 
 
-def numbering_findings(act: dict, release_sha: str, proved: set[str] | None = None) -> list[AuditFinding]:
+def numbering_findings(
+    act: dict,
+    release_sha: str,
+    proved: set[str] | None = None,
+    relations: list[dict] | None = None,
+) -> list[AuditFinding]:
     proved = proved or set()
+    relations = relations or []
     rows_by_body = numbering_rows(act)
+    numbers_by_body = {
+        body_id: {int(row["number"]) for row in rows} for body_id, rows in rows_by_body.items()
+    }
     articles = list(act.get("articles") or [])
     found: list[AuditFinding] = []
     for body_id, rows in rows_by_body.items():
-        for fault in article_faults(rows):
-            found.append(_finding(act, body_id, fault, rows, release_sha, proved, source=_body_blurb(rows)))
+        elsewhere: set[int] = set()
+        for other_id, numbers in numbers_by_body.items():
+            if other_id != body_id:
+                elsewhere |= numbers
+        for fault in article_faults(rows, occupied_elsewhere=elsewhere):
+            found.append(
+                _finding(
+                    act,
+                    body_id,
+                    fault,
+                    rows,
+                    release_sha,
+                    proved,
+                    source=_body_blurb(rows),
+                    relations=_supporting_relations(relations, fault),
+                )
+            )
     for article in articles:
         if article.get("numbers_split"):
             numbers = [str(item.get("number")) for item in article.get("numbers") or []]
@@ -97,7 +126,9 @@ def numbering_findings(act: dict, release_sha: str, proved: set[str] | None = No
     return found
 
 
-def _finding(act, body_id, fault, rows, release_sha, proved, *, source, eid=None, quote=None) -> AuditFinding:
+def _finding(
+    act, body_id, fault, rows, release_sha, proved, *, source, eid=None, quote=None, relations=None
+) -> AuditFinding:
     kind = fault.split(":", 1)[0]
     editorial = {
         "suffix-malformed",
@@ -107,7 +138,13 @@ def _finding(act, body_id, fault, rows, release_sha, proved, *, source, eid=None
         "numero-order",
         "numero-duplicate",
     }
-    taxonomy = TaxonomyClass.editorial if kind in editorial else TaxonomyClass.consolidation_slip
+    support = relations or []
+    if kind in editorial:
+        taxonomy = TaxonomyClass.editorial
+    elif kind == "gap" and support:
+        taxonomy = TaxonomyClass.consolidation_slip
+    else:
+        taxonomy = TaxonomyClass.tagging_parser_gap
     article_level = any(fault.startswith(f"{item}:") for item in _ARTICLE_KINDS)
     proved_here = article_level and _proof_key(act, body_id, fault) in proved
     status = FindingStatus.proven_in_lean if proved_here else FindingStatus.candidate
@@ -129,10 +166,30 @@ def _finding(act, body_id, fault, rows, release_sha, proved, *, source, eid=None
             dre_url=str(act.get("source_url") or ""),
             absence_proof=_absence(fault, rows) if kind == "gap" else None,
             target_text=None,
+            relations=support,
         ),
         corpus_release_sha256=release_sha,
         disclaimer=DISCLAIMER,
     )
+
+
+def _supporting_relations(relations: list[dict], fault: str) -> list[dict]:
+    """Amendment rows that name the missing article. That is the consolidation-slip evidence."""
+    kind, _, rest = fault.partition(":")
+    if kind != "gap":
+        return []
+    number = rest.split("-", 1)[0]
+    if not number.isdigit():
+        return []
+    hits = []
+    pattern = re.compile(rf"(?<!\d){number}(?!\d)")
+    for row in relations:
+        if str(row.get("type") or "") not in _AMEND:
+            continue
+        label = str(row.get("affected_label") or "")
+        if pattern.search(label):
+            hits.append(row)
+    return hits
 
 
 def proof_key(canonical_id: str, body_id: str, fault: str) -> str:

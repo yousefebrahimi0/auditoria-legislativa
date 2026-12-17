@@ -35,20 +35,34 @@ def test_revoked_article_is_not_a_numbering_gap():
 
 def test_numeric_gap_duplicate_order_and_suffix():
     assert article_faults([_row(1), _row(2), _row(4)]) == ["gap:3"]
+    assert article_faults([_row(6), _row(7), _row(9)]) == ["gap:8"]
+    assert article_faults([_row(6), _row(7)]) == []
+    assert article_faults([_row(6), _row(8)], occupied_elsewhere={7}) == []
     assert "duplicate:2" in article_faults([_row(1), _row(2), _row(2)])
     assert "order:2" in article_faults([_row(1), _row(3), _row(2)])
     assert article_faults([_row(1), _row(1, "A"), _row(1, "C")]) == ["suffix-skip:1-B"]
     assert article_faults([_row(1, "A"), _row(2)]) == []
-    assert "suffix-malformed:1-AB" in article_faults([_row(1), _row(1, "AB")])
+    assert article_faults([_row(1), _row(1, "AB")]) == []
+    assert "suffix-malformed:1-A1" in article_faults([_row(1), _row(1, "A1")])
 
 
 def test_split_numbers_and_line_alineas():
     assert number_faults(["1", "2", "4"]) == ["numero-gap:3"]
+    assert number_faults(["2", "3"]) == []
     assert number_faults([]) == []
     assert alinea_faults("a) um\nb) dois\nc) três") == []
     assert alinea_faults("a) um\nc) três") == ["alinea-skip:b"]
     assert alinea_faults("ver alíneas a) a d) do artigo 1.º") == []
     assert alinea_faults("b) continua noutro número") == []
+    assert alinea_faults("a) um\ni) primeiro\nii) segundo\nb) dois") == []
+    assert alinea_faults("a) um\nb) dois\ni) sub\niii) salta o ii") == []
+    assert alinea_faults("a) um\ni) sub\nc) salta o b") == ["alinea-skip:b"]
+    assert alinea_faults("\n".join(f"{ch}) item" for ch in "abcdefghijl")) == []
+    assert alinea_faults("\n".join(f"{ch}) item" for ch in "abcdefghijklmnopqrstuvxz")) == []
+    assert alinea_faults("a) um\nc) três\ne) cinco") == ["alinea-skip:b"]
+    assert alinea_faults("a) um\nArtigo 2.º\na) outro") == []
+    assert alinea_faults("a) um\n2 - Outro número\na) recomeça") == []
+    assert alinea_faults("d) fármacos;e) fisioterapia\nf) consulta") == []
 
 
 def test_body_cues_do_not_fall_through():
@@ -101,9 +115,22 @@ def test_letter_list_range_and_suffixed_end_and_repealed_number():
         ("37", None),
     ]
 
+    citing.articles[0].text = "Aplica-se o artigo 1021.º do Código Civil."
+    outside = extract_references(citing, index)
+    _by_raw(outside, "artigo 1021.º")
+    payload = citing.model_dump(mode="json")
+    assert not any("1021" in item.quote for item in broken_reference_findings(payload, outside, [], "abc"))
+
+    citing.articles[0].text = (
+        "Nos termos do artigo 11.º e seguintes do Decreto-Lei n.º 64/2007, "
+        "e das alíneas a) a d), h) e i) do n.º 1 do artigo 9.º, "
+        "e dos artigos 30.º a 33.º-A."
+    )
+    refs = extract_references(citing, index)
     repealed = _by_raw(refs, "número anterior")
     assert repealed.structure.relative == "previous_number"
-    assert repealed.status is ReferenceStatus.repealed
+    assert repealed.status is ReferenceStatus.resolved
+    assert repealed.source_repealed is True
 
 
 def test_detectors_skip_false_alarms_and_keep_real_gaps():

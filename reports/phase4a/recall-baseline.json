@@ -1,60 +1,79 @@
 {
-  "cases": 381,
-  "positives": 381,
-  "matched": 374,
-  "false_positives": 2,
-  "precision": 0.9947,
-  "recall": 0.9816,
-  "structure": 1.0,
-  "status": 1.0,
+  "cases": 327,
+  "positives": 327,
+  "matched": 292,
+  "false_positives": 15,
+  "precision": 0.9511,
+  "recall": 0.893,
+  "structure": 0.9692,
+  "status": 0.9726,
+  "thresholds": {
+    "precision": 0.85,
+    "recall": 0.8,
+    "structure": 0.75,
+    "status": 0.75
+  },
+  "passes": true,
   "by_tag": {
     "eu": {
       "support": 14,
       "matched": 14,
-      "structure": 14,
+      "structure": 9,
       "status": 14,
       "recall": 1.0,
-      "structure_accuracy": 1.0,
+      "structure_accuracy": 0.6429,
       "status_accuracy": 1.0
     },
     "external_named": {
-      "support": 26,
-      "matched": 21,
-      "structure": 21,
-      "status": 21,
-      "recall": 0.8077,
+      "support": 18,
+      "matched": 14,
+      "structure": 13,
+      "status": 10,
+      "recall": 0.7778,
+      "structure_accuracy": 0.9286,
+      "status_accuracy": 0.7143
+    },
+    "historical": {
+      "support": 12,
+      "matched": 11,
+      "structure": 11,
+      "status": 11,
+      "recall": 0.9167,
       "structure_accuracy": 1.0,
       "status_accuracy": 1.0
     },
     "internal": {
-      "support": 165,
-      "matched": 165,
-      "structure": 165,
-      "status": 165,
-      "recall": 1.0,
-      "structure_accuracy": 1.0,
-      "status_accuracy": 1.0
+      "support": 159,
+      "matched": 135,
+      "structure": 134,
+      "status": 134,
+      "recall": 0.8491,
+      "structure_accuracy": 0.9926,
+      "status_accuracy": 0.9926
     },
     "other_act": {
-      "support": 37,
+      "support": 40,
       "matched": 35,
-      "structure": 35,
-      "status": 35,
-      "recall": 0.9459,
-      "structure_accuracy": 1.0,
-      "status_accuracy": 1.0
+      "structure": 34,
+      "status": 33,
+      "recall": 0.875,
+      "structure_accuracy": 0.9714,
+      "status_accuracy": 0.9429
     },
     "relative": {
-      "support": 139,
-      "matched": 139,
-      "structure": 139,
-      "status": 139,
-      "recall": 1.0,
-      "structure_accuracy": 1.0,
-      "status_accuracy": 1.0
+      "support": 84,
+      "matched": 83,
+      "structure": 82,
+      "status": 82,
+      "recall": 0.9881,
+      "structure_accuracy": 0.988,
+      "status_accuracy": 0.988
     }
   },
-  "articles": 102,
-  "disclaimer": "Candidate labels, AI-generated, not lawyer-reviewed.",
-  "articles_drawn": 160
+  "set": "benchmark/recall_sample/citations.jsonl",
+  "articles_drawn": 300,
+  "articles_with_citations": 147,
+  "seed": "auditoria-legislativa-phase4a-recall-v2",
+  "note": "Independent labels on 300 articles drawn after the parser stopped changing. The previous 160-article sample was withdrawn: its labels were copied from parser output. This score was not used to change the parser or the detectors. Candidate labels, AI-generated, not lawyer-reviewed.",
+  "disclaimer": "Candidate labels, AI-generated, not lawyer-reviewed."
 }

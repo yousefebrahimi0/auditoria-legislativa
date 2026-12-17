@@ -235,6 +235,7 @@ class Reference(_Model):
     target_eId: str | None = None
     structure: CitationStructure | None = None
     note: str | None = None
+    source_repealed: bool = False
 
 
 class Act(_Model):

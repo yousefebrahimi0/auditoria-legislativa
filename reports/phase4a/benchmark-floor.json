@@ -1,0 +1,8 @@
+{
+  "measured_on": "2026-12-17",
+  "note": "Floors after the Phase 4a status rule. Status must stay at least at the Phase 3 after score (0.883). Structure is the Phase 4a score, which is above the Phase 3 after score of 0.8298. Precision and recall stay at the Phase 3 after scores. A later run fails if it is lower.",
+  "precision": 0.9895,
+  "recall": 0.9895,
+  "structure": 0.8511,
+  "status": 0.883
+}
