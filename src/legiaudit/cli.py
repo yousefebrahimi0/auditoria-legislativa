@@ -19,6 +19,7 @@ from legiaudit.contracts.check import evaluate_stored_acts
 from legiaudit.lean_gen import write_lean_shard
 from legiaudit.model.schema_export import SCHEMAS, export_schemas, load_schema
 from legiaudit.model.types import Act, Relation
+from legiaudit.parse.run import parse_corpus
 from legiaudit.paths import data_dir
 from legiaudit.sources.guard import COMPARE_ONLY_HOSTS
 from legiaudit.storage.client import meta_key_for, open_storage
@@ -98,6 +99,31 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Where normalised JSON is written (default <data-dir>/normalized)",
     )
+    parsed = sub.add_parser(
+        "parse-corpus",
+        help="Parse article trees and citations from a frozen corpus release (no network)",
+    )
+    parsed.add_argument("release_dir", type=Path, help="Directory with RELEASE.json, SHA256SUMS and shards/")
+    parsed.add_argument(
+        "--data-dir",
+        type=Path,
+        required=True,
+        help="Where trees, citations and resolutions are written. Use .local/ or a path outside the repo",
+    )
+    parsed.add_argument("--subset", choices=("all", "ci"), default="all")
+    parsed.add_argument("--limit", type=int, default=None, help="Keep the first N selected acts, sorted by id")
+    parsed.add_argument("--as-of", default=None, help="ISO date for pending_repeal. Default: RELEASE.json release_date")
+    parsed.add_argument(
+        "--summary",
+        type=Path,
+        default=None,
+        help="Also write the compact summary JSON here (.xz when the path ends in .xz)",
+    )
+    parsed.add_argument(
+        "--with-benchmark",
+        action="store_true",
+        help="Include frozen-benchmark scores in the summary",
+    )
     args = parser.parse_args(argv)
     if args.command == "collect-prototype":
         return _collect()
@@ -144,6 +170,8 @@ def main(argv: list[str] | None = None) -> int:
         return _crawl_status(args)
     if args.command == "renormalize":
         return _renormalize(args)
+    if args.command == "parse-corpus":
+        return _parse_corpus(args)
     parser.error(args.command)
     return 2
 
@@ -179,6 +207,50 @@ def _renormalize(args: argparse.Namespace) -> int:
     if report["failed"] or report["duplicate_canonical_ids"]:
         return 1
     return 0
+
+
+def _parse_corpus(args: argparse.Namespace) -> int:
+    as_of = None
+    if args.as_of:
+        from datetime import date
+
+        try:
+            as_of = date.fromisoformat(args.as_of)
+        except ValueError:
+            print(f"Invalid --as-of {args.as_of}", file=sys.stderr)
+            return 2
+    try:
+        result = parse_corpus(
+            args.release_dir,
+            args.data_dir,
+            subset=args.subset,
+            limit=args.limit,
+            as_of=as_of,
+            summary_path=args.summary,
+            with_benchmark=args.with_benchmark,
+        )
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    if result.errors and not result.summary:
+        for error in result.errors:
+            print(error, file=sys.stderr)
+        return 2
+    brief = {
+        key: result.summary.get(key)
+        for key in (
+            "release_id",
+            "acts",
+            "citations",
+            "resolution_rate",
+            "by_status",
+            "relations",
+            "relation_resolution_rate",
+            "error_count",
+        )
+    }
+    print(json.dumps(brief, indent=2, ensure_ascii=False))
+    return 1 if result.errors else 0
 
 
 def _crawl_status(args: argparse.Namespace) -> int:

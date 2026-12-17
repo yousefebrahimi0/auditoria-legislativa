@@ -11,6 +11,7 @@ import argparse
 import json
 import sys
 from collections import defaultdict
+from pathlib import Path
 
 from legiaudit.citations.extract import CorpusIndex, extract_references
 from legiaudit.model.types import Act
@@ -28,10 +29,26 @@ _PRED_COVER = 0.45
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score citation extraction against benchmark/citations.jsonl")
     parser.add_argument("--check", action="store_true", help="Exit 1 when a threshold is missed")
+    parser.add_argument(
+        "--baseline",
+        type=Path,
+        default=None,
+        help="JSON with precision, recall, structure and status. Fail when a score is lower.",
+    )
     args = parser.parse_args(argv)
     report = score()
+    baseline_ok = True
+    if args.baseline is not None:
+        baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
+        drops = []
+        for key in ("precision", "recall", "structure", "status"):
+            if report[key] + 1e-9 < float(baseline[key]):
+                drops.append(f"{key} {report[key]} < baseline {baseline[key]}")
+        report["baseline"] = {key: baseline[key] for key in ("precision", "recall", "structure", "status")}
+        report["baseline_drops"] = drops
+        baseline_ok = not drops
     print(json.dumps(report, indent=2, ensure_ascii=False))
-    if args.check and not report["passes"]:
+    if args.check and (not report["passes"] or not baseline_ok):
         return 1
     return 0
 

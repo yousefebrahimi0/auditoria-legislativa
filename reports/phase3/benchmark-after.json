@@ -1,0 +1,200 @@
+{
+  "cases": 200,
+  "positives": 190,
+  "matched": 188,
+  "false_positives": 2,
+  "precision": 0.9895,
+  "recall": 0.9895,
+  "structure": 0.8298,
+  "status": 0.883,
+  "passes": true,
+  "baseline": {
+    "precision": 0.9895,
+    "recall": 0.9895,
+    "structure": 0.8032,
+    "status": 0.867
+  },
+  "baseline_drops": [],
+  "by_tag": {
+    "alinea": {
+      "support": 10,
+      "matched": 10,
+      "structure": 8,
+      "status": 8,
+      "recall": 1.0,
+      "structure_accuracy": 0.8,
+      "status_accuracy": 0.8
+    },
+    "ambiguous": {
+      "support": 8,
+      "matched": 8,
+      "structure": 5,
+      "status": 1,
+      "recall": 1.0,
+      "structure_accuracy": 0.625,
+      "status_accuracy": 0.125
+    },
+    "approving_vs_annex": {
+      "support": 10,
+      "matched": 9,
+      "structure": 9,
+      "status": 9,
+      "recall": 0.9,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "code_by_name": {
+      "support": 8,
+      "matched": 8,
+      "structure": 3,
+      "status": 8,
+      "recall": 1.0,
+      "structure_accuracy": 0.375,
+      "status_accuracy": 1.0
+    },
+    "eu_act": {
+      "support": 14,
+      "matched": 14,
+      "structure": 10,
+      "status": 14,
+      "recall": 1.0,
+      "structure_accuracy": 0.7143,
+      "status_accuracy": 1.0
+    },
+    "external_named": {
+      "support": 8,
+      "matched": 8,
+      "structure": 7,
+      "status": 8,
+      "recall": 1.0,
+      "structure_accuracy": 0.875,
+      "status_accuracy": 1.0
+    },
+    "external_numbered": {
+      "support": 14,
+      "matched": 14,
+      "structure": 14,
+      "status": 13,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 0.9286
+    },
+    "internal_article": {
+      "support": 10,
+      "matched": 10,
+      "structure": 8,
+      "status": 8,
+      "recall": 1.0,
+      "structure_accuracy": 0.8,
+      "status_accuracy": 0.8
+    },
+    "internal_relative": {
+      "support": 16,
+      "matched": 16,
+      "structure": 16,
+      "status": 14,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 0.875
+    },
+    "lettered_article": {
+      "support": 8,
+      "matched": 8,
+      "structure": 6,
+      "status": 7,
+      "recall": 1.0,
+      "structure_accuracy": 0.75,
+      "status_accuracy": 0.875
+    },
+    "nested": {
+      "support": 8,
+      "matched": 8,
+      "structure": 5,
+      "status": 6,
+      "recall": 1.0,
+      "structure_accuracy": 0.625,
+      "status_accuracy": 0.75
+    },
+    "quoted_amending": {
+      "support": 6,
+      "matched": 6,
+      "structure": 6,
+      "status": 6,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "range_or_list": {
+      "support": 14,
+      "matched": 14,
+      "structure": 12,
+      "status": 14,
+      "recall": 1.0,
+      "structure_accuracy": 0.8571,
+      "status_accuracy": 1.0
+    },
+    "reference_redirection": {
+      "support": 8,
+      "matched": 8,
+      "structure": 4,
+      "status": 6,
+      "recall": 1.0,
+      "structure_accuracy": 0.5,
+      "status_accuracy": 0.75
+    },
+    "regional_application": {
+      "support": 8,
+      "matched": 8,
+      "structure": 8,
+      "status": 8,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "regional_series": {
+      "support": 10,
+      "matched": 10,
+      "structure": 10,
+      "status": 10,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "repealed_target": {
+      "support": 10,
+      "matched": 9,
+      "structure": 9,
+      "status": 8,
+      "recall": 0.9,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 0.8889
+    },
+    "repealing_clause": {
+      "support": 8,
+      "matched": 8,
+      "structure": 4,
+      "status": 8,
+      "recall": 1.0,
+      "structure_accuracy": 0.5,
+      "status_accuracy": 1.0
+    },
+    "spent_provision": {
+      "support": 4,
+      "matched": 4,
+      "structure": 4,
+      "status": 4,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "transitional_saving": {
+      "support": 8,
+      "matched": 8,
+      "structure": 8,
+      "status": 6,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 0.75
+    }
+  }
+}

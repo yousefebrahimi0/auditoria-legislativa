@@ -30,10 +30,11 @@ _PROVISION = (
     rf"(?:{_NUMBER}\s+[Dd][oa]\s+)?"
     rf"[Aa]rtigos?\s+{_ART_LIST}(?:,\s*[Nn]\.º\s+\d+)?"
 )
+_REL_NUMBER = rf"(?:{_ALINEA}\s+[Dd][oa]\s+)?(?:{_NMARK})\s+(?:[Aa]nteriores|[Aa]nterior|[Ss]eguinte)"
 _RELATIVE = (
     r"[Aa]rtigos?\s+anteriores|[Aa]rtigo\s+anterior|[Aa]rtigos?\s+seguintes|[Aa]rtigo\s+seguinte|"
     r"[Pp]resente\s+[Aa]rtigo|[Dd]este\s+[Aa]rtigo|[Nn]este\s+[Aa]rtigo|"
-    rf"(?:{_NMARK})\s+[Aa]nteriores|(?:{_NMARK})\s+[Aa]nterior|(?:{_NMARK})\s+[Ss]eguinte|"
+    rf"{_REL_NUMBER}|"
     r"(?:[Dd][eao]s?\s+)?[Pp]resente\s+(?:[Cc]ódigo|[Dd]iploma|[Ll]ei|[Dd]ecreto-[Ll]ei|[Dd]ecreto)"
 )
 _WORD = r"[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç-]*"
@@ -43,9 +44,13 @@ _CODE = (
     rf"|C[oó]digo(?:\s+(?:do|da|de|dos|das)\s+(?:{_WORD}\s+){{0,3}}{_WORD})+"
     rf"|Estatuto(?:\s+(?:do|da|de|dos|das)\s+(?:{_WORD}\s+){{0,3}}{_WORD})+"
 )
+# DLR / DRR / DL are the usual abbreviations. They have to stand alone, so a
+# longer word that merely contains those letters is not an act.
+_ABBR = r"(?<![A-Za-zÀ-ÿ])(?:DLR|DRR|DL)(?![A-Za-zÀ-ÿ])"
 _ACT_WORD = (
     r"Decreto\s+Legislativo\s+Regional|Decreto\s+Regulamentar\s+Regional|"
-    r"Decreto-Lei|Decreto\s+Lei|Decreto\s+Regulamentar|Portaria|Lei|Decreto"
+    r"Decreto-Lei|Decreto\s+Lei|Decreto\s+Regulamentar|Portaria|Lei|Decreto|"
+    + _ABBR
 )
 _ACT_NUM = r"\d+(?:-[A-Z])?/\d{2,4}(?:/[A-Z0-9])?|\d{4,6}"
 _MONTH = r"[A-Za-zÀ-ÿ]+"
@@ -61,27 +66,16 @@ _CITATION = re.compile(rf"(?:{_HEAD}\s+[Dd][oa]s?\s+{_TARGET}|{_TARGET}|{_HEAD})
 _SLUGS = (
     ("decreto legislativo regional", "decreto-legislativo-regional"),
     ("decreto regulamentar regional", "decreto-regulamentar-regional"),
+    ("dlr", "decreto-legislativo-regional"),
+    ("drr", "decreto-regulamentar-regional"),
     ("decreto-lei", "decreto-lei"),
     ("decreto lei", "decreto-lei"),
+    ("dl", "decreto-lei"),
     ("decreto regulamentar", "decreto-regulamentar"),
     ("portaria", "portaria"),
     ("lei", "lei"),
     ("decreto", "decreto"),
 )
-_HISTORICAL = (
-    "consideram-se feitas",
-    "consideram-se efectuadas",
-    "consideram-se efetuadas",
-    "entendem-se feitas",
-    "sao revogad",
-    "e revogad",
-    "fica revogad",
-    "ficam revogad",
-    "mantem-se em vigor",
-    "transitoriamente",
-)
-
-
 def fold(text: str) -> str:
     text = unicodedata.normalize("NFKD", text)
     text = "".join(char for char in text if not unicodedata.combining(char))
@@ -161,7 +155,7 @@ def _scan_unit(act, index, source_eid, text, article, source_number) -> list[Ref
     historical = _historical_unit(text)
     refs = []
     for match in chosen:
-        structure, status, target_id, target_eid = _resolve(
+        structure, status, target_id, target_eid, note = _resolve(
             act,
             index,
             article,
@@ -181,6 +175,7 @@ def _scan_unit(act, index, source_eid, text, article, source_number) -> list[Ref
                 target_canonical_id=target_id,
                 target_eId=target_eid,
                 structure=structure,
+                note=note,
             )
         )
     return refs
@@ -206,7 +201,7 @@ def _resolve(act, index, article, source_number, span, *, quoted, historical):
     relative = _relative_kind(span)
     target_label, default_body, selectors = _split_target(span, index, act.canonical_id)
     if relative in {"previous_number", "next_number", "previous_numbers"}:
-        selectors = [_empty()]
+        selectors = _alinea_selectors(span)
     elif relative == "this_act":
         selectors = []
         default_body = _this_act_body(act, span)
@@ -221,14 +216,17 @@ def _resolve(act, index, article, source_number, span, *, quoted, historical):
     status, body, target_eid = _status_for(
         act, index, article, source_number, target_label, default_body, selectors, relative
     )
+    note = None
     if quoted and not str(target_label).startswith("eu:"):
         target_label = "ambiguous"
         body = None
         target_eid = None
         status = ReferenceStatus.historical
         relative = None
+        note = "quoted_amending_text"
     elif historical and status != ReferenceStatus.eu:
         status = ReferenceStatus.historical
+        note = historical
     canonical = _canonical_target(act, target_label)
     structure = CitationStructure(
         target_act=target_label,
@@ -236,7 +234,7 @@ def _resolve(act, index, article, source_number, span, *, quoted, historical):
         relative=relative,
         selectors=selectors,
     )
-    return structure, status, canonical, target_eid
+    return structure, status, canonical, target_eid, note
 
 
 def _relative_kind(span: str) -> str | None:
@@ -247,9 +245,11 @@ def _relative_kind(span: str) -> str | None:
         return "previous_number"
     if "numero seguinte" in folded or "n. seguinte" in folded:
         return "next_number"
-    if re.search(r"\bartigos? seguintes?\b", folded):
+    # "anteriores?" would mean "anteriore" plus an optional s, so the singular
+    # "artigo anterior" would not match. The plural adds "es".
+    if re.search(r"\bartigos?\s+seguintes?\b", folded):
         return "next_article"
-    if re.search(r"\bartigos? anteriores?\b", folded):
+    if re.search(r"\bartigos?\s+anterior(?:es)?\b", folded):
         return "previous_article"
     if re.search(r"\b(presente|deste|neste) artigo\b", folded):
         return "this_article"
@@ -398,7 +398,7 @@ def _act_label(word: str, raw_number: str, index: CorpusIndex, citing_id: str):
 
 
 def _code_label(name: str, index: CorpusIndex, citing_id: str):
-    key = fold(name)
+    key = _title_key(name)
     found = index.titles.get(key, [])
     if len(found) == 1:
         canonical, body = found[0]
@@ -509,9 +509,39 @@ def _amending_quote_prefix(text: str):
     return quoted
 
 
-def _historical_unit(text: str) -> bool:
-    folded = fold(text).replace("-", " ").replace("  ", " ")
-    return any(cue.replace("-", " ") in folded for cue in _HISTORICAL)
+def _historical_unit(text: str) -> str | None:
+    """Taxonomy class when the whole text unit is a redirection, saving clause or repeal.
+
+    The cues are the ones the citation benchmark already uses. A EU target is
+    left as ``eu`` by the caller. The returned string is a false-alarm class
+    from CORRECTIONS.md, stored on the reference note.
+    """
+    folded = fold(text).replace("-", " ")
+    folded = re.sub(r"\s+", " ", folded)
+    if any(
+        cue in folded
+        for cue in (
+            "consideram se feitas",
+            "consideram se efectuadas",
+            "consideram se efetuadas",
+            "entendem se feitas",
+        )
+    ):
+        return "reference_redirected"
+    if "mantem se em vigor" in folded or "transitoriamente" in folded:
+        return "saving_clause"
+    if any(cue.replace("-", " ") in folded for cue in ("sao revogad", "e revogad", "fica revogad", "ficam revogad")):
+        return "repealing_clause"
+    return None
+
+
+def _alinea_selectors(span: str) -> list[CitationSelector]:
+    """Keep alíneas on a relative n.º ('alínea b) do número anterior')."""
+    letter_range = re.search(r"([a-z])\)\s+a\s+([a-z])\)", span, re.IGNORECASE)
+    letters = re.findall(r"([a-z])\)", span, re.IGNORECASE)
+    if not letters:
+        return [_empty()]
+    return _attach_letters([_empty()], letters, letter_range)
 
 
 def _default_body(act: Act) -> str | None:
@@ -526,12 +556,23 @@ def _default_body(act: Act) -> str | None:
     return None
 
 
+def _title_key(value: str) -> str:
+    """Fold a title. de/do/da/dos/das are the same particle, so both spellings hit one entry.
+
+    "Código de Processo Civil" is the consolidated title. Citations often write
+    "Código do Processo Civil". Two different acts that collapse to one key stay
+    ambiguous, because both are stored on that key.
+    """
+    key = fold(value.split(" - ")[0])
+    return re.sub(r"\b(de|do|da|dos|das)\b", "de", key)
+
+
 def _title_forms(act: Act) -> list[str]:
     forms = []
     for value in (act.designacao, act.approved_title, act.title):
         if not value:
             continue
-        forms.append(fold(value.split(" - ")[0]))
+        forms.append(_title_key(value))
     return forms
 
 
