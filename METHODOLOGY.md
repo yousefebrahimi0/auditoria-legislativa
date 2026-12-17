@@ -49,3 +49,31 @@ uv run legiaudit parse-corpus corpus/releases/2026-12-17 --data-dir .local/phase
 ```
 
 A CI job parses a deterministic subset of about twenty acts. That subset resolves citations only against itself, so its resolution rate is not the full-corpus rate.
+
+## Phase 4a: numbering bodies and candidate findings
+
+Phase 4a does not edit the frozen release, `benchmark/citations.jsonl` or `benchmark/heldout/blind.jsonl`. It adds a reading for which numbering body a citation means, two detectors, and a Lean check of a small numbering-fault list.
+
+A bare artigo number that exists in the decree and in an annex is the citing unit's own body when that body contains every cited number. An explicit cue overrides that default and does not fall through: `do anexo II` (the body whose title is that annex), `do anexo` without a numeral, `do presente diploma` (the decree), `do código` (a non-decree body). `Daquele diploma` and the other anaphors stay ambiguous. The cue is only the clause immediately after the citation. A later `publicado em anexo` is a different clause. `Número anterior` inside an article whose n.ºs were not split stays ambiguous, because there is no stored neighbour. The same phrase inside a repealed article whose n.ºs were split is `repealed`.
+
+Five parser readings changed with that rule, each justified by a case in `benchmark/heldout/phase4a.jsonl`:
+
+- `artigo 11.º e seguintes do Decreto-Lei n.º …` keeps the short span and takes the named decree.
+- A code or statute title grows while the extra words are still a prefix of exactly one corpus title. `Código de Processo` alone is not a title. `Código de Processo nos Tribunais Administrativos` is.
+- `alíneas a) a d), h) e i)` is the range a–d plus h and i.
+- `artigos 30.º a 33.º-A` keeps the suffix on the end, stored as `article_end` `33-A`.
+- `número anterior` in a repealed artigo is `repealed`.
+
+`aprovado pela Lei n.º …` and `aprovado em anexo à Lei n.º …` pick which corpus act a repeated title means, when that act is one of the title hits. A title with several hits and no approving act stays ambiguous.
+
+The recall sample is 160 articles, the lowest `sha256` of a fixed seed, the canonical id and the article eId. Every citation in those articles is in `benchmark/recall_sample/`. The score is a non-regression gate. It is not a lawyer's review.
+
+`legiaudit detect` writes candidate findings outside git. A finding is `broken_reference` (a citation of a missing or repealed artigo, n.º or alínea in an in-corpus act) or `numbering_integrity` (a gap, duplicate, disorder, broken letter sequence or malformed suffix inside one numbering body). A revoked artigo still occupies its number, so `(Revogado.)` is not a gap. A letter suffix does not open a numeric gap. Historical, redirected, saving and repealing clauses are not candidates. The public status is `candidate`. A numbering fault that is in the committed Lean shard is `proven in Lean`, which means the extracted list matches the kernel, not that a court would call it a defect.
+
+Every public row carries the sentence: candidate finding, AI-generated, not lawyer-reviewed.
+
+```bash
+uv run legiaudit detect corpus/releases/2026-12-17 --data-dir .local/phase4a --reports-dir reports/phase4a
+
+That command marks a numbering fault `proven in Lean` when `lean/numbering-bodies.json` already lists it. `--emit-lean` regenerates that file and the Lean shard from the release, then marks the same faults.
+```

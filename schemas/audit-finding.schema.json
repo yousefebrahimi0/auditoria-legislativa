@@ -1,0 +1,329 @@
+{
+  "$defs": {
+    "EvidencePack": {
+      "additionalProperties": false,
+      "description": "What a reviewer needs in order to check a candidate without re-parsing the act.",
+      "properties": {
+        "absence_proof": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Absence Proof"
+        },
+        "dre_url": {
+          "title": "Dre Url",
+          "type": "string"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "relation_rows": {
+          "items": {
+            "$ref": "#/$defs/RelationEvidence"
+          },
+          "title": "Relation Rows",
+          "type": "array"
+        },
+        "source_text": {
+          "title": "Source Text",
+          "type": "string"
+        },
+        "span_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span End"
+        },
+        "span_start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span Start"
+        },
+        "target_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Text"
+        }
+      },
+      "required": [
+        "quote",
+        "source_text",
+        "dre_url"
+      ],
+      "title": "EvidencePack",
+      "type": "object"
+    },
+    "FindingStatus": {
+      "enum": [
+        "candidate",
+        "reviewed",
+        "re-checked",
+        "proven in Lean",
+        "published",
+        "corrected"
+      ],
+      "title": "FindingStatus",
+      "type": "string"
+    },
+    "ReferenceStatus": {
+      "description": "How a citation was resolved. Unclear cases stay out of the candidate list.",
+      "enum": [
+        "resolved",
+        "missing",
+        "repealed",
+        "pending_repeal",
+        "ambiguous",
+        "historical",
+        "eu",
+        "external_named",
+        "not_ingested",
+        "unverifiable_structure"
+      ],
+      "title": "ReferenceStatus",
+      "type": "string"
+    },
+    "RelationEvidence": {
+      "additionalProperties": false,
+      "description": "One relation row kept inside a finding's evidence pack.",
+      "properties": {
+        "affected_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Affected Label"
+        },
+        "effective_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Date"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "source_canonical_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Canonical Id"
+        },
+        "target_canonical_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Canonical Id"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        }
+      },
+      "title": "RelationEvidence",
+      "type": "object"
+    },
+    "TaxonomyClass": {
+      "enum": [
+        "confirmed_enacted_defect",
+        "consolidation_slip",
+        "rectified_or_republished",
+        "repealed_placeholder",
+        "tagging_parser_gap",
+        "editorial",
+        "intent_obvious",
+        "silent_edit",
+        "eu_transposition_gap",
+        "saving_clause",
+        "reference_redirected",
+        "numbering_body_mixup",
+        "quoted_amending_text",
+        "spent_provision",
+        "dre_state_conflict",
+        "non_provision_number",
+        "regional_or_series_mismatch",
+        "regional_application"
+      ],
+      "title": "TaxonomyClass",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A detector candidate. Not a reviewed legal conclusion.\n\n``status`` stays ``candidate`` until a Lean proof of the extracted fault list\npromotes a numbering finding to ``proven in Lean``. Public text must keep the\ndisclaimer: these rows are AI-generated and not lawyer-reviewed.",
+  "properties": {
+    "canonical_id": {
+      "title": "Canonical Id",
+      "type": "string"
+    },
+    "corpus_release_sha256": {
+      "title": "Corpus Release Sha256",
+      "type": "string"
+    },
+    "detector": {
+      "enum": [
+        "broken_reference",
+        "numbering_integrity"
+      ],
+      "title": "Detector",
+      "type": "string"
+    },
+    "disclaimer": {
+      "default": "Candidate finding, AI-generated, not lawyer-reviewed.",
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "eId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Eid"
+    },
+    "evidence": {
+      "$ref": "#/$defs/EvidencePack"
+    },
+    "group_key": {
+      "title": "Group Key",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "quote": {
+      "title": "Quote",
+      "type": "string"
+    },
+    "reference_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReferenceStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "span_end": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Span End"
+    },
+    "span_start": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Span Start"
+    },
+    "status": {
+      "$ref": "#/$defs/FindingStatus",
+      "default": "candidate"
+    },
+    "taxonomy_class": {
+      "$ref": "#/$defs/TaxonomyClass"
+    }
+  },
+  "required": [
+    "id",
+    "detector",
+    "canonical_id",
+    "quote",
+    "taxonomy_class",
+    "group_key",
+    "evidence",
+    "corpus_release_sha256"
+  ],
+  "title": "AuditFinding",
+  "type": "object"
+}

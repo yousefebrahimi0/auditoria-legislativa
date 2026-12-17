@@ -4,7 +4,7 @@ Independent audit of Portuguese law (national, and the Açores and Madeira decre
 
 This is not legal advice and it is not an official text. The electronic edition of the Diário da República is the authentic source. A defect in a DRE consolidation can be a consolidation slip rather than a defect in the enacted text.
 
-**Status: Phase 2 in progress.** The repository, the data model, storage, a three-act prototype, a Lean 4 skeleton, a draft citation benchmark with a parser, the contract-test gate, and a resumable full-corpus crawl command are in place. A frozen corpus release is in [`corpus/releases/`](corpus/releases/). The detectors are not.
+**Status: Phase 4a.** The frozen corpus release, the citation parser and two candidate detectors (broken references and numbering integrity) are in place. Detector output is a candidate, AI-generated, and not lawyer-reviewed. See [docs/phase4a.md](docs/phase4a.md).
 
 ## What is in the prototype
 
@@ -14,11 +14,11 @@ Three current consolidated acts:
 - Código Penal (Decreto-Lei n.º 48/95)
 - Código Civil (Decreto-Lei n.º 47344/66)
 
-Counts are in [`reports/prototype-3acts.json`](reports/prototype-3acts.json). Only findings with status `published` will be counted in headline numbers. There are no findings yet.
+Counts are in [`reports/prototype-3acts.json`](reports/prototype-3acts.json). Only findings with status `published` are headline numbers. Phase 4a candidates are in [`reports/phase4a/`](reports/phase4a/). They are not published.
 
 ## What to trust
 
-Nothing in this phase is a reviewed legal finding. Lean proves that the declared fault list matches the extracted model for one frozen act. Today that list is empty. It does not prove that the law is wrong, and it does not prove that the parser read the official text correctly. See [METHODOLOGY.md](METHODOLOGY.md).
+Nothing here is a reviewed legal finding. Lean proves that a declared numbering-fault list matches the extracted model. It does not prove that the law is wrong, and it does not prove that the parser read the official text correctly. See [METHODOLOGY.md](METHODOLOGY.md).
 
 ## Sources and terms
 

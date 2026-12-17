@@ -19,3 +19,7 @@ The draw does not look at which parser rules changed. From the full-corpus parse
 Each span was read against the act text. The expected status uses the ten data-model statuses. A bare article number that exists in two numbering bodies is `ambiguous`. Text inside «…», and a unit that is a repeal list, is `historical`. The parser was not edited to match this file.
 
 `reports/phase3/blind-baseline.json` is the score of the current parser. The Phase 3 CI job fails if a later score is lower. The misses are listed in [docs/phase3.md](../../docs/phase3.md).
+
+## Phase 4a
+
+`phase4a.jsonl` has 96 citations. Ninety are the lowest `sha256(auditoria-legislativa-phase4a-heldout-v1 + newline + canonical id + newline + source eId + newline + span start)` in each of the five ambiguous causes from the Phase 3 parse (18 each). Six more are the blind-set misses named in `docs/phase3.md`: the cut-off decree after `e seguintes`, two titles cut at a short prefix, the alínea list `a) a d), h) e i)`, the range ending `33.º-A`, and `número anterior` inside a repealed artigo. Each `reading` is the European Portuguese sentence, not a dump of the parser. `reports/phase4a/heldout-baseline.json` is the score after those rules. The Phase 4a CI job fails if a later score is lower.

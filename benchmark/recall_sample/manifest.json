@@ -1,0 +1,9 @@
+{
+  "seed": "auditoria-legislativa-phase4a-recall-v1",
+  "articles": 160,
+  "citations": 381,
+  "extra_citations": 5,
+  "cues_rejected_as_headings_or_dates": 4,
+  "disclaimer": "Candidate labels, AI-generated, not lawyer-reviewed.",
+  "note": "160 articles. Four cue hits were not citations (CAE, certidão permanente). Two cut-off code names were merged into the artigo they qualify. Código IGF and Código STCW were kept as external names."
+}

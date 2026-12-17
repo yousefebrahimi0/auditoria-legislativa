@@ -308,6 +308,55 @@ class Finding(_Model):
     sits_in: Literal["enacted_text", "dre_consolidation", "unknown"] = "unknown"
 
 
+class RelationEvidence(_Model):
+    """One relation row kept inside a finding's evidence pack."""
+
+    id: str | None = None
+    type: str | None = None
+    source_canonical_id: str | None = None
+    target_canonical_id: str | None = None
+    effective_date: str | None = None
+    affected_label: str | None = None
+
+
+class EvidencePack(_Model):
+    """What a reviewer needs in order to check a candidate without re-parsing the act."""
+
+    quote: str
+    source_text: str
+    target_text: str | None = None
+    absence_proof: str | None = None
+    relation_rows: list[RelationEvidence] = Field(default_factory=list)
+    dre_url: str
+    span_start: int | None = None
+    span_end: int | None = None
+
+
+class AuditFinding(_Model):
+    """A detector candidate. Not a reviewed legal conclusion.
+
+    ``status`` stays ``candidate`` until a Lean proof of the extracted fault list
+    promotes a numbering finding to ``proven in Lean``. Public text must keep the
+    disclaimer: these rows are AI-generated and not lawyer-reviewed.
+    """
+
+    schema_version: Literal["1"] = "1"
+    id: str
+    detector: Literal["broken_reference", "numbering_integrity"]
+    status: FindingStatus = FindingStatus.candidate
+    canonical_id: str
+    eId: str | None = None
+    quote: str
+    span_start: int | None = None
+    span_end: int | None = None
+    taxonomy_class: TaxonomyClass
+    reference_status: ReferenceStatus | None = None
+    group_key: str
+    evidence: EvidencePack
+    corpus_release_sha256: str
+    disclaimer: str = "Candidate finding, AI-generated, not lawyer-reviewed."
+
+
 class CorpusManifestRow(_Model):
     corpus_tag: str
     canonical_id: str | None = None

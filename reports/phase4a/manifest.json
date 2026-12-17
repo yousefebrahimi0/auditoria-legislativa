@@ -1,0 +1,9 @@
+{
+  "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed.",
+  "release_id": "2026-12-17",
+  "release_sha256": "b6d82b4cf31ad4b3a1343c0a051f90df98b0a867fc89cd8b814cdb2bb6644bbe",
+  "subset": "all",
+  "findings_sha256": "c27526306d0f2b0bb655138d5bf1a4e32279f4b888f56f415d37174ea582f8c2",
+  "findings": 319699,
+  "lean_proven": 114
+}

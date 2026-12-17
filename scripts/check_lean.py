@@ -20,6 +20,8 @@ LEAN = ROOT / "lean"
 MANIFEST = ROOT / "data" / "manifests" / "prototype-3acts.jsonl"
 LOCK = LEAN / "corpus.lock.json"
 CORPUS_HASH = LEAN / "AuditoriaLegislativa" / "CorpusHash.lean"
+RELEASE_HASH = LEAN / "AuditoriaLegislativa" / "ReleaseHash.lean"
+RELEASE_SUMS = ROOT / "corpus" / "releases" / "2026-12-17" / "SHA256SUMS"
 
 BANNED = re.compile(r"\b(sorry|axiom|native_decide|admit)\b")
 UNSAFE = re.compile(r"\bunsafe\b")
@@ -86,6 +88,21 @@ def _staleness() -> bool:
         print("a Lean result from this tree does not count", file=sys.stderr)
         return True
     print(f"staleness gate ok ({digest})")
+    return _release_staleness()
+
+
+def _release_staleness() -> bool:
+    """The numbering shard must name the frozen release checksum file."""
+    if not RELEASE_SUMS.is_file() or not RELEASE_HASH.is_file():
+        print("staleness gate: missing frozen SHA256SUMS or ReleaseHash.lean", file=sys.stderr)
+        return True
+    digest = hashlib.sha256(RELEASE_SUMS.read_bytes()).hexdigest()
+    text = RELEASE_HASH.read_text(encoding="utf-8")
+    if digest not in text or "2026-12-17" not in text:
+        print("stale: ReleaseHash.lean does not record SHA256SUMS", file=sys.stderr)
+        print("a Lean numbering result from this tree does not count", file=sys.stderr)
+        return True
+    print(f"release staleness gate ok ({digest})")
     return False
 
 
@@ -109,6 +126,10 @@ def _axioms() -> bool:
         return True
     if "fault_list_exact" not in log:
         print("axiom audit did not print fault_list_exact", file=sys.stderr)
+        print(log)
+        return True
+    if "numbering_faults_exact" not in log:
+        print("axiom audit did not print numbering_faults_exact", file=sys.stderr)
         print(log)
         return True
     print("axiom audit ok")

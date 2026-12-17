@@ -1,0 +1,103 @@
+{
+  "cases": 96,
+  "positives": 96,
+  "matched": 96,
+  "false_positives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "structure": 1.0,
+  "status": 1.0,
+  "by_tag": {
+    "act_collision": {
+      "support": 18,
+      "matched": 18,
+      "structure": 18,
+      "status": 18,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "continuation": {
+      "support": 1,
+      "matched": 1,
+      "structure": 1,
+      "status": 1,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "letter_list": {
+      "support": 1,
+      "matched": 1,
+      "structure": 1,
+      "status": 1,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "multi_body": {
+      "support": 18,
+      "matched": 18,
+      "structure": 18,
+      "status": 18,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "range_cross": {
+      "support": 18,
+      "matched": 18,
+      "structure": 18,
+      "status": 18,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "relative_cross": {
+      "support": 18,
+      "matched": 18,
+      "structure": 18,
+      "status": 18,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "repealed_number": {
+      "support": 1,
+      "matched": 1,
+      "structure": 1,
+      "status": 1,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "suffixed_range": {
+      "support": 1,
+      "matched": 1,
+      "structure": 1,
+      "status": 1,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "title_prefix": {
+      "support": 2,
+      "matched": 2,
+      "structure": 2,
+      "status": 2,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "unsplit_numero": {
+      "support": 18,
+      "matched": 18,
+      "structure": 18,
+      "status": 18,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    }
+  },
+  "note": "Score of the Phase 4a parser on benchmark/heldout/phase4a.jsonl. Candidate labels, AI-generated, not lawyer-reviewed."
+}
