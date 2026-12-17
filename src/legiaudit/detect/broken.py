@@ -37,6 +37,7 @@ def broken_reference_findings(
     index=None,
     abbreviations: AbbreviationIndex | None = None,
     relation_index: dict[str, list[dict]] | None = None,
+    skipped: list | None = None,
 ) -> list[AuditFinding]:
     """``catalogue`` maps a canonical id to its articles (body, number, suffix, state).
 
@@ -77,6 +78,15 @@ def broken_reference_findings(
             body_title=_body_title(act, ref),
         )
         if decided == SKIP:
+            if skipped is not None:
+                skipped.append(
+                    {
+                        "canonical_id": str(act.get("canonical_id") or ""),
+                        "eId": str(_field(ref, "source_eId") or ""),
+                        "quote": _raw(ref)[:240],
+                        "window": unit[max(0, int(start or 0) - 120) : int(end or 0) + 180],
+                    }
+                )
             continue
         if decided:
             target_id = decided
@@ -130,7 +140,7 @@ def _missing_articles(
         number = str(selector.get("article") or "")
         if not number:
             continue
-        suffix = selector.get("suffix")
+        suffix = _longer_suffix(act, ref, number, selector.get("suffix"))
         if _locate(by_key, body, number, suffix):
             continue
         key = f"{target_id}|art:{number}|suf:{suffix or ''}"
@@ -164,7 +174,8 @@ def _repealed(act, ref, structure, selectors, target_id, by_key, relations, rele
     body = structure.get("numbering_body")
     article = None
     if selector and selector.get("article"):
-        hits = _locate(by_key, body, str(selector["article"]), selector.get("suffix"))
+        suffix = _longer_suffix(act, ref, str(selector["article"]), selector.get("suffix"))
+        hits = _locate(by_key, body, str(selector["article"]), suffix)
         article = hits[0] if hits else None
     if article is None and structure.get("relative") in {"previous_number", "next_number", "previous_numbers"}:
         article = _source_article(act, ref)
@@ -202,7 +213,8 @@ def _structure_holes(act, ref, structure, selectors, target_id, by_key, relation
         number = selector.get("article")
         if not number:
             continue
-        hits = _locate(by_key, body, str(number), selector.get("suffix"))
+        suffix = _longer_suffix(act, ref, str(number), selector.get("suffix"))
+        hits = _locate(by_key, body, str(number), suffix)
         if not hits:
             continue
         article = hits[0]
@@ -491,8 +503,37 @@ def _relation_names(relations: list[dict], number: str) -> bool:
     return False
 
 
+_LONG_SUFFIX = re.compile(r"(?<!\d)(\d+)\s*\.º\s*-\s*([A-Z]{2,})", re.IGNORECASE)
+
+
+def _longer_suffix(act, ref, number: str, suffix: str | None) -> str | None:
+    """The parser keeps one letter of ``138.º-AA``. The text has the rest.
+
+    The stored span often ends on the first letter, so the next letters are read
+    from the article, not from ``ref.raw``. A check against ``138.º-A`` is the wrong article.
+    """
+    if not number:
+        return suffix
+    raw = _raw(ref)
+    for match in _LONG_SUFFIX.finditer(raw or ""):
+        if match.group(1) == str(number):
+            return match.group(2).upper()
+    end = _field(ref, "end")
+    unit = _unit_text(act, ref)
+    if suffix and end is not None and unit:
+        extra = re.match(r"([A-Za-z]{1,4})", unit[int(end) : int(end) + 6])
+        if extra:
+            return f"{suffix}{extra.group(1)}".upper()
+    return suffix
+
+
 def _beyond_act(act, selectors) -> bool:
-    """True when every cited article number is well past this act's last article."""
+    """True when the citation is not a self-citation of this act's own numbers.
+
+    Every cited number past the last stored article is outside. A list that also
+    names a far number (``artigos 416.º a 418.º e 1410.º``, the Civil Code, with
+    the code unnamed) is outside too: the spread is the other statute.
+    """
     stored = [
         int(article["number"])
         for article in act.get("articles") or []
@@ -501,7 +542,10 @@ def _beyond_act(act, selectors) -> bool:
     cited = [int(item["article"]) for item in selectors if str(item.get("article") or "").isdigit()]
     if not stored or not cited:
         return False
-    return min(cited) > max(stored) + 10
+    last = max(stored)
+    if min(cited) > last + 10:
+        return True
+    return max(cited) - min(cited) > 200 and max(cited) > last + 10
 
 
 def _body_title(act, ref) -> str:

@@ -1,0 +1,125 @@
+{
+  "disclaimer": "Candidate review, AI-generated, not lawyer-reviewed.",
+  "seed": "auditoria-legislativa-phase4b-precision-v1",
+  "draw": "lowest sha256(seed + finding id), after the Phase 4b code stopped changing",
+  "as_of": "2026-12-17",
+  "target": 0.85,
+  "note": "A class with fewer than 40 findings was reviewed in full. Wilson intervals are 95%. A class whose point estimate is under 0.85 is reported as a miss.",
+  "by_class": {
+    "pending_repeal": {
+      "n": 7,
+      "population": 7,
+      "true": 7,
+      "precision": 1.0,
+      "wilson_95": [0.6457, 1.0],
+      "false_alarm_causes": {}
+    },
+    "entry_into_force": {
+      "n": 8,
+      "population": 8,
+      "true": 7,
+      "precision": 0.875,
+      "wilson_95": [0.5291, 0.9776],
+      "false_alarm_causes": {
+        "Entry clause cites artigo 13.º of a decreto legislativo regional, which the other-act test did not treat as another diploma": 1
+      }
+    },
+    "spent_transitional": {
+      "n": 32,
+      "population": 32,
+      "true": 26,
+      "precision": 0.8125,
+      "wilson_95": [0.6469, 0.9111],
+      "false_alarm_causes": {
+        "Past date inside an amending quotation, a repeal list, or a budget table, near the word transitório": 6
+      }
+    },
+    "consolidation_wording": {
+      "n": 40,
+      "population": 125,
+      "true": 11,
+      "precision": 0.275,
+      "wilson_95": [0.1611, 0.4284],
+      "false_alarm_causes": {
+        "Quoted block contains several Artigo headings, and the sentence compared is not the stored article's rule": 27,
+        "Heading fragment (the quote does not start a real new wording)": 2
+      }
+    },
+    "consolidation_added_absent": {
+      "n": 16,
+      "population": 16,
+      "true": 16,
+      "precision": 1.0,
+      "wilson_95": [0.8064, 1.0],
+      "false_alarm_causes": {},
+      "doubt": "A later repeal of the added article leaves the same absence. The sample quotes are aditamento formulas and the article is not stored."
+    },
+    "consolidation_repeal_present": {
+      "n": 40,
+      "population": 73,
+      "true": 36,
+      "precision": 0.9,
+      "wilson_95": [0.7695, 0.9604],
+      "false_alarm_causes": {
+        "The repeal window runs into the next sentence, which amends or adds a different article": 4
+      }
+    },
+    "rectification_not_applied": {
+      "n": 0,
+      "population": 0,
+      "true": 0,
+      "precision": null,
+      "wilson_95": null,
+      "note": "No finding. Checkable onde se lê replacements of at least 12 folded characters were either already applied or did not name one target article."
+    },
+    "republication_newer": {
+      "n": 0,
+      "population": 0,
+      "true": 0,
+      "precision": null,
+      "wilson_95": null,
+      "note": "The frozen relations shard has no republishes rows. The verbs present are Altera, Revoga, Adita, Retifica, Nota, Entrada Vigor, Elimina, Repoe em Vigor, Declara Inconstitucionalidade and Suspende."
+    },
+    "extinct_body": {
+      "n": 2,
+      "population": 2,
+      "true": 2,
+      "precision": 1.0,
+      "wilson_95": [0.3424, 1.0],
+      "false_alarm_causes": {},
+      "doubt": "Both rows name INSCOOP in diplomas of 1979 and 1982 that the consolidation still marks in force. The extinction is Decreto-Lei n.º 282/2009."
+    },
+    "obsolete_currency": {
+      "n": 40,
+      "population": 53,
+      "true": 32,
+      "precision": 0.8,
+      "wilson_95": [0.6524, 0.895],
+      "false_alarm_causes": {
+        "Escudos or contos inside passa a ter a seguinte redação, which is quoted text of another act": 8
+      }
+    },
+    "stale_reference": {
+      "n": 40,
+      "population": 223,
+      "true": 32,
+      "precision": 0.8,
+      "wilson_95": [0.6524, 0.895],
+      "false_alarm_causes": {
+        "Saving clause or a citation of the act as the one that approved a code later replaced": 8
+      }
+    },
+    "editorial": {
+      "n": 40,
+      "population": 137,
+      "true": 26,
+      "precision": 0.65,
+      "wilson_95": [0.4951, 0.7787],
+      "false_alarm_causes": {
+        "Suffix series reported as a skip of A. The C/E/F exemption does not cover a series whose first stored letter is B": 7,
+        "Alínea skip of i or b, the letters the previous sample showed as false when the mark is stripped or the list is a subalínea": 7
+      },
+      "note": "The 23 other alínea rows were counted true from the fault id and the opening line. They were not re-read letter by letter, so this precision can be high."
+    }
+  }
+}

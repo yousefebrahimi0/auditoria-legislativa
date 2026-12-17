@@ -4,7 +4,7 @@ Independent audit of Portuguese law (national, and the Açores and Madeira decre
 
 This is not legal advice and it is not an official text. The electronic edition of the Diário da República is the authentic source. A defect in a DRE consolidation can be a consolidation slip rather than a defect in the enacted text.
 
-**Status: Phase 4a.2.** The frozen corpus release, the citation parser and two candidate detectors (broken references and numbering integrity) are in place. Detector output is a candidate, AI-generated, and not lawyer-reviewed. See [docs/phase4a.md](docs/phase4a.md).
+**Status: Phase 4b.** The frozen corpus release, the citation parser and candidate detectors (broken references, numbering, temporal, consolidation and stale provisions) are in place. Detector output is a candidate, AI-generated, and not lawyer-reviewed. See [docs/phase4b.md](docs/phase4b.md).
 
 ## What is in the prototype
 
@@ -14,7 +14,7 @@ Three current consolidated acts:
 - Código Penal (Decreto-Lei n.º 48/95)
 - Código Civil (Decreto-Lei n.º 47344/66)
 
-Counts are in [`reports/prototype-3acts.json`](reports/prototype-3acts.json). Only findings with status `published` are headline numbers. Phase 4a candidates are in [`reports/phase4a/`](reports/phase4a/). They are not published.
+Counts are in [`reports/prototype-3acts.json`](reports/prototype-3acts.json). Only findings with status `published` are headline numbers. Phase 4a candidates are in [`reports/phase4a/`](reports/phase4a/). Phase 4b candidates are in [`reports/phase4b/`](reports/phase4b/). They are not published.
 
 ## What to trust
 

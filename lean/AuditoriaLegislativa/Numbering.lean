@@ -87,15 +87,31 @@ def sortChars : List Char → List Char
 def lettersAt (rows : List Row) (k : Nat) : List Char :=
   sortChars ((rows.filter fun r => r.n == k && isLetter r.suf).map fun r => r.suf.front)
 
-def skipFrom (k : Nat) : List Char → Nat → List String
-  | [], _ => []
-  | c :: cs, i =>
-      let expected := Char.ofNat (('A').toNat + i)
-      if c == expected then skipFrom k cs (i + 1) else [s!"suffix-skip:{k}-{expected}"]
+/-- K, W and Y are not used as suffixes. A series that starts at C, E or F did not lose A. -/
+def adjustExpected (expected got : Nat) : Nat :=
+  let c := Char.ofNat expected
+  if expected != got && (c == 'K' || c == 'W' || c == 'Y') then expected + 1 else expected
+
+def skipWalk (k : Nat) (expected : Nat) : List Char → List String
+  | [] => []
+  | c :: cs =>
+      let exp := adjustExpected expected c.toNat
+      if c.toNat == exp then skipWalk k (exp + 1) cs
+      else [s!"suffix-skip:{k}-{Char.ofNat exp}"]
+
+def seriesStart (letters : List Char) : Nat :=
+  match letters with
+  | [] => ('A').toNat
+  | c :: _ => if c == 'C' || c == 'E' || c == 'F' then c.toNat else ('A').toNat
+
+def skipFrom (k : Nat) (letters : List Char) : List String :=
+  match letters with
+  | [] => []
+  | _ => skipWalk k (seriesStart letters) letters
 
 def skipFaults (rows : List Row) : Nat → List String
   | 0 => []
-  | n + 1 => skipFrom (n + 1) (lettersAt rows (n + 1)) 0 ++ skipFaults rows n
+  | n + 1 => skipFrom (n + 1) (lettersAt rows (n + 1)) ++ skipFaults rows n
 
 def insertString (x : String) : List String → List String
   | [] => [x]

@@ -141,4 +141,4 @@ Lei n.º 62/2007 artigo 109.º (28) and Lei n.º 23/2007 artigo 122.º (26) are 
 
 ## Deferred
 
-Temporal, logical and other editorial detectors. Act-number collisions that do not name the approving act. `Número anterior` in unsplit text. Bodies larger than 25 articles stay candidates. A following code name is not attached by the parser, because attaching it would move frozen status; the detector only suppresses the false missing finding. A sentence that names another statute is not checked against the citing act unless the citation itself says this diploma.
+Temporal, consolidation and stale detectors are Phase 4b ([docs/phase4b.md](phase4b.md)). Logical detectors remain deferred. Act-number collisions that do not name the approving act. `Número anterior` in unsplit text. Bodies larger than 25 articles stay candidates. A following code name is not attached by the parser, because attaching it would move frozen status; the detector only suppresses the false missing finding. A sentence that names another statute is not checked against the citing act unless the citation itself says this diploma.

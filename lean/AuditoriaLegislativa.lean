@@ -1,5 +1,6 @@
 import AuditoriaLegislativa.Kernel
 import AuditoriaLegislativa.Numbering
+import AuditoriaLegislativa.Temporal
 import AuditoriaLegislativa.CorpusHash
 import AuditoriaLegislativa.ReleaseHash
 import AuditoriaLegislativa.Acts.Prototype

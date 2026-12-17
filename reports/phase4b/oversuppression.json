@@ -1,0 +1,9 @@
+{
+  "disclaimer": "Candidate review, AI-generated, not lawyer-reviewed.",
+  "seed": "auditoria-legislativa-phase4b-oversuppress-v1",
+  "draw": "lowest sha256(seed + canonical id + eId + quote) among citations the self-reference rule did not check",
+  "seen": 61681,
+  "kept": 40,
+  "hid_a_real_defect": 0,
+  "note": "A hidden defect would be a citation of this act's own missing provision. In the 40, the cited artigo is stored, or the sentence names another instrument. The one citation of an article the citing act does not store is artigo 29.º do Regulamento CLP in Decreto-Lei n.º 220/2012, which stores articles only through 20.º. That is the EU regulation, not a hole in the citing decree."
+}

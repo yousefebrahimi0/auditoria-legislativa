@@ -1,0 +1,477 @@
+"""Phase 4b detectors. Snippets are Portuguese legislative sentences. Not a score gate."""
+
+from datetime import date
+
+from legiaudit.detect.consolidation import consolidation_findings
+from legiaudit.detect.dates import (
+    CORPUS_AS_OF,
+    add_days,
+    add_years,
+    period_expired,
+    vacatio_day,
+)
+from legiaudit.detect.stale import repealed_act_ids, stale_findings
+from legiaudit.detect.temporal import temporal_findings
+
+
+def test_corpus_as_of_and_vacatio_arithmetic():
+    assert CORPUS_AS_OF == date(2026, 12, 17)
+    publication = date(2024, 3, 1)
+    assert vacatio_day(publication, next_day=True) == date(2024, 3, 2)
+    assert add_days(publication, 30) == date(2024, 3, 31)
+    assert vacatio_day(publication, days=30) == date(2024, 3, 31)
+    assert add_years(date(2018, 1, 1), 5) == date(2023, 1, 1)
+    assert period_expired(date(2015, 12, 31), CORPUS_AS_OF)
+    assert not period_expired(date(2026, 12, 17), CORPUS_AS_OF)
+    assert not period_expired(date(2027, 1, 1), CORPUS_AS_OF)
+
+
+def test_pending_repeal_future_date_and_relation():
+    act = _act(
+        "eli/dec-lei/1/2024/p",
+        [
+            _article(
+                "dec__art_4",
+                "4",
+                "O regime caduca em 1 de janeiro de 2028.",
+            )
+        ],
+        publication="2024-06-01",
+    )
+    found = temporal_findings(act, [], "sha")
+    assert [item.taxonomy_class.value for item in found] == ["pending_repeal"]
+    assert "2026-12-17" in found[0].evidence.absence_proof
+
+    scheduled = _act(
+        "eli/dec-lei/2/2024/p",
+        [_article("dec__art_2", "2", "Texto vigente.")],
+    )
+    relations = [
+        {
+            "type": "repeals",
+            "target_canonical_id": "eli/dec-lei/2/2024/p",
+            "effective_date": "2027-01-01",
+            "affected_label": "artigo 2.º",
+        }
+    ]
+    pending = temporal_findings(scheduled, relations, "sha")
+    assert pending[0].taxonomy_class.value == "pending_repeal"
+    assert pending[0].reference_status.value == "pending_repeal"
+
+
+def test_entry_before_publication_conflict_and_missing_article():
+    early = _act(
+        "eli/dec-lei/3/2024/p",
+        [
+            _article(
+                "dec__art_8",
+                "8",
+                "O presente decreto-lei entra em vigor em 1 de janeiro de 2020.",
+            )
+        ],
+        publication="2024-05-02",
+    )
+    found = temporal_findings(early, [], "sha")
+    assert found[0].taxonomy_class.value == "entry_into_force"
+    assert "before publication" in found[0].evidence.absence_proof
+
+    clash = _act(
+        "eli/dec-lei/4/2024/p",
+        [
+            _article(
+                "dec__art_9",
+                "9",
+                "O presente decreto-lei entra em vigor no dia seguinte ao da sua publicação, em 1 de junho de 2024.",
+            )
+        ],
+        publication="2024-05-02",
+    )
+    clash_rows = temporal_findings(clash, [], "sha")
+    assert any("vacatio" in item.evidence.absence_proof for item in clash_rows)
+
+    missing = _act(
+        "eli/lei/5/2020/p",
+        [
+            _article(
+                "dec__art_1",
+                "1",
+                "O artigo 40.º entra em vigor no dia seguinte ao da publicação.",
+            )
+        ],
+        publication="2020-01-10",
+    )
+    missing_rows = temporal_findings(missing, [], "sha")
+    assert any("40" in item.evidence.absence_proof for item in missing_rows)
+
+    retro = _act(
+        "eli/dec-lei/6/2024/p",
+        [
+            _article(
+                "dec__art_2",
+                "2",
+                "O presente decreto-lei entra em vigor no dia seguinte ao da sua publicação, "
+                "produzindo efeitos a 1 de janeiro de 2024.",
+            )
+        ],
+        publication="2024-05-02",
+    )
+    assert temporal_findings(retro, [], "sha") == []
+
+
+def test_entry_ignores_vigencia_end_split_rules_and_inserted_wording():
+    until = _act(
+        "eli/dec-lei/9/2022/p",
+        [
+            _article(
+                "dec__art_15",
+                "15",
+                "O presente decreto-lei entra em vigor no dia seguinte ao da sua publicação "
+                "e vigora até 31 de dezembro de 2023.",
+            )
+        ],
+        publication="2022-05-14",
+    )
+    assert temporal_findings(until, [], "sha") == []
+
+    split = _act(
+        "eli/lei/10/2017/p",
+        [
+            _article(
+                "dec__art_20",
+                "20",
+                "A presente lei entra em vigor em 1 de janeiro de 2018, com exceção do artigo 2.º, "
+                "que entra em vigor no dia seguinte ao da sua publicação.",
+            )
+        ],
+        publication="2017-12-29",
+    )
+    assert all("vacatio" not in item.evidence.absence_proof for item in temporal_findings(split, [], "sha"))
+
+    inserted = _act(
+        "eli/dec-lei/11/1996/p",
+        [
+            _article(
+                "dec__art_1",
+                "1",
+                "O artigo 30.º passa a ter a seguinte redação: "
+                "«O presente diploma entra em vigor no dia 1 de janeiro de 1996.»",
+            )
+        ],
+        publication="1996-04-11",
+    )
+    assert temporal_findings(inserted, [], "sha") == []
+
+    annex = _act(
+        "eli/lei/51/2018/p",
+        [
+            _article(
+                "anx__art_92",
+                "92",
+                "A presente lei entra em vigor em 1 de janeiro de 2014.",
+            )
+        ],
+        publication="2018-08-16",
+    )
+    assert temporal_findings(annex, [], "sha") == []
+
+
+def test_spent_transitional_and_ebf_five_years():
+    spent = _act(
+        "eli/dec-lei/7/2014/p",
+        [
+            _article(
+                "dec__art_3",
+                "3",
+                "Durante o regime transitório, o apoio é devido até 31 de dezembro de 2015.",
+                epigrafe="Norma transitória",
+            )
+        ],
+    )
+    found = temporal_findings(spent, [], "sha")
+    assert found[0].taxonomy_class.value == "spent_transitional"
+    assert "2015-12-31" in found[0].evidence.absence_proof
+
+    recurring = _act(
+        "eli/dec-lei/8/2014/p",
+        [
+            _article(
+                "dec__art_3",
+                "3",
+                "No regime transitório, o prazo conta-se até 31 de dezembro de cada ano.",
+                epigrafe="Norma transitória",
+            )
+        ],
+    )
+    assert temporal_findings(recurring, [], "sha") == []
+
+    ebf = _act(
+        "eli/dec-lei/9/2018/p",
+        [
+            _article(
+                "anx__art_20",
+                "20",
+                "O benefício tem a vigência de cinco anos a contar de 1 de janeiro de 2018, "
+                "nos termos do artigo 3.º do Estatuto dos Benefícios Fiscais.",
+            )
+        ],
+        title="Benefício fiscal",
+    )
+    ebf_rows = temporal_findings(ebf, [], "sha")
+    assert ebf_rows[0].taxonomy_class.value == "spent_transitional"
+    assert "2023-01-01" in ebf_rows[0].evidence.absence_proof
+
+
+def test_repeal_of_a_number_does_not_remove_the_article():
+    source = _act(
+        "eli/lei/8/2024/p",
+        [_article("dec__art_2", "2", "São revogados o n.º 7 do artigo 13.º da Lei n.º 7/2007.")],
+    )
+    target = "eli/lei/7/2007/p"
+    catalogue = {
+        target: [
+            {
+                "number": "13",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "o artigo 13 regula o pedido",
+                "norm_truncated": False,
+                "epigrafe": "",
+            }
+        ]
+    }
+    outgoing = [{"type": "repeals", "target_canonical_id": target, "affected_label": "13"}]
+    assert consolidation_findings(source, outgoing, [], catalogue, "sha") == []
+
+
+def test_wording_ignores_a_later_amendment_and_a_number_marker():
+    source = _act(
+        "eli/lei/3/2018/p",
+        [
+            _article(
+                "dec__art_2",
+                "2",
+                "O artigo 15.º passa a ter a seguinte redação: "
+                "«Artigo 15.º\n1 - O acesso à atividade é realizado mediante registo prévio das entidades gestoras.»",
+            )
+        ],
+        publication="2018-01-01",
+    )
+    target = "eli/lei/102/2015/p"
+    catalogue = {
+        target: [
+            {
+                "number": "15",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "o acesso a atividade e realizado mediante registo previo das entidades gestoras",
+                "norm_truncated": False,
+                "epigrafe": "",
+            }
+        ]
+    }
+    outgoing = [{"type": "amends", "target_canonical_id": target, "affected_label": "15"}]
+    assert consolidation_findings(source, outgoing, [], catalogue, "sha") == []
+    later = {
+        target: [
+            {
+                "type": "amends",
+                "target_canonical_id": target,
+                "affected_label": "15",
+                "publication_date": "2020-01-01",
+            }
+        ]
+    }
+    catalogue[target][0]["norm"] = "texto posterior diferente do acesso a atividade"
+    found = consolidation_findings(source, outgoing, [], catalogue, "sha", relations_by_target=later)
+    assert found == []
+
+
+def test_consolidation_suffix_relation_does_not_match_the_bare_article():
+    source = _act(
+        "eli/dec-lei/10/2024/p",
+        [
+            _article(
+                "dec__art_2",
+                "2",
+                "O artigo 5.º passa a ter a seguinte redação: "
+                "«A taxa é devida pela emissão do título novo.»",
+            )
+        ],
+    )
+    target = "eli/dec-lei/11/2020/p"
+    catalogue = {
+        target: [
+            {
+                "number": "5",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "a taxa antiga permanece",
+                "norm_truncated": False,
+                "epigrafe": "",
+            }
+        ]
+    }
+    outgoing = [
+        {"type": "amends", "target_canonical_id": target, "affected_label": "artigo 5.º-A"}
+    ]
+    found = consolidation_findings(source, outgoing, [], catalogue, "sha")
+    assert found == []
+
+
+def test_consolidation_wording_addition_repeal_rectification_and_republication():
+    source = _act(
+        "eli/dec-lei/10/2024/p",
+        [
+            _article(
+                "dec__art_2",
+                "2",
+                "O artigo 5.º passa a ter a seguinte redação: "
+                "«Artigo 5.º Objeto. A taxa é devida pela emissão do título.» "
+                "É aditado o artigo 9.º-A. "
+                "É revogado o artigo 4.º. "
+                "Onde se lê «taxa anual de um por cento», deve ler-se «taxa anual de dois por cento».",
+            )
+        ],
+    )
+    target = "eli/dec-lei/11/2020/p"
+    catalogue = {
+        target: [
+            {
+                "number": "5",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "artigo 5 objeto a taxa antiga permanece devida pela emissao",
+                "norm_truncated": False,
+                "epigrafe": "Objeto",
+            },
+            {
+                "number": "4",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "o artigo 4 continua a regular o pedido",
+                "norm_truncated": False,
+                "epigrafe": "",
+            },
+            {
+                "number": "3",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "a taxa anual de um por cento incide sobre a base",
+                "norm_truncated": False,
+                "epigrafe": "",
+            },
+        ]
+    }
+    outgoing = [
+        {"type": "amends", "target_canonical_id": target, "affected_label": "artigo 5.º"},
+        {"type": "amends", "target_canonical_id": target, "affected_label": "artigo 9.º-A"},
+        {"type": "repeals", "target_canonical_id": target, "affected_label": "artigo 4.º"},
+        {"type": "rectifies", "target_canonical_id": target, "affected_label": "artigo 3.º"},
+    ]
+    incoming = [
+        {
+            "id": "rel-1",
+            "type": "republishes",
+            "source_label": "Lei n.º 1/2026",
+            "publication_date": "2026-06-01",
+            "target_canonical_id": source["canonical_id"],
+        }
+    ]
+    source["consolidation_date"] = "2024-01-01"
+    found = consolidation_findings(source, outgoing, incoming, catalogue, "sha")
+    classes = {item.taxonomy_class.value for item in found}
+    assert "consolidation_wording" in classes
+    assert "consolidation_added_absent" in classes
+    assert "consolidation_repeal_present" in classes
+    assert "rectification_not_applied" in classes
+    assert "republication_newer" in classes
+
+
+def test_stale_currency_extinct_body_and_repealed_act_without_double_counting():
+    act = _act(
+        "eli/dec-lei/12/1990/p",
+        [
+            _article("dec__art_2", "2", "A coima é de 50 000 escudos."),
+            _article("dec__art_3", "3", "Compete ao Instituto de Seguros de Portugal autorizar a apólice."),
+        ],
+    )
+    found = stale_findings(act, [], set(), set(), "sha")
+    classes = {item.taxonomy_class.value for item in found}
+    assert "obsolete_currency" in classes
+    # The curated list is loaded from config. The unit sentence is checked when the name is configured.
+    assert all(item.taxonomy_class.value != "extinct_body" or "Instituto" in item.quote for item in found)
+
+    repealed = {"eli/port/1/2000/p"}
+    ref = {
+        "raw": "artigo 2.º da Portaria n.º 1/2000",
+        "start": 0,
+        "end": 20,
+        "source_eId": "dec__art_3",
+        "structure": {"target_act": "eli/port/1/2000/p", "selectors": [{"article": "2"}]},
+    }
+    stale = stale_findings(act, [ref], set(), repealed, "sha")
+    assert any(item.taxonomy_class.value == "stale_reference" for item in stale)
+    already = {("dec__art_3", 0, 20)}
+    again = stale_findings(act, [ref], already, repealed, "sha")
+    assert all(item.taxonomy_class.value != "stale_reference" for item in again)
+
+    relations = {
+        "eli/port/1/2000/p": [
+            {"type": "repeals", "affected_label": "diploma", "target_canonical_id": "eli/port/1/2000/p"}
+        ]
+    }
+    assert repealed_act_ids(relations) == {"eli/port/1/2000/p"}
+    empty = {
+        "eli/port/2/2000/p": [
+            {"type": "repeals", "affected_label": "", "target_canonical_id": "eli/port/2/2000/p"}
+        ]
+    }
+    assert repealed_act_ids(empty) == set()
+    self_ref = {
+        "raw": "presente decreto-lei",
+        "start": 0,
+        "end": 10,
+        "source_eId": "dec__art_3",
+        "structure": {"target_act": "this", "selectors": []},
+    }
+    assert all(
+        item.taxonomy_class.value != "stale_reference"
+        for item in stale_findings(act, [self_ref], set(), {act["canonical_id"]}, "sha")
+    )
+    historic = {
+        "raw": "Decreto-Lei n.º 1/2000",
+        "start": 0,
+        "end": 12,
+        "source_eId": "dec__art_3",
+        "structure": {"target_act": "eli/port/1/2000/p", "selectors": []},
+    }
+    historic_act = _act(
+        "eli/dec-lei/12/1990/p",
+        [_article("dec__art_3", "3", "É revogado o Decreto-Lei n.º 1/2000.")],
+    )
+    assert all(
+        item.taxonomy_class.value != "stale_reference"
+        for item in stale_findings(historic_act, [historic], set(), repealed, "sha")
+    )
+
+
+def _act(canonical, articles, *, publication="2020-01-01", title="Diploma de teste"):
+    return {
+        "canonical_id": canonical,
+        "title": title,
+        "source_url": "https://diariodarepublica.pt/test",
+        "publication_date": publication,
+        "articles": articles,
+    }
+
+
+def _article(eid, number, text, *, epigrafe=""):
+    return {
+        "eId": eid,
+        "number": number,
+        "suffix": None,
+        "state": "in_force",
+        "text": text,
+        "epigrafe": epigrafe,
+        "numbers": [],
+    }

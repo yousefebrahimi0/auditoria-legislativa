@@ -1,0 +1,36 @@
+{
+  "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed.",
+  "as_of": "2026-12-17",
+  "examples": [
+    {
+      "class": "pending_repeal",
+      "act": "Decreto-Lei n.º 30-A/2022, artigo 11.º",
+      "quote": "O presente decreto-lei entra em vigor no dia seguinte ao da sua publicação e vigora até 31 de dezembro de 2026.",
+      "reading": "The end day is after 2026-12-17, and the article is still marked in force. The end day itself is still inside the period."
+    },
+    {
+      "class": "entry_into_force",
+      "act": "Decreto-Lei n.º 84/2017, artigo 8.º",
+      "quote": "O presente decreto-lei entra em vigor no dia 1 de julho de 2017.",
+      "reading": "Publication is 2017-07-21. Entrada em vigor before publication is the candidate. Produção de efeitos may be retroactive and is not flagged."
+    },
+    {
+      "class": "spent_transitional",
+      "act": "Decreto-Lei n.º 106-A/2010, artigo 9.º",
+      "quote": "Os modelos de receita médica aprovados em momento anterior podem ser utilizados até 28 de Fevereiro de 2011.",
+      "reading": "The period ended before 2026-12-17 and the article is still in the consolidation. It may still govern old cases."
+    },
+    {
+      "class": "obsolete_currency",
+      "act": "in-force article",
+      "quote": "No ano de 1985 será afectada uma verba de 300000 contos.",
+      "reading": "A number of contos in an article the consolidation still marks in force."
+    },
+    {
+      "class": "extinct_body",
+      "act": "Decreto-Lei n.º 441-A/82, artigo 28.º",
+      "quote": "Instituto António Sérgio do Sector Cooperativo",
+      "reading": "The extinction act in this corpus is Decreto-Lei n.º 282/2009. A sentence that already says the body will have a successor is not flagged."
+    }
+  ]
+}

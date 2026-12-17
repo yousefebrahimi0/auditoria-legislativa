@@ -1,0 +1,21 @@
+# Extinct bodies taken from extinction formulas in corpus/releases/2026-12-17.
+# Each name is a phrase the extinction act itself uses. The detector does not
+# invent bodies. A mention inside the extinction act, or next to "extinto",
+# is not a finding.
+#
+# Local courts extinguished by the judicial-map reform are left out: the names
+# are many and a later act often lists them as history. Bodies whose old name
+# is a prefix of the successor's name are left out for the same reason.
+entities:
+  - name: Conselho Nacional de Cartografia
+    source_canonical_id: eli/dec-lei/193/1995/p
+    evidence: "É extinto o Conselho Nacional de Cartografia, criado pelo Decreto-Lei n.º 130/86, de 7 de Junho."
+  - name: Instituto António Sérgio do Sector Cooperativo
+    source_canonical_id: eli/dec-lei/282/2009/p
+    evidence: "Pelo presente decreto-lei é extinto o INSCOOP - Instituto António Sérgio do Sector Cooperativo, I. P."
+  - name: comissão instaladora do Museu Nacional Ferroviário
+    source_canonical_id: eli/dec-lei/38/2005/p
+    evidence: "É extinta a comissão instaladora do Museu Nacional Ferroviário."
+  - name: IICT, I.P.
+    source_canonical_id: eli/dec-lei/141/2015/p
+    evidence: "O IICT, I.P., é extinto por fusão, sendo as suas atribuições integradas na Universidade de Lisboa e na Direção-Geral do Livro, Arquivo e Bibliotecas."
