@@ -1,0 +1,33 @@
+{
+  "measured_on": "2026-12-17",
+  "note": "Scores of the citation parser on main before the Phase 3 parser changes, on the frozen benchmark/citations.jsonl. The regression gate fails if a later score is lower. Raising these numbers, or recording a drop, has to happen in the same commit as the parser change and has to be explained in METHODOLOGY.md. The benchmark files themselves stay frozen.",
+  "precision": 0.9895,
+  "recall": 0.9895,
+  "structure": 0.8032,
+  "status": 0.867,
+  "matched": 188,
+  "false_positives": 2,
+  "positives": 190,
+  "by_tag": {
+    "alinea": {"support": 10, "matched": 10, "structure_accuracy": 0.8, "status_accuracy": 0.8, "recall": 1.0},
+    "ambiguous": {"support": 8, "matched": 8, "structure_accuracy": 0.625, "status_accuracy": 0.125, "recall": 1.0},
+    "approving_vs_annex": {"support": 10, "matched": 9, "structure_accuracy": 1.0, "status_accuracy": 1.0, "recall": 0.9},
+    "code_by_name": {"support": 8, "matched": 8, "structure_accuracy": 0.375, "status_accuracy": 1.0, "recall": 1.0},
+    "eu_act": {"support": 14, "matched": 14, "structure_accuracy": 0.7143, "status_accuracy": 1.0, "recall": 1.0},
+    "external_named": {"support": 8, "matched": 8, "structure_accuracy": 0.875, "status_accuracy": 1.0, "recall": 1.0},
+    "external_numbered": {"support": 14, "matched": 14, "structure_accuracy": 1.0, "status_accuracy": 0.9286, "recall": 1.0},
+    "internal_article": {"support": 10, "matched": 10, "structure_accuracy": 0.8, "status_accuracy": 0.8, "recall": 1.0},
+    "internal_relative": {"support": 16, "matched": 16, "structure_accuracy": 0.875, "status_accuracy": 0.875, "recall": 1.0},
+    "lettered_article": {"support": 8, "matched": 8, "structure_accuracy": 0.75, "status_accuracy": 0.875, "recall": 1.0},
+    "nested": {"support": 8, "matched": 8, "structure_accuracy": 0.625, "status_accuracy": 0.75, "recall": 1.0},
+    "quoted_amending": {"support": 6, "matched": 6, "structure_accuracy": 1.0, "status_accuracy": 1.0, "recall": 1.0},
+    "range_or_list": {"support": 14, "matched": 14, "structure_accuracy": 0.8571, "status_accuracy": 1.0, "recall": 1.0},
+    "reference_redirection": {"support": 8, "matched": 8, "structure_accuracy": 0.5, "status_accuracy": 0.75, "recall": 1.0},
+    "regional_application": {"support": 8, "matched": 8, "structure_accuracy": 1.0, "status_accuracy": 1.0, "recall": 1.0},
+    "regional_series": {"support": 10, "matched": 10, "structure_accuracy": 1.0, "status_accuracy": 1.0, "recall": 1.0},
+    "repealed_target": {"support": 10, "matched": 9, "structure_accuracy": 0.6667, "status_accuracy": 0.5556, "recall": 0.9},
+    "repealing_clause": {"support": 8, "matched": 8, "structure_accuracy": 0.5, "status_accuracy": 1.0, "recall": 1.0},
+    "spent_provision": {"support": 4, "matched": 4, "structure_accuracy": 1.0, "status_accuracy": 1.0, "recall": 1.0},
+    "transitional_saving": {"support": 8, "matched": 8, "structure_accuracy": 1.0, "status_accuracy": 0.75, "recall": 1.0}
+  }
+}

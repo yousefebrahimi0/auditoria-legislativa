@@ -1,0 +1,160 @@
+{
+  "measured_on": "2026-12-17",
+  "set": "benchmark/heldout/blind.jsonl",
+  "release": "2026-12-17",
+  "note": "Score of the Phase 3 parser on the blind held-out set after the labels were read off the act text. The parser was not changed to raise this score. The Phase 3 CI job fails if precision, recall, structure or status falls below these numbers.",
+  "cases": 96,
+  "positives": 80,
+  "matched": 80,
+  "false_positives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "structure": 0.925,
+  "status": 0.9,
+  "by_tag": {
+    "act": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 5,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "ambiguous_target": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 5,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "article": {
+      "support": 5,
+      "matched": 5,
+      "structure": 4,
+      "status": 4,
+      "recall": 1.0,
+      "structure_accuracy": 0.8,
+      "status_accuracy": 0.8
+    },
+    "eu": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 5,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "external_numbered": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 5,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "list": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 5,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "named": {
+      "support": 5,
+      "matched": 5,
+      "structure": 2,
+      "status": 2,
+      "recall": 1.0,
+      "structure_accuracy": 0.4,
+      "status_accuracy": 0.4
+    },
+    "nested": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 5,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "range": {
+      "support": 5,
+      "matched": 5,
+      "structure": 3,
+      "status": 5,
+      "recall": 1.0,
+      "structure_accuracy": 0.6,
+      "status_accuracy": 1.0
+    },
+    "relative_next_article": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 5,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "relative_next_number": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 4,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 0.8
+    },
+    "relative_previous_article": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 5,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "relative_previous_number": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 3,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 0.6
+    },
+    "relative_previous_numbers": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 4,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 0.8
+    },
+    "relative_this_act": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 5,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    },
+    "relative_this_article": {
+      "support": 5,
+      "matched": 5,
+      "structure": 5,
+      "status": 5,
+      "recall": 1.0,
+      "structure_accuracy": 1.0,
+      "status_accuracy": 1.0
+    }
+  }
+}

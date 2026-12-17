@@ -137,6 +137,14 @@ Any use, including the press, must credit Yousef Ebrahimi and link to this repos
 
 Official legislative texts are not copyrighted in Portugal (Código do Direito de Autor e dos Direitos Conexos, art. 8.º). The attribution applies to this project's dataset, annotations and findings.
 
+## Phase 3
+
+`legiaudit parse-corpus` reads a frozen release, checks `SHA256SUMS`, and writes article trees, citations and resolved relations outside git. The committed counts are in [`reports/phase3/`](reports/phase3/). The method is in [METHODOLOGY.md](METHODOLOGY.md) and [docs/phase3.md](docs/phase3.md).
+
+```bash
+uv run legiaudit parse-corpus corpus/releases/2026-12-17 --data-dir .local/phase3 --with-benchmark
+```
+
 ## Corrections
 
 See [CORRECTIONS.md](CORRECTIONS.md) for finding statuses, the v4 false-positive taxonomy and the log of changes to published numbers. To report a wrong verdict once findings exist, open an issue with the canonical id, the quoted text and the status you think is right.

@@ -1,6 +1,7 @@
 """The parser is scored against the frozen benchmark and does not rewrite it."""
 
 import importlib.util
+import json
 from pathlib import Path
 
 from legiaudit.paths import repo_root
@@ -18,6 +19,10 @@ def _score():
 def test_benchmark_score_meets_the_documented_thresholds():
     report = _score()
     assert report["passes"], report
+    baseline_path = repo_root() / "reports" / "phase3" / "benchmark-baseline.json"
+    baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+    for key in ("precision", "recall", "structure", "status"):
+        assert report[key] + 1e-9 >= float(baseline[key]), (key, report[key], baseline[key])
 
 
 def test_parser_package_does_not_touch_the_benchmark():
