@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import re
 
-from legiaudit.citations.bodies import following_is_anaphora
-from legiaudit.citations.extract import _names_another_act
-from legiaudit.detect.common import DISCLAIMER, FALSE_ALARM_NOTES, evidence, finding_id
+from legiaudit.citations.abbreviations import AbbreviationIndex
+from legiaudit.detect.common import DISCLAIMER, FALSE_ALARM_NOTES, dedupe_findings, evidence, finding_id
+from legiaudit.detect.foreign import SKIP, amending_sentence, foreign_act
 from legiaudit.detect.numbering_rules import looks_revoked
+from legiaudit.detect.provisions import numbers_present
 from legiaudit.model.types import AuditFinding, FindingStatus, ReferenceStatus, TaxonomyClass
 
 _SKIP_STATUS = {
@@ -33,11 +34,14 @@ def broken_reference_findings(
     relations: list[dict],
     release_sha: str,
     catalogue: dict[str, list[dict]] | None = None,
+    index=None,
+    abbreviations: AbbreviationIndex | None = None,
+    relation_index: dict[str, list[dict]] | None = None,
 ) -> list[AuditFinding]:
     """``catalogue`` maps a canonical id to its articles (body, number, suffix, state).
 
-    A citation of another in-corpus act is checked against that act. Looking only
-    at the citing act would report every external artigo as missing.
+    A citation of another in-corpus act is checked against that act. A sentence
+    that names another statute and cannot be attached produces no finding.
     """
     catalogue = catalogue or {}
     found: list[AuditFinding] = []
@@ -47,8 +51,6 @@ def broken_reference_findings(
             continue
         if _citing_repealed(act, ref):
             continue
-        if _unattached_other_act(act, ref):
-            continue
         status = _status(ref)
         if status in _SKIP_STATUS or status is None:
             continue
@@ -57,9 +59,27 @@ def broken_reference_findings(
             continue
         selectors = list(structure.get("selectors") or [])
         target_id = _target_id(act, structure)
+        decided = foreign_act(
+            citing_id=str(act.get("canonical_id") or ""),
+            target=target_id,
+            span=_raw(ref),
+            prefix=_prefix_text(act, ref),
+            following=_following_text(act, ref),
+            index=index,
+            abbreviations=abbreviations,
+            catalogue=catalogue,
+        )
+        if decided == SKIP:
+            continue
+        if decided:
+            target_id = decided
         by_key = _index_articles(_articles_of(act, target_id, catalogue))
         if status == "missing":
-            found.extend(_missing_articles(act, ref, structure, selectors, target_id, by_key, relations, release_sha))
+            found.extend(
+                _missing_articles(
+                    act, ref, structure, selectors, target_id, by_key, relations, release_sha, relation_index
+                )
+            )
             continue
         if status == "repealed":
             row = _repealed(act, ref, structure, selectors, target_id, by_key, relations, release_sha)
@@ -70,7 +90,7 @@ def broken_reference_findings(
             found.extend(
                 _structure_holes(act, ref, structure, selectors, target_id, by_key, relations, release_sha)
             )
-    return found
+    return dedupe_findings(found)
 
 
 def _articles_of(act: dict, target_id: str, catalogue: dict[str, list[dict]]) -> list[dict]:
@@ -87,7 +107,9 @@ def _index_articles(articles: list[dict]) -> dict[tuple, list[dict]]:
     return by_key
 
 
-def _missing_articles(act, ref, structure, selectors, target_id, by_key, relations, release_sha):
+def _missing_articles(
+    act, ref, structure, selectors, target_id, by_key, relations, release_sha, relation_index=None
+):
     body = structure.get("numbering_body")
     rows = []
     pointed = [item for item in selectors if item.get("article")] or [{}]
@@ -99,6 +121,7 @@ def _missing_articles(act, ref, structure, selectors, target_id, by_key, relatio
         if _locate(by_key, body, number, suffix):
             continue
         key = f"{target_id}|art:{number}|suf:{suffix or ''}"
+        rels = _relations_for(act, relations, relation_index, target_id)
         rows.append(
             _make(
                 act,
@@ -106,7 +129,7 @@ def _missing_articles(act, ref, structure, selectors, target_id, by_key, relatio
                 target_id=target_id,
                 eid=None,
                 quote=_raw(ref),
-                taxonomy=TaxonomyClass.confirmed_enacted_defect,
+                taxonomy=_missing_class(act, ref, rels, number),
                 reference_status=ReferenceStatus.missing,
                 group_key=key,
                 source=_source_text(act, ref),
@@ -144,7 +167,7 @@ def _repealed(act, ref, structure, selectors, target_id, by_key, relations, rele
         target_id=target_id,
         eid=article.get("eId"),
         quote=_raw(ref),
-        taxonomy=TaxonomyClass.repealed_placeholder,
+        taxonomy=TaxonomyClass.amending_formula if _amending(act, ref) else TaxonomyClass.repealed_placeholder,
         reference_status=ReferenceStatus.repealed,
         group_key=f"{target_id}|eid:{article.get('eId')}",
         source=_source_text(act, ref),
@@ -183,7 +206,7 @@ def _structure_holes(act, ref, structure, selectors, target_id, by_key, relation
                 )
         wanted_number = selector.get("number")
         if wanted_number and article.get("numbers_split"):
-            have = {str(item.get("number")) for item in article.get("numbers") or []}
+            have = numbers_present(article)
             if str(wanted_number) not in have:
                 rows.append(
                     _hole(
@@ -215,7 +238,7 @@ def _hole(act, ref, target_id, article, label, kind, proof, relations, release_s
         target_id=target_id,
         eid=article.get("eId"),
         quote=_raw(ref),
-        taxonomy=TaxonomyClass.confirmed_enacted_defect,
+        taxonomy=_missing_class(act, ref, relations, ""),
         reference_status=ReferenceStatus.missing,
         group_key=f"{target_id}|eid:{article.get('eId')}|{label}",
         source=_source_text(act, ref),
@@ -236,10 +259,9 @@ def _make(
     return AuditFinding(
         id=finding_id(
             "broken_reference",
-            act["canonical_id"],
-            str(_field(ref, "source_eId")),
-            str(start),
-            str(eid or ""),
+            str(act.get("canonical_id") or ""),
+            str(_field(ref, "source_eId") or ""),
+            f"{start}:{end}",
             group_key,
         ),
         detector="broken_reference",
@@ -386,31 +408,64 @@ def _field(ref, name):
     return getattr(ref, name, None)
 
 
-def _unattached_other_act(act, ref) -> bool:
-    """The next clause names another act or code and the resolver left this act.
-
-    Checking the citing act would report that article as missing here.
-    """
-    structure = _structure(ref) or {}
-    target = str(structure.get("target_act") or "")
-    if target not in {"", "this", str(act.get("canonical_id") or "")}:
-        return False
-    following = _following_text(act, ref)
-    return following_is_anaphora(following) or _names_another_act(following)
-
-
-def _following_text(act, ref) -> str:
-    end = _field(ref, "end")
+def _unit_text(act, ref) -> str:
     eid = str(_field(ref, "source_eId") or "")
-    if end is None or not eid:
+    if not eid:
         return ""
     for article in act.get("articles") or []:
         texts = [(article.get("eId"), article.get("text") or "")]
         texts += [(item.get("eId"), item.get("text") or "") for item in article.get("numbers") or []]
         for unit_eid, text in texts:
             if unit_eid == eid:
-                return text[int(end) : int(end) + 180]
+                return text
     return ""
+
+
+def _following_text(act, ref) -> str:
+    end = _field(ref, "end")
+    if end is None:
+        return ""
+    return _unit_text(act, ref)[int(end) : int(end) + 320]
+
+
+def _prefix_text(act, ref) -> str:
+    start = _field(ref, "start")
+    if start is None:
+        return ""
+    text = _unit_text(act, ref)
+    return text[max(0, int(start) - 400) : int(start)]
+
+
+def _amending(act, ref) -> bool:
+    return amending_sentence(_prefix_text(act, ref), _following_text(act, ref))
+
+
+def _missing_class(act, ref, relations, number: str) -> TaxonomyClass:
+    if _amending(act, ref):
+        return TaxonomyClass.amending_formula
+    if number and _relation_names(relations, number):
+        return TaxonomyClass.consolidation_slip
+    return TaxonomyClass.enacted_reference_defect_candidate
+
+
+def _relations_for(act, relations, relation_index, target_id: str) -> list[dict]:
+    if relation_index is not None:
+        return list(relation_index.get(target_id) or [])
+    if target_id == str(act.get("canonical_id") or ""):
+        return relations
+    return []
+
+
+def _relation_names(relations: list[dict], number: str) -> bool:
+    if not number.isdigit():
+        return False
+    pattern = re.compile(rf"(?<!\d){number}(?!\d)")
+    for row in relations:
+        if str(row.get("type") or "") not in {"amends", "rectifies", "amendment_note", "republishes"}:
+            continue
+        if pattern.search(str(row.get("affected_label") or "")):
+            return True
+    return False
 
 
 def _citing_repealed(act, ref) -> bool:

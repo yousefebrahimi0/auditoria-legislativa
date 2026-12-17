@@ -21,7 +21,7 @@ Only findings with status `published` count toward headline numbers.
 
 | Class | Meaning | Handling |
 | --- | --- | --- |
-| Confirmed enacted defect | Real defect in the authentic published DR text. | Publishable after review |
+| Enacted reference defect candidate | A citation whose target looks absent from the consolidated text. Not a confirmed defect. Renamed from `confirmed_enacted_defect` on 2026-12-17: that class was at 0.53 precision, so the old name overstated the evidence. Rows written before the rename used the old string and mean this class. | Candidate only |
 | Consolidation slip | Error only in the DRE consolidated text. The enacted text, or a rectificação or republicação, is correct. | Reported separately |
 | Rectified or republished | Apparent mismatch that a Declaração de Retificação or a republicação already resolves. | False positive |
 | Repealed placeholder | The target exists as a revoked article (`Revogado`). The reference is stale in meaning but not dangling. | Separate class |
@@ -54,10 +54,16 @@ Only findings with status `published` count toward headline numbers.
 | List restarts | A quoted `Artigo N.º`, a new `N -`, or a later list that starts again at `a)` is a new list. | Not an alínea gap |
 | Ellipsis or glued letter | The previous alínea is only `[...]`, or the missing letter is already on that line after a semicolon (`fármacos;e)`). | Not an alínea gap |
 | Multi-letter suffix | `138.º-AA`, `138.º-BE` and the same series are continued insertions, not a broken suffix. | Not a malformed suffix |
-| Abbreviated statute | The words after the citation are an abbreviation of another statute (`EBF`, `LPCJP`, `CCP`, `ETAF`) rather than `Código` or `Lei n.º`. | Still emitted; false alarm in the Phase 4a precision sample |
-| Other act named earlier | The articles are added to a decree named before the citation (`aditado ao Decreto n.º …`). | Still emitted; false alarm in the Phase 4a precision sample |
-| Other act after a list | A list of articles ends with `todos da Lei n.º …`, or the act is named after the next citation in the same sentence. | Still emitted; false alarm in the Phase 4a precision sample |
-| Named regime or estatutos | `Lei do Orçamento do Estado`, `Lei Geral do Trabalho`, `Regime Geral …`, `regime jurídico …`, `dos Estatutos`, or `do Regulamento referido`. | Still emitted; false alarm in the Phase 4a precision sample |
+| Abbreviated statute | The words after the citation are an abbreviation (`EBF`, `LPCJP`, `CCP`, `ETAF`, `CIRS`, `CIRC`, `CIVA`, `CPA`, `CPTA`, `CPP`, `CPC`, `CC`, `CP`, `CT`, `CRP`, `LGT`, `RGIT`, and siglas taken from act titles). | Checked against that act when the corpus has exactly one match. Otherwise unverifiable: no finding against the citing act. `CRP` stays unresolved because the corpus also uses it for the Código do Registo Predial. |
+| Other act named earlier | The articles are added to a decree named before the citation (`aditado ao Decreto n.º …`). | Checked against that act when it is in the corpus. Otherwise no finding against the citing act. |
+| Other act after a list | A list of articles ends with `todos da Lei n.º …`, or the act is named after another citation in the same sentence. | Checked against that act when it is in the corpus. Otherwise no finding against the citing act. |
+| Named regime or estatutos | `Lei do Orçamento do Estado`, `Lei Geral do Trabalho`, `Regime Geral …`, `regime jurídico …`, `dos Estatutos`, or `do Regulamento referido`. | Checked against one corpus title when the title is unique. A yearly budget law is not unique, so no finding. |
+| Amending formula | `passa a ter a seguinte redação`, `é aditado`, `são revogados`, in the same sentence as the citation. | Separate class `amending_formula`, not an operative reference. |
+| Glued n.º | A later n.º is printed in the previous n.º's text (`pretensão.2 - O interessado`). The frozen release did not split it. | The number is present. Not a missing-n.º finding. |
+| EU treaty or foreign regulation | `TFUE`, `EMIR`, `REACH`, a `Convenção`. | Still emitted against the citing act. False alarm in the Phase 4a.2 sample. |
+| Inserted article heading | `Artigo 447.º-A` at the start of text being inserted. | Still emitted. The heading is not a citation. |
+| Sigla or code before the articles | `São aditados ao EBF os artigos …`, `É aditado ao Código …`. | Still emitted when the name is not immediately after the citation. |
+| Subalínea under a) | `a)` followed by `i)` as a subalínea, with no `b)` yet. | One false `alinea-skip:b` in the Phase 4a.2 numbering sample. |
 | Two revoked endpoints | A body stores only two revoked articles far apart. The integers between them are not an internal gap of a live sequence. | Still emitted as `tagging_parser_gap`; false alarm in the precision sample |
 
 ## Reference statuses (v4)

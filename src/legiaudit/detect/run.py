@@ -12,11 +12,13 @@ from pathlib import Path
 
 import zstandard as zstd
 
+from legiaudit.citations.abbreviations import build_abbreviation_index
 from legiaudit.citations.extract import CorpusIndex, extract_references
 from legiaudit.detect.broken import broken_reference_findings
 from legiaudit.detect.common import DISCLAIMER
 from legiaudit.detect.numbering import numbering_findings, numbering_rows
 from legiaudit.detect.numbering_rules import article_faults
+from legiaudit.detect.provisions import inline_numbers
 from legiaudit.model.types import AuditFinding
 from legiaudit.parse.release_io import ReleaseError, iter_members, load_release, verify_sha256sums
 from legiaudit.parse.run import _check_output_dir, _view
@@ -55,6 +57,7 @@ def detect_with_index(
         catalogue[canonical] = _catalogue_articles(act)
     selected = {item.canonical_id for item in lights}
     index = CorpusIndex.from_acts(lights)
+    abbreviations = build_abbreviation_index(lights)
     for _name, payload in iter_members(release_dir, "relations/"):
         rows = [json.loads(line) for line in payload.splitlines() if line.strip()]
         if not rows:
@@ -99,7 +102,14 @@ def detect_with_index(
                 view = _view(act, keep_text=True)
                 refs = extract_references(view, index)
                 rows = broken_reference_findings(
-                    act, refs, kept_relations.get(canonical, []), release_sha, catalogue
+                    act,
+                    refs,
+                    kept_relations.get(canonical, []),
+                    release_sha,
+                    catalogue,
+                    index,
+                    abbreviations,
+                    kept_relations,
                 )
                 rows.extend(
                     numbering_findings(act, release_sha, proved, kept_relations.get(canonical, []))
@@ -109,7 +119,10 @@ def detect_with_index(
                 continue
             type_slug = str(act.get("type_slug") or "")
             for finding in rows:
+                before = writer.rows
                 writer.write(finding.model_dump(mode="json"))
+                if writer.rows == before:
+                    continue
                 by_detector[finding.detector] += 1
                 by_class[finding.taxonomy_class.value] += 1
                 by_status[finding.status.value] += 1
@@ -135,6 +148,7 @@ def detect_with_index(
         "subset": subset,
         "acts": acts,
         "findings": described["rows"],
+        "duplicate_rows_dropped": writer.dropped,
         "findings_sha256": described["sha256"],
         "findings_bytes": described["bytes"],
         "by_detector": dict(by_detector),
@@ -209,6 +223,9 @@ def _catalogue_articles(act: dict) -> list[dict]:
     """Article identity and state, without the full text, for cross-act checks."""
     rows = []
     for article in act.get("articles") or []:
+        parts = [str(article.get("text") or "")]
+        parts.extend(str(item.get("text") or "") for item in article.get("numbers") or [])
+        glued = sorted(inline_numbers("\n".join(parts)), key=int)
         rows.append(
             {
                 "eId": article.get("eId"),
@@ -219,6 +236,7 @@ def _catalogue_articles(act: dict) -> list[dict]:
                 "epigrafe": article.get("epigrafe"),
                 "text": article.get("text") if article.get("state") in {"repealed", "suspended"} else "",
                 "numbers_split": bool(article.get("numbers_split")),
+                "inline_numbers": glued,
                 "numbers": [
                     {"number": item.get("number"), "eId": item.get("eId"), "text": ""}
                     for item in (article.get("numbers") or [])
@@ -232,11 +250,18 @@ class _Writer:
     def __init__(self, path: Path) -> None:
         self.path = path
         self.rows = 0
+        self.dropped = 0
+        self._seen: set[str] = set()
         self._raw = path.open("wb")
         compressor = zstd.ZstdCompressor(level=3, threads=1)
         self._stream = compressor.stream_writer(self._raw)
 
     def write(self, payload: dict) -> None:
+        finding_id = str(payload.get("id") or "")
+        if finding_id in self._seen:
+            self.dropped += 1
+            return
+        self._seen.add(finding_id)
         blob = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
         self._stream.write(blob + b"\n")
         self.rows += 1

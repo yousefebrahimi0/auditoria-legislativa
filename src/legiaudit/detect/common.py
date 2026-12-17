@@ -17,9 +17,25 @@ FALSE_ALARM_NOTES = {
 }
 
 
-def finding_id(*parts: str) -> str:
-    blob = "\n".join(parts)
+def finding_id(detector: str, canonical_id: str, eid: str, span: str, target: str) -> str:
+    """Stable id: detector, act, citing eId, span ``start:end``, and target.
+
+    The same five fields are the same finding. A second copy is a duplicate.
+    """
+    blob = "\n".join([detector, canonical_id, eid, span, target])
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:20]
+
+
+def dedupe_findings(rows: list) -> list:
+    """Keep the first finding for each id. Ids are deterministic, so this is stable."""
+    seen: set[str] = set()
+    kept = []
+    for row in rows:
+        if row.id in seen:
+            continue
+        seen.add(row.id)
+        kept.append(row)
+    return kept
 
 
 def evidence(

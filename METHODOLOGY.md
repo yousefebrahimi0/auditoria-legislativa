@@ -77,3 +77,5 @@ uv run legiaudit detect corpus/releases/2026-12-17 --data-dir .local/phase4a --r
 ```
 
 That command marks a numbering fault `proven in Lean` when `lean/numbering-bodies.json` already lists it. `--emit-lean` regenerates that file and the Lean shard from the release, then marks the same faults.
+
+Phase 4a.2 keeps the same gates. A finding id is the detector, the act, the citing eId, the span and the target, so a repeated row is one finding. `enacted_reference_defect_candidate` replaces `confirmed_enacted_defect`. An amending sentence is `amending_formula`. A statute abbreviation, a regime, or an act named around the citation is checked only when the corpus has one matching act. A n.º glued onto the previous number (`2 -` after a full stop) counts as present. The new precision sample did not reach 0.85 on broken references.

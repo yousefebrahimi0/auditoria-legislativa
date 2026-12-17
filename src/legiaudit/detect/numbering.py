@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from legiaudit.detect.common import DISCLAIMER, evidence, finding_id
+from legiaudit.detect.common import DISCLAIMER, dedupe_findings, evidence, finding_id
 from legiaudit.detect.numbering_rules import alinea_faults, article_faults, looks_revoked, number_faults
 from legiaudit.model.types import AuditFinding, FindingStatus, TaxonomyClass
 
@@ -123,7 +123,7 @@ def numbering_findings(
                             quote=ntext.splitlines()[0][:180] if ntext else fault,
                         )
                     )
-    return found
+    return dedupe_findings(found)
 
 
 def _finding(
@@ -151,7 +151,13 @@ def _finding(
     label = quote or _quote(body_id, fault, rows)
     target = eid or _eid_for(fault, rows)
     return AuditFinding(
-        id=finding_id("numbering_integrity", act["canonical_id"], body_id, fault, str(target or "")),
+        id=finding_id(
+            "numbering_integrity",
+            str(act.get("canonical_id") or ""),
+            str(target or ""),
+            "",
+            f"{act.get('canonical_id')}|{body_id}|{fault}",
+        ),
         detector="numbering_integrity",
         status=status,
         canonical_id=str(act.get("canonical_id")),
