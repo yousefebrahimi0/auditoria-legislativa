@@ -4,7 +4,7 @@ Independent audit of Portuguese law (national, and the Açores and Madeira decre
 
 This is not legal advice and it is not an official text. The electronic edition of the Diário da República is the authentic source. A defect in a DRE consolidation can be a consolidation slip rather than a defect in the enacted text.
 
-**Status: Phase 2 in progress.** The repository, the data model, storage, a three-act prototype, a Lean 4 skeleton, a draft citation benchmark with a parser, the contract-test gate, and a resumable full-corpus crawl command are in place. The full crawl has not been run to completion. The detectors are not.
+**Status: Phase 2 in progress.** The repository, the data model, storage, a three-act prototype, a Lean 4 skeleton, a draft citation benchmark with a parser, the contract-test gate, and a resumable full-corpus crawl command are in place. A frozen corpus release is in [`corpus/releases/`](corpus/releases/). The detectors are not.
 
 ## What is in the prototype
 
@@ -106,6 +106,14 @@ uv run legiaudit check-contracts --data-dir /workspace/auditoria-data
 
 `check-contracts` without `--data-dir` still checks the committed sample. See [docs/data-sources.md](docs/data-sources.md) for the canonical-id collision rule.
 
+## Corpus releases
+
+Frozen releases live under `corpus/releases/<date>/`. Each directory has `RELEASE.json`, `SHA256SUMS` and `tar.xz` shards. Check one, with no network access, by reading the hashes from that directory:
+
+```bash
+uv run legiaudit verify-release corpus/releases/2026-12-17
+```
+
 ## Layout
 
 ```
@@ -113,6 +121,7 @@ config/          sources, scope, act types, taxonomy, storage (no secrets)
 src/legiaudit/   model, storage, DRE client, normaliser, relations, CLI
 schemas/         JSON Schema generated from the model
 data/            normalised .json.zst, relations, manifests
+corpus/releases/ frozen full-corpus releases, checked by verify-release
 lean/            Lake project, kernel, one generated shard
 reports/         prototype counts
 tests/           offline tests, including the compare-only lint
