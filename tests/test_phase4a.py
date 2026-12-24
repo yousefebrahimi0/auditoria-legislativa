@@ -108,6 +108,12 @@ def test_split_numbers_and_line_alineas():
     )
     assert alinea_faults(after_x) == []
     assert alinea_faults("a) um\nb) dois\nc) três\nd) quatro\ne) cinco\nf ) seis\ng) sete") == []
+    assert alinea_faults("\n".join(f"{ch}) item" for ch in "abcdefghijkl")) == []
+    nested_letters = "\n".join(
+        [f"{ch}) item" for ch in "abcdefghijklm"]
+        + ["a) nested", "b) nested", "i) roman", "n) outer", "o) outer"]
+    )
+    assert alinea_faults(nested_letters) == []
 
 
 def test_body_cues_do_not_fall_through():

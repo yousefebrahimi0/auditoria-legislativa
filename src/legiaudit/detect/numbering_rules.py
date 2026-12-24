@@ -173,11 +173,13 @@ def alinea_faults(text: str) -> list[str]:
     in_sub = False
     ellipsis_gap = False
     previous = ""
+    resume = None
     for line in text.splitlines():
         raw = line.strip()
         if _ARTICLE_HEAD.match(raw) or _NUMBER_HEAD.match(raw):
             expected, next_roman, started, previous, in_sub = "a", 1, False, "", False
             ellipsis_gap = False
+            resume = None
             continue
         if started and raw in {"...", "…", "[...]", "[…]"}:
             # DRE prints an omitted run of alíneas as a bare ellipsis line.
@@ -250,8 +252,26 @@ def alinea_faults(text: str) -> list[str]:
                 in_sub = True
                 previous = raw
                 continue
+        if token in _UNUSED_LETTERS and chr(ord(token) + 1) == expected:
+            # Some lists still print k), w) or y). The sequence had already
+            # stepped over that letter, so seeing it is not a new list.
+            previous = raw
+            continue
+        if resume and token == resume:
+            # A nested a) b) list ended, and the outer list continues.
+            expected = chr(ord(token) + 1)
+            while expected in _UNUSED_LETTERS:
+                expected = chr(ord(expected) + 1)
+            next_roman = 1
+            in_sub = False
+            resume = None
+            previous = raw
+            continue
         if token < expected:
             # A later list inside the same text, without a heading we recognised.
+            # A nested a) under a running list must not lose the outer letter.
+            if token == "a" and started and resume is None:
+                resume = expected
             expected, next_roman, started = ("b", 1, True) if token == "a" else ("a", 1, False)
             in_sub = False
             previous = raw if token == "a" else ""
