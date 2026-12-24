@@ -63,13 +63,36 @@ Only findings with status `published` count toward headline numbers.
 | EU treaty or foreign regulation | `TFUE`, `EMIR`, `REACH`, a `Convenção`, a `Diretiva`, `Regulamento (UE/CE)`. | Outside instrument. No finding against the citing act. |
 | Inserted article heading | `Artigo N.º` at the start of text being inserted, or text after `com a seguinte redação` / `redacção seguinte`, or a republication annex. | Not checked against the citing act. |
 | Sigla or code before the articles | `São aditados ao EBF os artigos …`, `É aditado ao Código …`, a code or regime named anywhere in the sentence. | Outside instrument. Checked only when the corpus has one act. |
-| Anaphora to another act | `daquela lei`, `daquela lei orgânica`. | Still resolved to the citing act in one row of the later sample. |
-| Bare regulamento | `do regulamento` with no further name. | Kept as this diploma. One false alarm (an EU transport regulation). |
-| Repealing clause with ainda | `São ainda revogados`. The cue looks for `são revogados` and misses `ainda`. | Still emitted. |
-| Suffix series that starts later | The first stored suffix is `C`, `E` or `F`. The fault reports a skip of `A`. | False editorial alarm. |
-| Glued alínea mark | `b De decisões` with no parenthesis. | Read as a missing `b)`. |
+| Anaphora to another act | `daquela lei`, `daquela lei orgânica`, `desse diploma`, `do mesmo decreto-lei`. | Not checked against the citing act. |
+| Bare portaria | `da Portaria` with no `portaria n.º`. | Not checked against the citing act. A numbered portaria is still resolved. |
+| Bare regulamento | `do regulamento` with no `presente` and no further name. | Not checked against the citing act. `do presente regulamento` stays a self-reference. |
+| Civil Code numbers with the code unnamed | A citation whose article numbers span more than 200 and reach more than ten past the last stored article (`artigos 416.º a 418.º e 1410.º` in an act whose last article is 1113.º). | Not checked against the citing act. |
+| Multi-letter suffix on the citation | The parser span stops at the first letter of `138.º-AA`. The detector reads the extra letters after the span. | Checked as `-AA`, not as `-A`. |
+| Repealing clause with ainda | `São ainda revogados`. Up to three words may sit between `são` and `revogados`. | Class `amending_formula`, not an operative reference. |
+| Renumbering formula | `passam a constituir` / `passa a constituir`. | Class `amending_formula`. |
+| Suffix series that starts later | The first stored single-letter suffix is `C`, `E` or `F`. | Not a skip of `A` unless a neighbour stores `A` or `B`. A hole after that start (`C` then `E`) is still a skip. |
+| Unused suffix letters | Suffixes skip `K`, `W` and `Y`, the same letters alíneas skip. | `J` then `L` is not a missing `K`. |
+| Glued alínea mark | `b De decisões` (letter, space, capital) or a line that is only `)` while a list is in progress. | That letter is present. A cited `alínea i)` is not a missing letter when the line is the expected `i`. |
 | Subalínea under a) | `a)` followed by `i)` as a subalínea, with no `b)` yet. | One false `alinea-skip:b` in the Phase 4a.2 numbering sample. |
 | Two revoked endpoints | A body stores only two revoked articles far apart. The integers between them are not an internal gap of a live sequence. | Still emitted as `tagging_parser_gap`; false alarm in the precision sample |
+
+## Phase 4b classes
+
+These are candidates. They are not a lawyer's review. The as-of day for every temporal row is the corpus release date, 2026-12-17.
+
+| Class | What it records |
+| --- | --- |
+| pending_repeal | A future repeal, caducidade or `vigora até` date, while the consolidation still shows the provision in force. The end day itself is still inside the period. |
+| entry_into_force | Entry before publication, a vacatio that does not match the stated entry day, or an entry clause that cites an article this act does not store. Retroactive produção de efeitos is not a finding. |
+| spent_transitional | A transitional period, including an EBF vigência of five years where the text states it, whose end is before the as-of day, while the article is still in the consolidation. It may still govern old cases. |
+| consolidation_wording | A machine-checkable `passa a ter a seguinte redação` whose quoted sentence is not in the consolidated article, and no later amendment of that article is in the relations. |
+| consolidation_added_absent | `é aditado o artigo` and the consolidated act does not store that article. |
+| consolidation_repeal_present | `é revogado o artigo` and the article is still marked in force, without a `(Revogado.)` note. A repeal of a n.º or an alínea is not this class. |
+| rectification_not_applied | `onde se lê` / `deve ler-se` and the old wording is still in the consolidation. No row on this release. |
+| republication_newer | A republicação dated after the consolidation. The relations shard has no such verb, so no row. |
+| extinct_body | A name taken from an extinction formula in this corpus, in an in-force article of another act. |
+| obsolete_currency | A number of escudos or contos in an in-force article. |
+| stale_reference | A citation of an act a relation repeals as a whole diploma, when that span is not already a broken reference. |
 
 ## Reference statuses (v4)
 

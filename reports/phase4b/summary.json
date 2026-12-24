@@ -1,0 +1,34 @@
+{
+  "disclaimer": "Candidate finding, AI-generated, not lawyer-reviewed. Not legal advice.",
+  "release_id": "2026-12-17",
+  "as_of": "2026-12-17",
+  "acts": 6099,
+  "findings": 5274,
+  "by_detector": {
+    "broken_reference": 3784,
+    "numbering_integrity": 1166,
+    "temporal": 38,
+    "consolidation": 133,
+    "stale": 153
+  },
+  "by_taxonomy_class": {
+    "repealed_placeholder": 1980,
+    "consolidation_slip": 1577,
+    "enacted_reference_defect_candidate": 610,
+    "tagging_parser_gap": 420,
+    "amending_formula": 310,
+    "stale_reference": 119,
+    "editorial": 53,
+    "consolidation_wording": 44,
+    "consolidation_repeal_present": 73,
+    "obsolete_currency": 32,
+    "spent_transitional": 23,
+    "consolidation_added_absent": 16,
+    "entry_into_force": 8,
+    "pending_repeal": 7,
+    "extinct_body": 2,
+    "rectification_not_applied": 0,
+    "republication_newer": 0
+  },
+  "note": "Full findings stay outside git. Broken-reference rows fell from 3928 in Phase 4a.2 to 3784 after the self-reference carry-overs. 5221 was the Phase 4a.2 total across all detectors. The frozen release was not modified."
+}

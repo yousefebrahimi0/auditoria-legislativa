@@ -42,6 +42,14 @@ def test_numeric_gap_duplicate_order_and_suffix():
     assert "duplicate:2" in article_faults([_row(1), _row(2), _row(2)])
     assert "order:2" in article_faults([_row(1), _row(3), _row(2)])
     assert article_faults([_row(1), _row(1, "A"), _row(1, "C")]) == ["suffix-skip:1-B"]
+    assert article_faults([_row(77, "C"), _row(77, "D"), _row(77, "E"), _row(77, "F"), _row(77, "G")]) == []
+    assert article_faults([_row(20, "E")]) == []
+    assert article_faults([_row(13, "F"), _row(13, "G")]) == []
+    assert article_faults([_row(23, "B")]) == []
+    assert article_faults([_row(23, "B"), _row(23, "C")]) == []
+    assert article_faults([_row(5, "B"), _row(5, "D")]) == ["suffix-skip:5-C"]
+    assert article_faults([_row(1, "C"), _row(1, "E")]) == ["suffix-skip:1-D"]
+    assert article_faults([_row(153, letter) for letter in "ABCDEFGHIJL"]) == []
     assert article_faults([_row(1, "A"), _row(2)]) == []
     assert article_faults([_row(1), _row(1, "AB")]) == []
     assert "suffix-malformed:1-A1" in article_faults([_row(1), _row(1, "A1")])
@@ -64,6 +72,54 @@ def test_split_numbers_and_line_alineas():
     assert alinea_faults("a) um\nArtigo 2.º\na) outro") == []
     assert alinea_faults("a) um\n2 - Outro número\na) recomeça") == []
     assert alinea_faults("d) fármacos;e) fisioterapia\nf) consulta") == []
+    assert alinea_faults("a) De despachos de mero expediente;\nb De decisões que ordenam actos.") == []
+    assert alinea_faults(
+        "a) O Decreto n.º 1;\no Decreto n.º 2;\nb) As leis gerais."
+    ) == []
+    nested = "\n".join(
+        [
+            "a) Destinados a:",
+            "i) Conter gases:",
+            "I) PS igual ou menor que 2 bar;",
+            "II) PS vezes V igual ou menor que 1000;",
+            "ii) Conter líquidos;",
+            "b) Os geradores de vapor.",
+        ]
+    )
+    assert alinea_faults(nested) == []
+    assert alinea_faults(
+        "a) A comercialização em violação b) A comercialização de semente;\nc) Outra infração."
+    ) == []
+    stripped = "\n".join(
+        ["É proibida a venda:", "a) No anexo ii, sem prejuízo do disposto na alínea i);"]
+        + [f"{ch}) Item." for ch in "bcdefgh"]
+        + [") Nos números de ordem 1136;", "j) Nos números de ordem 3."]
+    )
+    assert alinea_faults(stripped) == []
+    # ``l)`` and ``x)`` after a roman sublist are the next alínea, not roman numerals.
+    after_l = "\n".join(
+        [f"{ch}) item" for ch in "abcdefghij"]
+        + ["i) sub", "ii) sub", "l) item", "m) item"]
+    )
+    assert alinea_faults(after_l) == []
+    after_x = "\n".join(
+        [f"{ch}) item" for ch in "abcdefghijklmnopqrstuv"]
+        + ["i) sub", "ii) sub", "x) item", "z) item"]
+    )
+    assert alinea_faults(after_x) == []
+    assert alinea_faults("a) um\nb) dois\nc) três\nd) quatro\ne) cinco\nf ) seis\ng) sete") == []
+    assert alinea_faults("\n".join(f"{ch}) item" for ch in "abcdefghijkl")) == []
+    nested_letters = "\n".join(
+        [f"{ch}) item" for ch in "abcdefghijklm"]
+        + ["a) nested", "b) nested", "i) roman", "n) outer", "o) outer"]
+    )
+    assert alinea_faults(nested_letters) == []
+    # ``l)`` inside an open roman sublist is roman 50, not a reason to skip ``b``.
+    roman_fifty = "\n".join(
+        ["a) Quanto às convenções:", "i) uma;", "xlix) quarenta e nove;", "l) cinquenta;", "b) seguinte;"]
+    )
+    assert alinea_faults(roman_fifty) == []
+    assert alinea_faults("a) um\ni) sub\nl) cinquenta\nc) três") == ["alinea-skip:b"]
 
 
 def test_body_cues_do_not_fall_through():
@@ -305,6 +361,90 @@ def test_negative_self_reference_set_emits_no_finding():
         refs = extract_references(citing, index)
         found = broken_reference_findings(citing.model_dump(mode="json"), refs, [], "abc", {}, index)
         assert found == [], row["id"]
+
+
+def test_phase4a2_false_alarms_are_not_enacted_candidates():
+    """The seven miss patterns from the Phase 4a.2 sample."""
+    act = _build(
+        [
+            _fragment("1", None, "Artigo 1.º", "Texto.", index=0),
+            _fragment(
+                "11",
+                None,
+                "Artigo 11.º",
+                "aplicando-se o disposto na alínea c) do n.º 1 do artigo 20.º daquela lei orgânica.",
+                index=1,
+            ),
+            _fragment("20", None, "Artigo 20.º", "1 - a) um.\nb) dois.", index=2),
+            _fragment(
+                "12",
+                None,
+                "Artigo 12.º",
+                "incumbe o disposto nas alíneas d) e e) do n.º 5 do artigo 7.º da Portaria.",
+                index=3,
+            ),
+            _fragment("7", None, "Artigo 7.º", "1 - a) um.\n5 - a) um.\nb) dois.\nc) três.", index=4),
+            _fragment(
+                "13",
+                None,
+                "Artigo 13.º",
+                "As autorizações referidas no artigo 27.º do regulamento.",
+                index=5,
+            ),
+            _fragment("1091", None, "Artigo 1091.º", "Regra de remissão.", index=6),
+            _fragment(
+                "1091b",
+                None,
+                "Artigo 14.º",
+                "É aplicável o disposto nos artigos 416.º a 418.º e 1410.º",
+                index=7,
+            ),
+            _fragment(
+                "15",
+                None,
+                "Artigo 15.º",
+                "Os artigos 213.º, 214.º e 220.º passam a constituir os artigos 210.º, 211.º e 216.º",
+                index=8,
+            ),
+            _fragment(
+                "16",
+                None,
+                "Artigo 16.º",
+                "São ainda revogados o artigo 9.º e o artigo 30.º.",
+                index=9,
+            ),
+            _fragment(
+                "138d",
+                None,
+                "Artigo 138.º-D",
+                "sujeita às restrições previstas no n.º 3 do artigo 138.º-AA.",
+                index=10,
+            ),
+            _fragment("138a", None, "Artigo 138.º-A", "1 - Só o primeiro.", index=11),
+            _fragment(
+                "138aa",
+                None,
+                "Artigo 138.º-AA",
+                "1 - Um.\n2 - Dois.\n3 - Três.",
+                index=12,
+            ),
+        ],
+        "eli/lei/6/2006/p",
+        "lei",
+        "6/2006",
+        2006,
+        "lei",
+        "Lei de teste",
+    )
+    index = CorpusIndex.from_acts([act])
+    refs = extract_references(act, index)
+    found = broken_reference_findings(act.model_dump(mode="json"), refs, [], "abc", {}, index)
+    enacted = [item for item in found if item.taxonomy_class.value == "enacted_reference_defect_candidate"]
+    assert enacted == []
+    amending = [item for item in found if item.taxonomy_class.value == "amending_formula"]
+    blob = " ".join(item.evidence.source_text for item in amending)
+    assert "revogados" in blob
+    assert "constituir" in blob
 
 
 def test_explicit_self_reference_is_still_checked():

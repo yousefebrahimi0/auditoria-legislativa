@@ -79,3 +79,13 @@ uv run legiaudit detect corpus/releases/2026-12-17 --data-dir .local/phase4a --r
 That command marks a numbering fault `proven in Lean` when `lean/numbering-bodies.json` already lists it. `--emit-lean` regenerates that file and the Lean shard from the release, then marks the same faults.
 
 Phase 4a.2 keeps the same gates. A finding id is the detector, the act, the citing eId, the span and the target, so a repeated row is one finding. `enacted_reference_defect_candidate` replaces `confirmed_enacted_defect`. An amending sentence is `amending_formula`. A citation is checked against the citing act only when the sentence names no outside instrument, or the citation itself says this decree, this law, this diploma or this regime. One matching corpus act is checked. Otherwise there is no finding. Inserted wording after `com a seguinte redação`, an `Artigo N.º` heading, and a republication annex are not checked against the citing act. A n.º glued onto the previous number (`2 -` after a full stop) counts as present. An article missing from the consolidation but named by an amendment relation is `consolidation_slip`. On the later sample, broken-reference precision is 0.9125 (95% Wilson 0.8302–0.957).
+
+## Phase 4b: temporal, consolidation and stale candidates
+
+Phase 4b does not edit the frozen release or the citation, blind or recall gates. Dates are computed against 2026-12-17, the release date, and that day is stored on the finding. `no dia seguinte` is publication plus one day. `N dias após` is publication plus N days. A period that runs until a date is spent only when the as-of day is after that date. Retroactive produção de efeitos is not a finding. A transitional row may still govern old cases.
+
+Consolidation is checked only where the amending text states the operation (`passa a ter a seguinte redação` with a quoted `Artigo N.º`, `é aditado`, `é revogado`, `onde se lê`) and one relation names that article. Text is compared after folding accents and spacing. A later amendment of the same article is not reported as a failure of the earlier wording. The relations shard has no republicação verb, so that class is empty.
+
+Stale rows use a short list of bodies whose extinction formula is in this corpus (`config/extinct_entities.yml`), a number of escudos or contos in an in-force article, and a citation of an act a relation repeals as a whole diploma when the broken-reference detector did not already flag that span.
+
+The sample and the classes that miss 0.85 are in `docs/phase4b.md`. The date arithmetic, including two findings from this release, is proved in `lean/AuditoriaLegislativa/Temporal.lean`. That proof is that the extracted dates satisfy the arithmetic, not that a court would call the article a defect.

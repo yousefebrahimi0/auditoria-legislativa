@@ -1,0 +1,21 @@
+name: phase4b
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  detectors:
+    name: Phase 4b temporal, consolidation and stale detectors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv sync --locked
+      - name: Tests
+        run: uv run pytest tests/test_phase4b.py tests/test_phase4a.py
+      - name: Detectors on the deterministic subset
+        run: uv run legiaudit detect corpus/releases/2026-12-17 --data-dir /tmp/phase4b --subset ci
