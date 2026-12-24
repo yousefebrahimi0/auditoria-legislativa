@@ -32,8 +32,17 @@ _NEAR_EXTINCTION = re.compile(
 # An empty affected_label is a missing article pointer, not a whole-diploma repeal.
 _WHOLE = {"diploma", "todo o diploma", "integralmente"}
 _HISTORICAL = re.compile(
-    r"revogad|reda[cç][aã]o|redac[cç]|alterad|altera[cç][aã]o|aditad|retific|"
-    r"aprovad[oa]\s+pel[oa]|na\s+reda[cç][aã]o\s+dada\s+por",
+    r"revogad|revoga\b|reda[cç][aã]o|redac[cç]|alterad|altera[cç][aãõ]o|altera[cç][oõ]es|"
+    r"aditad|retific|aprovad[oa]\s+(?:pel[oa]|em\s+anexo)|na\s+reda[cç][aã]o\s+dada\s+por|"
+    r"republicad|criad[oa]s?\s+pel[oa]|refer[eê]ncias?\s+feitas|passam a ser feitas",
+    re.IGNORECASE,
+)
+_AMENDING_EPIGRAPH = re.compile(
+    r"^\s*(?:altera[cç][aã]o|aditamento|republica)",
+    re.IGNORECASE,
+)
+_AMENDING_SENTENCE = re.compile(
+    r"passa(?:m)? a ter a seguinte reda|refer[eê]ncias?\s+feitas",
     re.IGNORECASE,
 )
 _REPEAL_LIST = re.compile(
@@ -41,8 +50,8 @@ _REPEAL_LIST = re.compile(
     re.IGNORECASE,
 )
 _SAVING = re.compile(
-    r"sem preju[ií]zo|mant[eê]m-se em vigor|aplic[aá]vel aos processos pendentes|"
-    r"continuam a reger-se",
+    r"sem preju[ií]zo|n[aã]o prejudica|mant[eê]m-se em vigor|"
+    r"aplic[aá]vel aos processos pendentes|continuam a reger-se",
     re.IGNORECASE,
 )
 _SKIP_STATUS = {"historical", "eu", "ambiguous", "external_named", "not_ingested"}
@@ -163,6 +172,16 @@ def _stale_references(act, refs, broken_spans, repealed_acts, release_sha) -> li
         window = _span_window(article_text, start, end, raw)
         if _HISTORICAL.search(window) or _SAVING.search(window):
             continue
+        # An amendment paragraph can name the act being rewritten more than 160
+        # characters before ``passa a ter a seguinte redação``. The paragraph is
+        # that formula, not an operative citation. Saving stays on the short
+        # window: ``Sem prejuízo do artigo 9.º`` does not save a later citation.
+        paragraph = _paragraph_at(article_text, start, end, raw)
+        if _AMENDING_SENTENCE.search(paragraph):
+            continue
+        epigraph = str(article.get("epigrafe") or "")
+        if _AMENDING_EPIGRAPH.search(epigraph) and _named_in(epigraph, raw):
+            continue
         rows.append(
             _make(
                 act,
@@ -180,6 +199,28 @@ def _stale_references(act, refs, broken_spans, repealed_acts, release_sha) -> li
             )
         )
     return rows
+
+
+def _paragraph_at(text: str, start, end, raw: str) -> str:
+    """The newline-bounded paragraph that holds the citation."""
+    if isinstance(start, int) and isinstance(end, int) and 0 <= start < end <= len(text):
+        left = text.rfind("\n", 0, start) + 1
+        right = text.find("\n", end)
+        return text[left : len(text) if right == -1 else right]
+    if raw and raw in text:
+        at = text.find(raw)
+        left = text.rfind("\n", 0, at) + 1
+        right = text.find("\n", at + len(raw))
+        return text[left : len(text) if right == -1 else right]
+    return raw
+
+
+def _named_in(epigraph: str, raw: str) -> bool:
+    """True when the amending epigraph names the same diploma number as the citation."""
+    number = re.search(r"\d+(?:-[A-Za-z])?/\d+", raw)
+    if number is None:
+        return False
+    return number.group(0).lower() in epigraph.lower()
 
 
 def _span_window(text: str, start, end, raw: str) -> str:

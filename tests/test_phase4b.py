@@ -792,6 +792,70 @@ def test_stale_currency_extinct_body_and_repealed_act_without_double_counting():
         item.taxonomy_class.value != "stale_reference"
         for item in stale_findings(amending_cite, [amending_ref], set(), repealed, "sha")
     )
+    historical_cases = [
+        (
+            "No Decreto-Lei n.º 1/2000, com as alterações que lhe foram posteriormente introduzidas, o prémio é bruto.",
+            "Decreto-Lei n.º 1/2000",
+        ),
+        (
+            "A diretiva revoga a Portaria n.º 1/2000 e o regime anterior.",
+            "Portaria n.º 1/2000",
+        ),
+        (
+            "Aplica-se o regime aprovado em anexo à Portaria n.º 1/2000.",
+            "Portaria n.º 1/2000",
+        ),
+        (
+            "A Portaria n.º 1/2000 é republicada em anexo.",
+            "Portaria n.º 1/2000",
+        ),
+        (
+            "O fundo foi criado pelo Decreto-Lei n.º 1/2000.",
+            "Decreto-Lei n.º 1/2000",
+        ),
+        (
+            "O disposto neste capítulo não prejudica a aplicação do regime previsto na Portaria n.º 1/2000.",
+            "Portaria n.º 1/2000",
+        ),
+        (
+            "O anexo da Portaria n.º 1/2000, que fixa os valores limite "
+            "de emissão para os motores, passa a ter a seguinte redação:",
+            "Portaria n.º 1/2000",
+        ),
+    ]
+    for sentence, raw in historical_cases:
+        start = sentence.index(raw)
+        case_act = _act("eli/dec-lei/12/1990/p", [_article("dec__art_3", "3", sentence)])
+        case_ref = {
+            "raw": raw,
+            "start": start,
+            "end": start + len(raw),
+            "source_eId": "dec__art_3",
+            "structure": {"target_act": "eli/port/1/2000/p", "selectors": []},
+        }
+        assert all(
+            item.taxonomy_class.value != "stale_reference"
+            for item in stale_findings(case_act, [case_ref], set(), repealed, "sha")
+        ), sentence
+    # A saving clause about another article does not hide a later operative citation.
+    distant = (
+        "Sem prejuízo do disposto no artigo 9.º, ao incumprimento das obrigações das "
+        "instituições de crédito e das empresas de seguros previstas no presente decreto-lei "
+        "aplica-se o regime sancionatório previsto na Portaria n.º 1/2000."
+    )
+    distant_start = distant.index("Portaria n.º 1/2000")
+    distant_act = _act("eli/dec-lei/12/1990/p", [_article("dec__art_3", "3", distant)])
+    distant_ref = {
+        "raw": "Portaria n.º 1/2000",
+        "start": distant_start,
+        "end": distant_start + len("Portaria n.º 1/2000"),
+        "source_eId": "dec__art_3",
+        "structure": {"target_act": "eli/port/1/2000/p", "selectors": []},
+    }
+    assert any(
+        item.taxonomy_class.value == "stale_reference"
+        for item in stale_findings(distant_act, [distant_ref], set(), repealed, "sha")
+    )
 
 
 def _act(canonical, articles, *, publication="2020-01-01", title="Diploma de teste"):

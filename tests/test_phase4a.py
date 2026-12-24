@@ -114,6 +114,12 @@ def test_split_numbers_and_line_alineas():
         + ["a) nested", "b) nested", "i) roman", "n) outer", "o) outer"]
     )
     assert alinea_faults(nested_letters) == []
+    # ``l)`` inside an open roman sublist is roman 50, not a reason to skip ``b``.
+    roman_fifty = "\n".join(
+        ["a) Quanto às convenções:", "i) uma;", "xlix) quarenta e nove;", "l) cinquenta;", "b) seguinte;"]
+    )
+    assert alinea_faults(roman_fifty) == []
+    assert alinea_faults("a) um\ni) sub\nl) cinquenta\nc) três") == ["alinea-skip:b"]
 
 
 def test_body_cues_do_not_fall_through():

@@ -30,6 +30,10 @@ _ROMAN_VALUE = {
     "ix": 9,
     "x": 10,
 }
+# ``l`` is also an alínea. It counts as roman 50 only inside an open sublist.
+# ``c``, ``d`` and ``m`` stay letters: a sublist that jumps from ``i)`` to ``c)``
+# is a skipped ``b``, not roman 100.
+_ROMAN_LETTER = {"l": 50}
 _OMISSION_WINDOW = re.compile(
     r"(?:revogad|omitid|suprimid).{0,60}|.{0,60}(?:revogad|omitid|suprimid)",
     re.IGNORECASE,
@@ -242,7 +246,8 @@ def alinea_faults(text: str) -> list[str]:
             continue
         if _roman_subalinea(token, expected, next_roman, in_sub):
             in_sub = True
-            next_roman = _ROMAN_VALUE.get(token, next_roman) + 1
+            value = _roman_number(token)
+            next_roman = (value if value is not None else next_roman) + 1
             previous = raw
             continue
         # ``ii)`` and the longer romans are subalíneas. ``i)``, ``v)`` and ``x)``
@@ -316,15 +321,47 @@ def alinea_faults(text: str) -> list[str]:
     return []
 
 
+def _roman_number(token: str) -> int | None:
+    """Value of a roman marker, or None when the token is not roman.
+
+    ``_LINE_MARK`` reads a bare ``l)`` as the letter l. Inside an open sublist
+    that same marker is roman 50.
+    """
+    if token in _ROMAN_VALUE:
+        return _ROMAN_VALUE[token]
+    if token in _ROMAN_LETTER:
+        return _ROMAN_LETTER[token]
+    if not re.fullmatch(r"[ivxlcdm]+", token):
+        return None
+    values = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
+    total = 0
+    previous = 0
+    for char in reversed(token):
+        value = values[char]
+        if value < previous:
+            total -= value
+        else:
+            total += value
+            previous = value
+    return total or None
+
+
 def _roman_subalinea(token: str, expected: str, next_roman: int, in_sub: bool) -> bool:
     """A roman marker is a subalínea, including a restart or a skipped number.
 
     ``i)`` is the alínea only when the letter sequence itself expects ``i`` and
-    no subalínea list is open.
+    no subalínea list is open. A bare ``l)`` is the alínea ``l`` unless a roman
+    sublist is already open and the letter sequence does not expect ``l``.
     """
-    if token not in _ROMAN_VALUE and not re.fullmatch(r"x{0,3}(?:ix|iv|v?i{0,3})", token):
+    value = _roman_number(token)
+    short = token in _ROMAN_VALUE or re.fullmatch(r"x{0,3}(?:ix|iv|v?i{0,3})", token)
+    # Outside a sublist, only the short romans open or continue the subalínea list.
+    # ``l)`` stays the alínea. Inside a sublist, ``l)`` is roman 50.
+    if not short and not (in_sub and token in _ROMAN_LETTER):
         return False
-    if token == expected and not in_sub:
+    if value is None and not short:
+        return False
+    if token == expected:
         return False
     if in_sub:
         return True
