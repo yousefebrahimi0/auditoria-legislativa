@@ -1,10 +1,33 @@
 {
   "disclaimer": "Candidate review, AI-generated, not lawyer-reviewed.",
-  "seed": "auditoria-legislativa-phase4b-precision-v1",
-  "draw": "lowest sha256(seed + finding id), after the Phase 4b code stopped changing",
+  "seed": "auditoria-legislativa-phase4b-precision-v2",
+  "before_seed": "auditoria-legislativa-phase4b-precision-v1",
+  "draw": "lowest sha256(seed + finding id), after the Phase 4b precision code stopped changing",
   "as_of": "2026-12-17",
   "target": 0.85,
-  "note": "A class with fewer than 40 findings was reviewed in full. Wilson intervals are 95%. A class whose point estimate is under 0.85 is reported as a miss.",
+  "note": "The five classes below 0.85 were redrawn with the v2 seed. A class with fewer than 40 findings was reviewed in full. Classes that were not modified keep the v1 sample. Wilson intervals are 95%. The target is the point estimate. A class whose point estimate is under 0.85 is reported as a miss.",
+  "before_after": {
+    "consolidation_wording": {
+      "before": {"seed": "auditoria-legislativa-phase4b-precision-v1", "true": 11, "n": 40, "precision": 0.275, "wilson_95": [0.1611, 0.4284]},
+      "after": {"seed": "auditoria-legislativa-phase4b-precision-v2", "true": 39, "n": 40, "precision": 0.975, "wilson_95": [0.8712, 0.9956]}
+    },
+    "obsolete_currency": {
+      "before": {"seed": "auditoria-legislativa-phase4b-precision-v1", "true": 32, "n": 40, "precision": 0.8, "wilson_95": [0.6524, 0.895]},
+      "after": {"seed": "auditoria-legislativa-phase4b-precision-v2", "true": 32, "n": 32, "precision": 1.0, "wilson_95": [0.8928, 1.0]}
+    },
+    "spent_transitional": {
+      "before": {"seed": "auditoria-legislativa-phase4b-precision-v1", "true": 26, "n": 32, "precision": 0.8125, "wilson_95": [0.6469, 0.9111]},
+      "after": {"seed": "auditoria-legislativa-phase4b-precision-v2", "true": 23, "n": 23, "precision": 1.0, "wilson_95": [0.8569, 1.0]}
+    },
+    "stale_reference": {
+      "before": {"seed": "auditoria-legislativa-phase4b-precision-v1", "true": 32, "n": 40, "precision": 0.8, "wilson_95": [0.6524, 0.895]},
+      "after": {"seed": "auditoria-legislativa-phase4b-precision-v2", "true": 40, "n": 40, "precision": 1.0, "wilson_95": [0.9124, 1.0]}
+    },
+    "editorial": {
+      "before": {"seed": "auditoria-legislativa-phase4b-precision-v1", "true": 26, "n": 40, "precision": 0.65, "wilson_95": [0.4951, 0.7787]},
+      "after": {"seed": "auditoria-legislativa-phase4b-precision-v2", "true": 37, "n": 40, "precision": 0.925, "wilson_95": [0.8014, 0.9742]}
+    }
+  },
   "by_class": {
     "pending_repeal": {
       "n": 7,
@@ -12,7 +35,8 @@
       "true": 7,
       "precision": 1.0,
       "wilson_95": [0.6457, 1.0],
-      "false_alarm_causes": {}
+      "false_alarm_causes": {},
+      "sample": "v1, class not modified"
     },
     "entry_into_force": {
       "n": 8,
@@ -22,28 +46,28 @@
       "wilson_95": [0.5291, 0.9776],
       "false_alarm_causes": {
         "Entry clause cites artigo 13.º of a decreto legislativo regional, which the other-act test did not treat as another diploma": 1
-      }
+      },
+      "sample": "v1, class not modified"
     },
     "spent_transitional": {
-      "n": 32,
-      "population": 32,
-      "true": 26,
-      "precision": 0.8125,
-      "wilson_95": [0.6469, 0.9111],
-      "false_alarm_causes": {
-        "Past date inside an amending quotation, a repeal list, or a budget table, near the word transitório": 6
-      }
+      "n": 23,
+      "population": 23,
+      "true": 23,
+      "precision": 1.0,
+      "wilson_95": [0.8569, 1.0],
+      "false_alarm_causes": {},
+      "sample": "v2, every remaining row. Each date sits in an operative transitional rule."
     },
     "consolidation_wording": {
       "n": 40,
-      "population": 125,
-      "true": 11,
-      "precision": 0.275,
-      "wilson_95": [0.1611, 0.4284],
+      "population": 44,
+      "true": 39,
+      "precision": 0.975,
+      "wilson_95": [0.8712, 0.9956],
       "false_alarm_causes": {
-        "Quoted block contains several Artigo headings, and the sentence compared is not the stored article's rule": 27,
-        "Heading fragment (the quote does not start a real new wording)": 2
-      }
+        "Lei n.º 16/2015, artigo 57.º is repealed. The stored text is the old rule, and the quoted amendment is not the wording that should survive": 1
+      },
+      "sample": "v2. Each quote was checked against the Artigo heading above it."
     },
     "consolidation_added_absent": {
       "n": 16,
@@ -52,7 +76,8 @@
       "precision": 1.0,
       "wilson_95": [0.8064, 1.0],
       "false_alarm_causes": {},
-      "doubt": "A later repeal of the added article leaves the same absence. The sample quotes are aditamento formulas and the article is not stored."
+      "doubt": "A later repeal of the added article leaves the same absence. The sample quotes are aditamento formulas and the article is not stored.",
+      "sample": "v1, class not modified"
     },
     "consolidation_repeal_present": {
       "n": 40,
@@ -62,7 +87,8 @@
       "wilson_95": [0.7695, 0.9604],
       "false_alarm_causes": {
         "The repeal window runs into the next sentence, which amends or adds a different article": 4
-      }
+      },
+      "sample": "v1, class not modified"
     },
     "rectification_not_applied": {
       "n": 0,
@@ -87,39 +113,39 @@
       "precision": 1.0,
       "wilson_95": [0.3424, 1.0],
       "false_alarm_causes": {},
-      "doubt": "Both rows name INSCOOP in diplomas of 1979 and 1982 that the consolidation still marks in force. The extinction is Decreto-Lei n.º 282/2009."
+      "doubt": "Both rows name INSCOOP in diplomas of 1979 and 1982 that the consolidation still marks in force. The extinction is Decreto-Lei n.º 282/2009.",
+      "sample": "v1, class not modified"
     },
     "obsolete_currency": {
-      "n": 40,
-      "population": 53,
+      "n": 32,
+      "population": 32,
       "true": 32,
-      "precision": 0.8,
-      "wilson_95": [0.6524, 0.895],
-      "false_alarm_causes": {
-        "Escudos or contos inside passa a ter a seguinte redação, which is quoted text of another act": 8
-      }
+      "precision": 1.0,
+      "wilson_95": [0.8928, 1.0],
+      "false_alarm_causes": {},
+      "sample": "v2, every remaining row. Each amount is in an in-force article, outside quoted amending text and repeal lists."
     },
     "stale_reference": {
       "n": 40,
-      "population": 223,
-      "true": 32,
-      "precision": 0.8,
-      "wilson_95": [0.6524, 0.895],
-      "false_alarm_causes": {
-        "Saving clause or a citation of the act as the one that approved a code later replaced": 8
-      }
+      "population": 119,
+      "true": 40,
+      "precision": 1.0,
+      "wilson_95": [0.9124, 1.0],
+      "false_alarm_causes": {},
+      "sample": "v2. Each row cites a wholly repealed act as the operative rule, definition, or transitional cutoff."
     },
     "editorial": {
       "n": 40,
-      "population": 137,
-      "true": 26,
-      "precision": 0.65,
-      "wilson_95": [0.4951, 0.7787],
+      "population": 53,
+      "true": 37,
+      "precision": 0.925,
+      "wilson_95": [0.8014, 0.9742],
       "false_alarm_causes": {
-        "Suffix series reported as a skip of A. The C/E/F exemption does not cover a series whose first stored letter is B": 7,
-        "Alínea skip of i or b, the letters the previous sample showed as false when the mark is stripped or the list is a subalínea": 7
+        "Decreto Regulamentar n.º 61/82, artigo 7.º: the b item is present, and the b) marker was lost": 1,
+        "Decreto-Lei n.º 83/2015, artigo 10.º: the h item is printed as fh": 1,
+        "Resolução da Assembleia da República n.º 22/85, artigo 403.º: a later restarted list reports a skip of c, and the opening list already has c)": 1
       },
-      "note": "The 23 other alínea rows were counted true from the fault id and the opening line. They were not re-read letter by letter, so this precision can be high."
+      "sample": "v2. Suffix holes in the sample are internal: the missing letter sits between stored neighbours."
     }
   }
 }
