@@ -60,6 +60,16 @@ _NOT_ENTRY_DATE = re.compile(
     re.IGNORECASE,
 )
 _INSERTED = re.compile(r"passa(?:m)? a ter a seguinte reda", re.IGNORECASE)
+_REPEAL_LIST = re.compile(
+    r"s[aã]o\s+revogad|consideram-se\s+revogad|[ée]\s+revogad|n[aã]o\s+vig[eê]ncia|"
+    r"deixam de vigorar|ficam revogad",
+    re.IGNORECASE,
+)
+_TABLE = re.compile(
+    r"quadro\s+plurianual|mapa\s+or[cç]amental|dota[cç][aã]o|milhares de euros|"
+    r"or[cç]amento do estado",
+    re.IGNORECASE,
+)
 
 
 def temporal_findings(
@@ -323,7 +333,12 @@ def _spent_row(act, article, text, release_sha, as_of) -> AuditFinding | None:
     if until and not _RECURRING.search(until.group(0)) and not _RECURRING.search(around):
         end = parse_pt_date(until.group(1))
         window = text[max(0, until.start() - 180) : until.end() + 40]
-        if end is not None and period_expired(end, as_of) and (transitional or _TRANSITIONAL.search(window)):
+        if (
+            end is not None
+            and period_expired(end, as_of)
+            and (transitional or _TRANSITIONAL.search(window))
+            and _spent_date_is_operative(text, until.start(), epigraph)
+        ):
             return _spent(
                 act, article, until.group(0), release_sha, as_of,
                 f"The transitional period ends on {end.isoformat()}, before the corpus as-of date {as_of.isoformat()}. "
@@ -347,6 +362,55 @@ def _spent_row(act, article, text, release_sha, as_of) -> AuditFinding | None:
                 end.isoformat(),
             )
     return None
+
+
+def _spent_date_is_operative(text: str, at: int, epigraph: str = "") -> bool:
+    """A past date counts only in an operative transitional rule.
+
+    Quoted amending text, a repeal list, and a budget or annex table are not
+    that rule, even when the word transitório appears nearby.
+    """
+    sentence = _sentence_at(text, at)
+    # A budget article that rewrites another act can mention a past cutoff.
+    # That cutoff is not this article's transitional rule unless the sentence
+    # itself, or the epigraph, is the transitional rule.
+    if _INSERTED.search(text) and not _TRANSITIONAL.search(sentence) and not _TRANSITIONAL.search(epigraph):
+        return False
+    opened = text.rfind("«", 0, at)
+    if opened != -1 and text.find("»", opened, at) == -1:
+        return False
+    head = text[:at]
+    if _INSERTED.search(head) and "»" not in head[head.lower().rfind("passa") :]:
+        return False
+    # The repeal formula often opens the article; the date sits later in the list.
+    if _REPEAL_LIST.search(text[: at + 40]):
+        return False
+    window = text[max(0, at - 280) : at + 80]
+    if _TABLE.search(window) or _TABLE.search(text[:200]) or _table_lines(text, at):
+        return False
+    return True
+
+
+def _sentence_at(text: str, at: int) -> str:
+    start = max(text.rfind(".", 0, at), text.rfind("\n", 0, at)) + 1
+    end_dot = text.find(".", at)
+    end_nl = text.find("\n", at)
+    ends = [item for item in (end_dot, end_nl) if item != -1]
+    end = min(ends) if ends else len(text)
+    return text[start:end]
+
+
+def _table_lines(text: str, at: int) -> bool:
+    """Several short lines of figures around the date, as in a budget annex."""
+    start = text.rfind("\n", 0, at)
+    line_start = 0 if start < 0 else start + 1
+    lines = text[line_start : at + 120].splitlines()[:4]
+    numeric = 0
+    for line in lines:
+        digits = sum(char.isdigit() for char in line)
+        if digits >= 6 and digits >= len(line.strip()) // 3:
+            numeric += 1
+    return numeric >= 2
 
 
 def _spent(act, article, quote, release_sha, as_of, proof, stamp) -> AuditFinding:

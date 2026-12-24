@@ -17,6 +17,7 @@ from functools import lru_cache
 import yaml
 
 from legiaudit.detect.common import DISCLAIMER, evidence, finding_id
+from legiaudit.detect.foreign import _inserted
 from legiaudit.model.types import AuditFinding, FindingStatus, ReferenceStatus, TaxonomyClass
 from legiaudit.paths import repo_root
 
@@ -31,7 +32,13 @@ _NEAR_EXTINCTION = re.compile(
 # An empty affected_label is a missing article pointer, not a whole-diploma repeal.
 _WHOLE = {"diploma", "todo o diploma", "integralmente"}
 _HISTORICAL = re.compile(
-    r"revogad|reda[cç][aã]o|redac[cç]|alterad|aditad|retific",
+    r"revogad|reda[cç][aã]o|redac[cç]|alterad|aditad|retific|"
+    r"aprovad[oa]\s+pel[oa]|na\s+reda[cç][aã]o\s+dada\s+por",
+    re.IGNORECASE,
+)
+_SAVING = re.compile(
+    r"sem preju[ií]zo|mant[eê]m-se em vigor|aplic[aá]vel aos processos pendentes|"
+    r"continuam a reger-se",
     re.IGNORECASE,
 )
 _SKIP_STATUS = {"historical", "eu", "ambiguous", "external_named", "not_ingested"}
@@ -52,6 +59,9 @@ def stale_findings(
             continue
         text = str(article.get("text") or "")
         for match in _CURRENCY.finditer(text):
+            # Quoted amending text is the other act's rule, the Phase 4a.2 inserted-text rule.
+            if _inserted(text, match.start(), match.end(), str(article.get("body_title") or "")):
+                continue
             rows.append(
                 _make(
                     act,
@@ -142,7 +152,8 @@ def _stale_references(act, refs, broken_spans, repealed_acts, release_sha) -> li
         if (str(eid or ""), start, end) in broken_spans:
             continue
         raw = str((ref.get("raw") if isinstance(ref, dict) else ref.raw) or "")
-        if _historical_citation(str(article.get("text") or ""), raw):
+        article_text = str(article.get("text") or "")
+        if _historical_citation(article_text, raw) or _saving_clause(article_text, raw):
             continue
         rows.append(
             _make(
@@ -164,13 +175,25 @@ def _stale_references(act, refs, broken_spans, repealed_acts, release_sha) -> li
 
 
 def _historical_citation(text: str, raw: str) -> bool:
-    """A citation that says the act was repealed, amended or given a new wording."""
+    """A citation that says the act was repealed, amended or given a new wording.
+
+    ``aprovado pelo Decreto-Lei`` and ``na redação dada por`` cite the enacting
+    diploma of a code. That citation is historical, not a live reference.
+    """
+    window = _citation_window(text, raw, 120)
+    return _HISTORICAL.search(window) is not None
+
+
+def _saving_clause(text: str, raw: str) -> bool:
+    """A saving clause keeps the old act for pending cases. It is not a stale operative cite."""
+    return _SAVING.search(_citation_window(text, raw, 160)) is not None
+
+
+def _citation_window(text: str, raw: str, radius: int) -> str:
     if raw and raw in text:
         at = text.find(raw)
-        window = text[max(0, at - 80) : at + len(raw) + 80]
-    else:
-        window = raw
-    return _HISTORICAL.search(window) is not None
+        return text[max(0, at - radius) : at + len(raw) + radius]
+    return raw
 
 
 def _find_name(text: str, name: str) -> int | None:

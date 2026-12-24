@@ -45,6 +45,9 @@ def test_numeric_gap_duplicate_order_and_suffix():
     assert article_faults([_row(77, "C"), _row(77, "D"), _row(77, "E"), _row(77, "F"), _row(77, "G")]) == []
     assert article_faults([_row(20, "E")]) == []
     assert article_faults([_row(13, "F"), _row(13, "G")]) == []
+    assert article_faults([_row(23, "B")]) == []
+    assert article_faults([_row(23, "B"), _row(23, "C")]) == []
+    assert article_faults([_row(5, "B"), _row(5, "D")]) == ["suffix-skip:5-C"]
     assert article_faults([_row(1, "C"), _row(1, "E")]) == ["suffix-skip:1-D"]
     assert article_faults([_row(153, letter) for letter in "ABCDEFGHIJL"]) == []
     assert article_faults([_row(1, "A"), _row(2)]) == []
@@ -70,6 +73,23 @@ def test_split_numbers_and_line_alineas():
     assert alinea_faults("a) um\n2 - Outro número\na) recomeça") == []
     assert alinea_faults("d) fármacos;e) fisioterapia\nf) consulta") == []
     assert alinea_faults("a) De despachos de mero expediente;\nb De decisões que ordenam actos.") == []
+    assert alinea_faults(
+        "a) O Decreto n.º 1;\no Decreto n.º 2;\nb) As leis gerais."
+    ) == []
+    nested = "\n".join(
+        [
+            "a) Destinados a:",
+            "i) Conter gases:",
+            "I) PS igual ou menor que 2 bar;",
+            "II) PS vezes V igual ou menor que 1000;",
+            "ii) Conter líquidos;",
+            "b) Os geradores de vapor.",
+        ]
+    )
+    assert alinea_faults(nested) == []
+    assert alinea_faults(
+        "a) A comercialização em violação b) A comercialização de semente;\nc) Outra infração."
+    ) == []
     stripped = "\n".join(
         ["É proibida a venda:", "a) No anexo ii, sem prejuízo do disposto na alínea i);"]
         + [f"{ch}) Item." for ch in "bcdefgh"]

@@ -220,6 +220,49 @@ def test_spent_transitional_and_ebf_five_years():
     assert ebf_rows[0].taxonomy_class.value == "spent_transitional"
     assert "2023-01-01" in ebf_rows[0].evidence.absence_proof
 
+    quoted = _act(
+        "eli/lei/3/2000/p",
+        [
+            _article(
+                "dec__art_4",
+                "4",
+                "Disposição transitória. O artigo 9.º passa a ter a seguinte redação: "
+                "«O regime anterior aplica-se até 31 de dezembro de 1999.»",
+                epigrafe="Norma transitória",
+            )
+        ],
+    )
+    assert temporal_findings(quoted, [], "sha") == []
+
+    budget = _act(
+        "eli/lei/3/2000/p",
+        [
+            _article(
+                "anx__art_9",
+                "9",
+                "O artigo 9.º, sob a epígrafe «Disposição transitória», passa a ter a seguinte redação: "
+                "«O regime anterior mantém-se.» "
+                "Os declarantes que exerceram funções até 31 de dezembro de 1999 pedem a inscrição.",
+                epigrafe="Outras disposições",
+            )
+        ],
+    )
+    assert temporal_findings(budget, [], "sha") == []
+
+    repeal = _act(
+        "eli/lei/6/2006/p",
+        [
+            _article(
+                "dec__art_2",
+                "2",
+                "Regime transitório. São revogados os diplomas seguintes, "
+                "incluindo o regime que vigorou até 31 de dezembro de 2001.",
+                epigrafe="Norma transitória",
+            )
+        ],
+    )
+    assert temporal_findings(repeal, [], "sha") == []
+
 
 def test_repeal_of_a_number_does_not_remove_the_article():
     source = _act(
@@ -241,6 +284,51 @@ def test_repeal_of_a_number_does_not_remove_the_article():
     }
     outgoing = [{"type": "repeals", "target_canonical_id": target, "affected_label": "13"}]
     assert consolidation_findings(source, outgoing, [], catalogue, "sha") == []
+
+
+def test_wording_compares_only_the_body_under_its_own_heading():
+    source = _act(
+        "eli/lei/4/2018/p",
+        [
+            _article(
+                "dec__art_2",
+                "2",
+                "Os artigos 5.º e 6.º passam a ter a seguinte redação: "
+                "«Artigo 5.º\nA taxa nova é devida pela emissão do título pedido. "
+                "Artigo 6.º\nO prazo de validade do título emitido é de cinco anos completos.»",
+            )
+        ],
+    )
+    target = "eli/lei/9/2010/p"
+    catalogue = {
+        target: [
+            {
+                "number": "5",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "a taxa nova e devida pela emissao do titulo pedido",
+                "norm_truncated": False,
+                "epigrafe": "",
+            },
+            {
+                "number": "6",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "o prazo de validade do titulo emitido e de cinco anos completos",
+                "norm_truncated": False,
+                "epigrafe": "",
+            },
+        ]
+    }
+    outgoing = [
+        {"type": "amends", "target_canonical_id": target, "affected_label": "5"},
+        {"type": "amends", "target_canonical_id": target, "affected_label": "6"},
+    ]
+    assert consolidation_findings(source, outgoing, [], catalogue, "sha") == []
+    catalogue[target][0]["norm"] = "a taxa antiga permanece devida"
+    found = consolidation_findings(source, outgoing, [], catalogue, "sha")
+    assert [item.taxonomy_class.value for item in found] == ["consolidation_wording"]
+    assert "cinco anos" not in found[0].quote
 
 
 def test_wording_ignores_a_later_amendment_and_a_number_marker():
@@ -398,6 +486,20 @@ def test_stale_currency_extinct_body_and_repealed_act_without_double_counting():
     found = stale_findings(act, [], set(), set(), "sha")
     classes = {item.taxonomy_class.value for item in found}
     assert "obsolete_currency" in classes
+    quoted_currency = _act(
+        "eli/lei/8/1998/p",
+        [
+            _article(
+                "dec__art_1",
+                "1",
+                "O artigo 4.º passa a ter a seguinte redação: «A coima é de 50 000 escudos.»",
+            )
+        ],
+    )
+    assert all(
+        item.taxonomy_class.value != "obsolete_currency"
+        for item in stale_findings(quoted_currency, [], set(), set(), "sha")
+    )
     # The curated list is loaded from config. The unit sentence is checked when the name is configured.
     assert all(item.taxonomy_class.value != "extinct_body" or "Instituto" in item.quote for item in found)
 
@@ -452,6 +554,48 @@ def test_stale_currency_extinct_body_and_repealed_act_without_double_counting():
     assert all(
         item.taxonomy_class.value != "stale_reference"
         for item in stale_findings(historic_act, [historic], set(), repealed, "sha")
+    )
+    saving_act = _act(
+        "eli/dec-lei/12/1990/p",
+        [
+            _article(
+                "dec__art_3",
+                "3",
+                "Sem prejuízo do Decreto-Lei n.º 1/2000, o pedido segue o regime novo.",
+            )
+        ],
+    )
+    saving_ref = {
+        "raw": "Decreto-Lei n.º 1/2000",
+        "start": 16,
+        "end": 38,
+        "source_eId": "dec__art_3",
+        "structure": {"target_act": "eli/port/1/2000/p", "selectors": []},
+    }
+    assert all(
+        item.taxonomy_class.value != "stale_reference"
+        for item in stale_findings(saving_act, [saving_ref], set(), repealed, "sha")
+    )
+    approval_act = _act(
+        "eli/dec-lei/12/1990/p",
+        [
+            _article(
+                "dec__art_3",
+                "3",
+                "Aplica-se o Código do Trabalho, aprovado pelo Decreto-Lei n.º 1/2000.",
+            )
+        ],
+    )
+    approval_ref = {
+        "raw": "Decreto-Lei n.º 1/2000",
+        "start": 48,
+        "end": 70,
+        "source_eId": "dec__art_3",
+        "structure": {"target_act": "eli/port/1/2000/p", "selectors": []},
+    }
+    assert all(
+        item.taxonomy_class.value != "stale_reference"
+        for item in stale_findings(approval_act, [approval_ref], set(), repealed, "sha")
     )
 
 

@@ -19,9 +19,11 @@ _PASSA = re.compile(
     r"passa(?:m)? a ter a seguinte reda[cç][aã]o\s*:?\s*«([^»]{20,})»",
     re.IGNORECASE | re.DOTALL,
 )
+# A heading is ``Artigo N.º`` at the start of the quote, after a line break, or
+# glued to the previous sentence (``.Artigo 13.º``). A lowercase ``artigo 8.º``
+# inside the rule is a citation, not the next heading.
 _QUOTE_HEAD = re.compile(
-    r"(?:^|\n)\s*Artigo\s+(\d+)\.º(?:\s*-\s*([A-Za-z]+))?",
-    re.MULTILINE,
+    r"(?:(?<=\A)|(?<=\n)|(?<=[.;:]))\s*(?:Artigo|ARTIGO)\s+(\d+)\s*\.\s*º(?:\s*-\s*([A-Za-z]+))?",
 )
 _BARE_LABEL = re.compile(r"^(\d+)(?:\s*\.º)?(?:\s*-\s*([A-Za-z]+))?$", re.IGNORECASE)
 _ADITADO = re.compile(
@@ -109,16 +111,23 @@ def _wording(act, text, outgoing, catalogue, release_sha, relations_by_target) -
 
 
 def _quoted_articles(quote: str) -> list[tuple[str, str | None, str]]:
-    """Articles whose new text starts with a heading ``Artigo N.º`` inside the quote.
+    """Each amended article, and only the text under its own ``Artigo N.º`` heading.
 
-    A number mentioned only before ``passa a ter`` is not used. That number is often
-    a different article in the same sentence.
+    The body stops at the next ``Artigo`` heading or at the end of the quote
+    (the closing guillemet is already outside ``quote``). Text that belongs to
+    another heading is never returned for this article. A number mentioned only
+    before ``passa a ter`` is not used.
     """
     heads = list(_QUOTE_HEAD.finditer(quote))
     rows = []
     for index, head in enumerate(heads):
         end = heads[index + 1].start() if index + 1 < len(heads) else len(quote)
-        rows.append((head.group(1), _suf(head.group(2)), quote[head.end() : end]))
+        body = quote[head.end() : end]
+        # A heading the pattern missed still ends this article's text.
+        cut = re.search(r"(?:Artigo|ARTIGO)\s+\d+\s*\.\s*º", body)
+        if cut is not None:
+            body = body[: cut.start()]
+        rows.append((head.group(1), _suf(head.group(2)), body))
     return rows
 
 
