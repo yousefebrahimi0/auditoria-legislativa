@@ -32,8 +32,12 @@ _NEAR_EXTINCTION = re.compile(
 # An empty affected_label is a missing article pointer, not a whole-diploma repeal.
 _WHOLE = {"diploma", "todo o diploma", "integralmente"}
 _HISTORICAL = re.compile(
-    r"revogad|reda[cç][aã]o|redac[cç]|alterad|aditad|retific|"
+    r"revogad|reda[cç][aã]o|redac[cç]|alterad|altera[cç][aã]o|aditad|retific|"
     r"aprovad[oa]\s+pel[oa]|na\s+reda[cç][aã]o\s+dada\s+por",
+    re.IGNORECASE,
+)
+_REPEAL_LIST = re.compile(
+    r"s[aã]o\s+revogad|consideram-se\s+revogad|n[aã]o\s+vig[eê]ncia|ficam revogad",
     re.IGNORECASE,
 )
 _SAVING = re.compile(
@@ -60,7 +64,10 @@ def stale_findings(
         text = str(article.get("text") or "")
         for match in _CURRENCY.finditer(text):
             # Quoted amending text is the other act's rule, the Phase 4a.2 inserted-text rule.
+            # A repeal list names the repealed diploma, not this act's operative amount.
             if _inserted(text, match.start(), match.end(), str(article.get("body_title") or "")):
+                continue
+            if _REPEAL_LIST.search(text[: match.end()]):
                 continue
             rows.append(
                 _make(
@@ -153,7 +160,8 @@ def _stale_references(act, refs, broken_spans, repealed_acts, release_sha) -> li
             continue
         raw = str((ref.get("raw") if isinstance(ref, dict) else ref.raw) or "")
         article_text = str(article.get("text") or "")
-        if _historical_citation(article_text, raw) or _saving_clause(article_text, raw):
+        window = _span_window(article_text, start, end, raw)
+        if _HISTORICAL.search(window) or _SAVING.search(window):
             continue
         rows.append(
             _make(
@@ -174,25 +182,17 @@ def _stale_references(act, refs, broken_spans, repealed_acts, release_sha) -> li
     return rows
 
 
-def _historical_citation(text: str, raw: str) -> bool:
-    """A citation that says the act was repealed, amended or given a new wording.
+def _span_window(text: str, start, end, raw: str) -> str:
+    """The citation and the words around it.
 
-    ``aprovado pelo Decreto-Lei`` and ``na redação dada por`` cite the enacting
-    diploma of a code. That citation is historical, not a live reference.
+    The stored span is used when it falls inside the article. A search for the
+    raw string is the fallback, because some spans stop before the date.
     """
-    window = _citation_window(text, raw, 120)
-    return _HISTORICAL.search(window) is not None
-
-
-def _saving_clause(text: str, raw: str) -> bool:
-    """A saving clause keeps the old act for pending cases. It is not a stale operative cite."""
-    return _SAVING.search(_citation_window(text, raw, 160)) is not None
-
-
-def _citation_window(text: str, raw: str, radius: int) -> str:
+    if isinstance(start, int) and isinstance(end, int) and 0 <= start < end <= len(text):
+        return text[max(0, start - 160) : min(len(text), end + 160)]
     if raw and raw in text:
         at = text.find(raw)
-        return text[max(0, at - radius) : at + len(raw) + radius]
+        return text[max(0, at - 160) : at + len(raw) + 160]
     return raw
 
 

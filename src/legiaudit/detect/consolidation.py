@@ -16,8 +16,8 @@ from legiaudit.detect.numbering_rules import looks_revoked
 from legiaudit.model.types import AuditFinding, FindingStatus, TaxonomyClass
 
 _PASSA = re.compile(
-    r"passa(?:m)? a ter a seguinte reda[cç][aã]o\s*:?\s*«([^»]{20,})»",
-    re.IGNORECASE | re.DOTALL,
+    r"passa(?:m)? a ter a seguinte reda[cç][aã]o\s*:?\s*«",
+    re.IGNORECASE,
 )
 # A heading is ``Artigo N.º`` at the start of the quote, after a line break, or
 # glued to the previous sentence (``.Artigo 13.º``). A lowercase ``artigo 8.º``
@@ -40,6 +40,20 @@ _ONDE = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 _WHOLE = {"", "diploma", "todo o diploma", "integralmente"}
+_AMENDING_SENTENCE = re.compile(
+    r"passa(?:m)? a ter a seguinte reda|[ée]\s+aditad|s[aã]o\s+aditad|"
+    r"(?:O|Os)\s+artigos?\s+\d+.+(?:aprovad|decreto|lei\s+n)",
+    re.IGNORECASE | re.DOTALL,
+)
+_PREAMBLE_DIPLOMA = re.compile(
+    r"(?:Decreto-Lei|Decreto Legislativo Regional|Decreto Regulamentar|Portaria|Lei|Decreto)"
+    r"\s+n\.º\s+(\d+(?:-[A-Za-z])?)\s*/\s*(\d{2,4})",
+    re.IGNORECASE,
+)
+_TARGET_DIPLOMA = re.compile(
+    r"(?:dec-lei|declegreg|decregul|port|lei|dec)/(\d+(?:-[a-z])?)/(\d{4})",
+    re.IGNORECASE,
+)
 
 
 def consolidation_findings(
@@ -54,28 +68,59 @@ def consolidation_findings(
     rows.extend(_republication(act, incoming, release_sha))
     text = _act_text(act)
     if text.strip():
-        rows.extend(_wording(act, text, outgoing, catalogue, release_sha, relations_by_target or {}))
+        rows.extend(_wording(act, outgoing, catalogue, release_sha, relations_by_target or {}))
         rows.extend(_added(act, text, outgoing, catalogue, release_sha))
         rows.extend(_repealed_present(act, text, outgoing, catalogue, release_sha))
         rows.extend(_rectification(act, text, outgoing, catalogue, release_sha))
     return rows
 
 
-def _wording(act, text, outgoing, catalogue, release_sha, relations_by_target) -> list[AuditFinding]:
+def _wording(act, outgoing, catalogue, release_sha, relations_by_target) -> list[AuditFinding]:
+    rows = []
+    # One article at a time. An unclosed quote must not swallow the next article.
+    for article in act.get("articles") or []:
+        text = str(article.get("text") or "")
+        rows.extend(_wording_in(act, text, outgoing, catalogue, release_sha, relations_by_target))
+    return rows
+
+
+def _wording_in(act, text, outgoing, catalogue, release_sha, relations_by_target) -> list[AuditFinding]:
     rows = []
     source_date = act.get("publication_date")
     for match in _PASSA.finditer(text):
-        for number, suffix, body in _quoted_articles(match.group(1)):
+        quote, source = _quoted_span(text, match)
+        if quote is None:
+            continue
+        preamble = text[max(0, match.start() - 500) : match.start()]
+        for number, suffix, body in _quoted_articles(quote):
             sentence = _strip_marker(_substantive(body) or "")
             if _substantive(sentence) is None:
+                continue
+            epigraph = _quote_epigraph(body)
+            if epigraph and fold(sentence) == fold(epigraph):
+                continue
+            if _AMENDING_SENTENCE.search(sentence):
+                continue
+            # ``a) ... b) ...`` leaves the unchanged words out. It is not a full wording.
+            if "..." in sentence or "…" in sentence:
+                continue
+            # The heading's own body is an amendment of another act, not this article's rule.
+            if _amends_another_act(body):
                 continue
             target = _one_target(outgoing, number, suffix, {"amends", "republishes"})
             if target is None:
                 continue
+            # The preamble names the act being amended. A heading with the same
+            # number in a nested quote of another act is not that target.
+            if not _preamble_names_target(preamble, target):
+                continue
             if _later_amendment(relations_by_target, target, number, suffix, source_date):
                 continue
             hits = _hits(catalogue, target, number, suffix)
-            folded = fold(sentence)
+            # A renumbered heading is not the consolidated article of the same number.
+            if _renumbered(body, hits):
+                continue
+            folded = _wording_fold(sentence)
             if not hits:
                 rows.append(
                     _make(
@@ -86,13 +131,17 @@ def _wording(act, text, outgoing, catalogue, release_sha, relations_by_target) -
                             "and the consolidated act does not store that article."
                         ),
                         release_sha=release_sha,
-                        source=match.group(0),
+                        source=source,
                     )
                 )
                 continue
             if any(item.get("norm_truncated") for item in hits):
                 continue
-            if any(folded in str(item.get("norm") or "") for item in hits):
+            if any(
+                folded in _wording_fold(str(item.get("norm") or ""))
+                or folded == _wording_fold(str(item.get("epigrafe") or ""))
+                for item in hits
+            ):
                 continue
             rows.append(
                 _make(
@@ -103,11 +152,38 @@ def _wording(act, text, outgoing, catalogue, release_sha, relations_by_target) -
                         "Comparison is on folded text, accents and spacing removed."
                     ),
                     release_sha=release_sha,
-                    source=match.group(0),
+                    source=source,
                     target_text=str(hits[0].get("norm") or "")[:500],
                 )
             )
     return rows
+
+
+def _quoted_span(text: str, match: re.Match) -> tuple[str | None, str]:
+    """The text inside the guillemets opened by ``passa a ter``.
+
+    Nested ``«...»`` stay inside. An unclosed quote stops at the end of this
+    article, not at a later ``»`` in another article.
+    """
+    start = match.end()
+    depth = 1
+    index = start
+    while index < len(text):
+        char = text[index]
+        if char == "«":
+            depth += 1
+        elif char == "»":
+            depth -= 1
+            if depth == 0:
+                body = text[start:index]
+                if len(body) < 20:
+                    return None, ""
+                return body, text[match.start() : index + 1]
+        index += 1
+    body = text[start:]
+    if len(body) < 20:
+        return None, ""
+    return body, text[match.start() :]
 
 
 def _quoted_articles(quote: str) -> list[tuple[str, str | None, str]]:
@@ -127,6 +203,19 @@ def _quoted_articles(quote: str) -> list[tuple[str, str | None, str]]:
         cut = re.search(r"(?:Artigo|ARTIGO)\s+\d+\s*\.\s*º", body)
         if cut is not None:
             body = body[: cut.start()]
+        # A nested amendment rewrites a different act. Its text is not this article.
+        nested = re.search(
+            r"passa(?:m)? a ter a seguinte reda|s[aã]o alterados?\s+os\s+artigos?"
+            r"|[ée]\s+aditad|s[aã]o\s+aditad"
+            r"|(?:^|\n|\[\.\.\.\]\s*|\[…\]\s*)(?:O|Os)\s+artigos?\s+\d+",
+            body,
+            re.IGNORECASE | re.MULTILINE,
+        )
+        if nested is not None:
+            body = body[: nested.start()]
+        nest_quote = body.find("«")
+        if nest_quote != -1:
+            body = body[:nest_quote]
         rows.append((head.group(1), _suf(head.group(2)), body))
     return rows
 
@@ -353,18 +442,153 @@ def _whole_article(clause: str, at: int) -> bool:
     return re.search(r"n\.ºs?|n\.os|al[ií]neas?", before, re.IGNORECASE) is None
 
 
+def _wording_fold(text: str) -> str:
+    """Fold for wording checks. ``81.º`` and ``81.o`` are the same article number."""
+    text = re.sub(r"(\d)\s*\.\s*[ºoO]\b", r"\1", text or "")
+    return fold(text).rstrip(".;:")
+
+
 def _strip_marker(sentence: str) -> str:
-    return re.sub(r"^(?:\d+\s*[-–.—]\s*)+", "", sentence or "").strip()
+    text = sentence or ""
+    # An epigraph glued to ``1 -`` is not part of the rule.
+    marker = re.search(r"\d+\s*[-–—]\s+", text)
+    if marker is not None and 0 < marker.start() < 140 and "." not in text[: marker.start()]:
+        text = text[marker.end() :]
+    return re.sub(r"^(?:\d+\s*[-–.—]\s*)+", "", text).strip()
 
 
 def _substantive(quote: str) -> str | None:
-    cleaned = quote.replace("[...]", " ").replace("[…]", " ")
+    """The longest operative sentence, with the source spelling kept.
+
+    ``n.º`` and ``I. P.`` are not sentence ends. The compared text is not rewritten,
+    so a stored ``n.º`` still matches.
+    """
     best = ""
-    for part in re.split(r"[.\n;]", cleaned):
-        words = re.findall(r"[A-Za-zÀ-ÿ]{3,}", part)
-        if len(words) >= 5 and len(part.strip()) > len(best):
-            best = part.strip()
+    for sentence in _sentences(quote):
+        sentence = sentence.replace("[...]", " ").replace("[…]", " ")
+        sentence = re.sub(r"\s+", " ", sentence).strip()
+        if not sentence or sentence.startswith("º") or sentence.startswith(","):
+            continue
+        if re.match(r"[A-ZÁÉÍÓÚ]\.,", sentence):
+            continue
+        if not re.match(r"[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9]", sentence):
+            continue
+        words = re.findall(r"[A-Za-zÀ-ÿ]{3,}", sentence)
+        if len(words) >= 5 and len(sentence) > len(best):
+            best = sentence
     return best or None
+
+
+def _sentences(text: str) -> list[str]:
+    parts = []
+    start = 0
+    index = 0
+    while index < len(text):
+        char = text[index]
+        if char in "\n;":
+            parts.append(text[start:index])
+            start = index + 1
+            index += 1
+            continue
+        if char == "." and not _period_inside_token(text, index):
+            nxt = index + 1
+            while nxt < len(text) and text[nxt] in " \t":
+                nxt += 1
+            boundary = nxt >= len(text) or text[nxt].isupper() or text[nxt] in "«\"\n"
+            if not boundary and nxt < len(text) and text[nxt].isdigit():
+                boundary = re.match(r"\d+\s*[-–—]", text[nxt:]) is not None
+            if boundary:
+                parts.append(text[start:index])
+                start = nxt
+                index = nxt
+                continue
+        index += 1
+    parts.append(text[start:])
+    return parts
+
+
+def _period_inside_token(text: str, index: int) -> bool:
+    """A period in ``n.º`` or in ``I. P.`` does not end the sentence."""
+    before = text[max(0, index - 3) : index]
+    after = text[index + 1 : index + 4]
+    if re.search(r"n$", before, re.IGNORECASE) and re.match(r"\s*º|\s*os?\b", after, re.IGNORECASE):
+        return True
+    if index > 0 and text[index - 1].isupper() and (index == 1 or text[index - 2].isspace()):
+        return True
+    return False
+
+
+def _preamble_names_target(preamble: str, target: str) -> bool:
+    """False when the preamble names a diploma and the relation points at another.
+
+    No diploma number in the preamble leaves the unique-relation rule in charge.
+    """
+    named = list(_PREAMBLE_DIPLOMA.finditer(preamble))
+    if not named:
+        return True
+    hit = _TARGET_DIPLOMA.search(target or "")
+    if hit is None:
+        return True
+    number, year = named[-1].group(1), named[-1].group(2)
+    if len(year) == 2:
+        year = ("19" if int(year) > 30 else "20") + year
+    return number.lower() == hit.group(1).lower() and year == hit.group(2)
+
+
+def _amends_another_act(body: str) -> bool:
+    """The text under this heading opens by rewriting a different diploma."""
+    lead = re.sub(r"\[\.\.\.\]|\[…\]", " ", body).strip()
+    # ``O artigo 68.º do Código ...`` is the lead-in of a nested amendment.
+    # ``O artigo 5.º aplica-se`` is this article's own rule and is kept.
+    if re.match(
+        r"(?:O|Os)\s+artigos?\s+\d+\s*\.?\s*º?(?:\s*-\s*[A-Za-z]+)?\s+d[oa]\s+",
+        lead,
+        re.IGNORECASE,
+    ):
+        return True
+    return re.match(
+        r"S[aã]o\s+(?:aditados|alterados)\b",
+        lead,
+        re.IGNORECASE,
+    ) is not None
+
+
+def _renumbered(body: str, hits: list[dict]) -> bool:
+    """The quote says the paragraph came from another article, or the epigraph changed number.
+
+    ``(Anterior n.º 1 do artigo 236.º)`` means this heading is not the consolidated
+    article of the same number. A stored epigraph that shares no words with the
+    quote's epigraph is the same shift.
+    """
+    if re.search(r"\(\s*Anterior\b", body, re.IGNORECASE):
+        return True
+    quote_ep = _quote_epigraph(body)
+    if not quote_ep or not hits:
+        return False
+    stored = str(hits[0].get("epigrafe") or "").strip()
+    if not stored or stored in {"[...]", "[…]"}:
+        return False
+    left, right = fold(quote_ep), fold(stored)
+    if not left or not right:
+        return False
+    return left not in right and right not in left
+
+
+def _quote_epigraph(body: str) -> str | None:
+    for line in body.splitlines():
+        text = line.strip().strip("«»")
+        if not text or text in {"[...]", "[…]"}:
+            continue
+        if re.match(r"\d+\s*[-–—]", text) or re.match(r"[a-z]{1,3}\)", text):
+            return None
+        rest = body.splitlines()[body.splitlines().index(line) + 1 :]
+        following = next((item.strip() for item in rest if item.strip()), "")
+        if not text.endswith(".") and (
+            following.startswith("[") or re.match(r"\d+\s*[-–—]", following)
+        ):
+            return text
+        return None
+    return None
 
 
 def _act_text(act) -> str:

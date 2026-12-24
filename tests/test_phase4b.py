@@ -330,6 +330,92 @@ def test_wording_compares_only_the_body_under_its_own_heading():
     assert [item.taxonomy_class.value for item in found] == ["consolidation_wording"]
     assert "cinco anos" not in found[0].quote
 
+    nested = _act(
+        "eli/lei/45/2024/p",
+        [
+            _article(
+                "dec__art_3",
+                "3",
+                "O artigo 108.º passa a ter a seguinte redação: "
+                "«Artigo 108.º\n"
+                "São recolhidos os dados pessoais dos sujeitos do registo predial. "
+                "O artigo 68.º do Código do Notariado passa a ter a seguinte redação: "
+                "«Artigo 68.º\n"
+                "O notário lavra o instrumento conforme a vontade das partes interessadas.»",
+            )
+        ],
+    )
+    nested_target = "eli/dec-lei/224/1984/p"
+    nested_catalogue = {
+        nested_target: [
+            {
+                "number": "108",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "sao recolhidos os dados pessoais dos sujeitos do registo predial",
+                "norm_truncated": False,
+                "epigrafe": "",
+            }
+        ]
+    }
+    nested_out = [{"type": "amends", "target_canonical_id": nested_target, "affected_label": "108"}]
+    assert consolidation_findings(nested, nested_out, [], nested_catalogue, "sha") == []
+
+    shifted = _act(
+        "eli/rgt/2/2023/p",
+        [
+            _article(
+                "dec__art_2",
+                "2",
+                "O artigo 140.º passa a ter a seguinte redação: "
+                "«Artigo 140.º\nConsultas públicas\n"
+                "1 - Todas as iniciativas legislativas são objeto de consulta pública no sítio da Assembleia.»",
+            )
+        ],
+    )
+    shifted_target = "eli/rgt/1/2020/p"
+    shifted_catalogue = {
+        shifted_target: [
+            {
+                "number": "140",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "se ate metade do prazo a comissao aprecia os projetos em conjunto",
+                "norm_truncated": False,
+                "epigrafe": "Projetos ou propostas sobre matérias idênticas",
+            }
+        ]
+    }
+    shifted_out = [{"type": "amends", "target_canonical_id": shifted_target, "affected_label": "140"}]
+    assert consolidation_findings(shifted, shifted_out, [], shifted_catalogue, "sha") == []
+
+    other_act = _act(
+        "eli/lei/8/2017/p",
+        [
+            _article(
+                "dec__art_4",
+                "4",
+                "O artigo 3.º do Decreto-Lei n.º 442-A/88, de 30 de novembro, passa a ter a seguinte redação: "
+                "«Artigo 3.º\nOs rendimentos da categoria A ficam sujeitos a retenção na fonte a título definitivo.»",
+            )
+        ],
+    )
+    wrong_target = "eli/dec-lei/26/1999/p"
+    wrong_catalogue = {
+        wrong_target: [
+            {
+                "number": "3",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "consideram-se vales sociais os titulos que incorporem o direito a prestacao",
+                "norm_truncated": False,
+                "epigrafe": "",
+            }
+        ]
+    }
+    wrong_out = [{"type": "amends", "target_canonical_id": wrong_target, "affected_label": "3"}]
+    assert consolidation_findings(other_act, wrong_out, [], wrong_catalogue, "sha") == []
+
 
 def test_wording_ignores_a_later_amendment_and_a_number_marker():
     source = _act(
@@ -500,6 +586,21 @@ def test_stale_currency_extinct_body_and_repealed_act_without_double_counting():
         item.taxonomy_class.value != "obsolete_currency"
         for item in stale_findings(quoted_currency, [], set(), set(), "sha")
     )
+    repeal_currency = _act(
+        "eli/dec-lei/32/2018/p",
+        [
+            _article(
+                "dec__art_3",
+                "3",
+                "Consideram-se revogados os seguintes diplomas: "
+                "a) O Decreto-Lei n.º 1/75, que autoriza a despesa de 12000 contos.",
+            )
+        ],
+    )
+    assert all(
+        item.taxonomy_class.value != "obsolete_currency"
+        for item in stale_findings(repeal_currency, [], set(), set(), "sha")
+    )
     # The curated list is loaded from config. The unit sentence is checked when the name is configured.
     assert all(item.taxonomy_class.value != "extinct_body" or "Instituto" in item.quote for item in found)
 
@@ -596,6 +697,27 @@ def test_stale_currency_extinct_body_and_repealed_act_without_double_counting():
     assert all(
         item.taxonomy_class.value != "stale_reference"
         for item in stale_findings(approval_act, [approval_ref], set(), repealed, "sha")
+    )
+    amending_cite = _act(
+        "eli/lei/9/2019/p",
+        [
+            _article(
+                "dec__art_1",
+                "1",
+                "A presente lei procede à primeira alteração ao Decreto-Lei n.º 1/2000.",
+            )
+        ],
+    )
+    amending_ref = {
+        "raw": "Decreto-Lei n.º 1/2000",
+        "start": 46,
+        "end": 68,
+        "source_eId": "dec__art_1",
+        "structure": {"target_act": "eli/port/1/2000/p", "selectors": []},
+    }
+    assert all(
+        item.taxonomy_class.value != "stale_reference"
+        for item in stale_findings(amending_cite, [amending_ref], set(), repealed, "sha")
     )
 
 
