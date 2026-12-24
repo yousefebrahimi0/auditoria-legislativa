@@ -23,7 +23,7 @@ _PASSA = re.compile(
 # glued to the previous sentence (``.Artigo 13.º``). A lowercase ``artigo 8.º``
 # inside the rule is a citation, not the next heading.
 _QUOTE_HEAD = re.compile(
-    r"(?:(?<=\A)|(?<=\n)|(?<=[.;:]))\s*(?:Artigo|ARTIGO)\s+(\d+)\s*\.\s*º(?:\s*-\s*([A-Za-z]+))?",
+    r"(?:(?<=\A)|(?<=\n)|(?<=[.;:]))\s*(?:Artigo|ARTIGO)\s+(\d+)\s*\.\s*º?(?:\s*-\s*([A-Za-z]+))?",
 )
 _BARE_LABEL = re.compile(r"^(\d+)(?:\s*\.º)?(?:\s*-\s*([A-Za-z]+))?$", re.IGNORECASE)
 _ADITADO = re.compile(
@@ -200,7 +200,7 @@ def _quoted_articles(quote: str) -> list[tuple[str, str | None, str]]:
         end = heads[index + 1].start() if index + 1 < len(heads) else len(quote)
         body = quote[head.end() : end]
         # A heading the pattern missed still ends this article's text.
-        cut = re.search(r"(?:Artigo|ARTIGO)\s+\d+\s*\.\s*º", body)
+        cut = re.search(r"(?:Artigo|ARTIGO)\s+\d+\s*\.\s*º?", body)
         if cut is not None:
             body = body[: cut.start()]
         # A nested amendment rewrites a different act. Its text is not this article.
@@ -444,7 +444,8 @@ def _whole_article(clause: str, at: int) -> bool:
 
 def _wording_fold(text: str) -> str:
     """Fold for wording checks. ``81.º`` and ``81.o`` are the same article number."""
-    text = re.sub(r"(\d)\s*\.\s*[ºoO]\b", r"\1", text or "")
+    # Only a glued ordinal: ``81.o`` / ``81.º``. A spaced ``2020. o`` is the next word.
+    text = re.sub(r"(\d)\.[ºoO]\b", r"\1", text or "")
     return fold(text).rstrip(".;:")
 
 

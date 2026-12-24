@@ -17,7 +17,7 @@ import re
 
 _REVOKED = re.compile(r"^\(?\s*revogad[oa]s?\.?\s*\)?$", re.IGNORECASE)
 # Same marker shape as the article tree: one letter, or a roman subalínea.
-_LINE_MARK = re.compile(r"^([a-z]|i{1,3}|iv|vi{0,3}|ix|x)\)\s*(.*)$", re.IGNORECASE)
+_LINE_MARK = re.compile(r"^([a-z]|i{1,3}|iv|vi{0,3}|ix|x)\s*\)\s*(.*)$", re.IGNORECASE)
 _ROMAN_VALUE = {
     "i": 1,
     "ii": 2,
@@ -141,9 +141,11 @@ _INLINE_MARK = re.compile(r"[;:]\s*([a-z])\)", re.IGNORECASE)
 # Uppercase romans are sub-subalíneas (``I)``, ``II)``). They are not alínea i).
 _UPPER_ROMAN = re.compile(r"^(I{1,3}|IV|VI{0,3}|IX|XI{0,3}|XIV|XVI{0,3}|XIX|XX|V|X)\)\s*")
 # ``xi)``, ``xii)`` and the longer forms. ``_LINE_MARK`` stops at ``x)``.
+# A bare ``l)`` or ``x)`` is an alínea, not roman 50 or 10. The optional tail
+# must not be empty, or a subalínea list swallows the next letter.
 _LONG_ROMAN = re.compile(
-    r"^(?:x{1,3}(?:ix|iv|vi{0,3}|i{0,3})?|xl(?:ix|iv|vi{0,3}|i{0,3})?|"
-    r"lx(?:ix|iv|vi{0,3}|i{0,3})?|l(?:ix|iv|vi{0,3}|i{0,3})?)\)$",
+    r"^(?:x{1,3}(?:ix|iv|vi{0,3}|i{1,3})|xl(?:ix|iv|vi{0,3}|i{0,3})?|"
+    r"lx(?:ix|iv|vi{0,3}|i{0,3})?|l(?:ix|iv|vi{0,3}|i{1,3}))\)$",
     re.IGNORECASE,
 )
 

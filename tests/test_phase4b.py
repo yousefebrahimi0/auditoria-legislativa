@@ -330,6 +330,79 @@ def test_wording_compares_only_the_body_under_its_own_heading():
     assert [item.taxonomy_class.value for item in found] == ["consolidation_wording"]
     assert "cinco anos" not in found[0].quote
 
+    # ``Artigo 14.`` without the ordinal still ends the previous article.
+    bare = _act(
+        "eli/port/8/2025/p",
+        [
+            _article(
+                "dec__art_4",
+                "4",
+                "Os artigos 13.º e 14.º passam a ter a seguinte redação: "
+                "«Artigo 13.º\nOs beneficiários cumprem as condições de elegibilidade do apoio. "
+                "Artigo 14.\nA formação pode ser substituída pelo contrato de assistência técnica.»",
+            )
+        ],
+    )
+    bare_target = "eli/port/9/2024/p"
+    bare_catalogue = {
+        bare_target: [
+            {
+                "number": "13",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "os beneficiarios cumprem as condicoes de elegibilidade do apoio",
+                "norm_truncated": False,
+                "epigrafe": "",
+            },
+            {
+                "number": "14",
+                "suffix": None,
+                "state": "in_force",
+                "norm": "a formacao pode ser substituida pelo contrato de assistencia tecnica",
+                "norm_truncated": False,
+                "epigrafe": "",
+            },
+        ]
+    }
+    bare_out = [
+        {"type": "amends", "target_canonical_id": bare_target, "affected_label": "13"},
+        {"type": "amends", "target_canonical_id": bare_target, "affected_label": "14"},
+    ]
+    assert consolidation_findings(bare, bare_out, [], bare_catalogue, "sha") == []
+
+    # ``2020. O pagamento`` is the next sentence, not an ordinal ``81.o``.
+    year = _act(
+        "eli/dec-lei/8/2021/p",
+        [
+            _article(
+                "dec__art_2",
+                "2",
+                "O artigo 35.º-V passa a ter a seguinte redação: "
+                "«Artigo 35.º-V\n"
+                "No ano de 2022 os serviços procedem à revisão anual das declarações. "
+                "O pagamento de contribuições resultante da revisão anual é considerado fora do prazo.»",
+            )
+        ],
+    )
+    year_target = "eli/dec-lei/10/2020/p"
+    year_catalogue = {
+        year_target: [
+            {
+                "number": "35",
+                "suffix": "V",
+                "state": "in_force",
+                "norm": (
+                    "no ano de 2022 os servicos procedem a revisao anual das declaracoes. "
+                    "o pagamento de contribuicoes resultante da revisao anual e considerado fora do prazo"
+                ),
+                "norm_truncated": False,
+                "epigrafe": "",
+            }
+        ]
+    }
+    year_out = [{"type": "amends", "target_canonical_id": year_target, "affected_label": "35-V"}]
+    assert consolidation_findings(year, year_out, [], year_catalogue, "sha") == []
+
     nested = _act(
         "eli/lei/45/2024/p",
         [

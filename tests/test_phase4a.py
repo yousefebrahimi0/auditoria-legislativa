@@ -96,6 +96,18 @@ def test_split_numbers_and_line_alineas():
         + [") Nos números de ordem 1136;", "j) Nos números de ordem 3."]
     )
     assert alinea_faults(stripped) == []
+    # ``l)`` and ``x)`` after a roman sublist are the next alínea, not roman numerals.
+    after_l = "\n".join(
+        [f"{ch}) item" for ch in "abcdefghij"]
+        + ["i) sub", "ii) sub", "l) item", "m) item"]
+    )
+    assert alinea_faults(after_l) == []
+    after_x = "\n".join(
+        [f"{ch}) item" for ch in "abcdefghijklmnopqrstuv"]
+        + ["i) sub", "ii) sub", "x) item", "z) item"]
+    )
+    assert alinea_faults(after_x) == []
+    assert alinea_faults("a) um\nb) dois\nc) três\nd) quatro\ne) cinco\nf ) seis\ng) sete") == []
 
 
 def test_body_cues_do_not_fall_through():
